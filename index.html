@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2eee5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181712'/%3E%3Cpath d='M6 23 20 9' stroke='%23cf4a23' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='9' r='2.4' fill='%23cf4a23'/%3E%3C/svg%3E">
+<meta name="description" content="小飞棍网盘，校内的文件中转站。拖拽上传，登录后认领、整理、分享。">
+<title>小飞棍网盘</title>
+<style>
+:root {
+  --paper: #f2eee5;
+  --paper-2: #e9e2d5;
+  --surface: #faf8f2;
+  --surface-2: #f4efe4;
+  --ink: #181712;
+  --ink-2: #5d574c;
+  --ink-3: #857e70;
+  --line: #d8d0c1;
+  --line-2: #bfb6a5;
+  --accent: #cf4a23;
+  --accent-2: #a63a1a;
+  --leaf: #2f6b4f;
+  --warn: #9a5b16;
+  --danger: #b3261e;
+  --scrim: rgba(24, 23, 18, 0.58);
+  --radius: 8px;
+  --shadow: 8px 8px 0 rgba(24, 23, 18, 0.08);
+  --font-body: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --font-display: "Bahnschrift", "DIN Alternate", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", monospace;
+  --page-max: 1440px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+[hidden] { display: none !important; }
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topbar {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.brand svg { width: 30px; height: 30px; color: var(--accent); flex: 0 0 auto; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.tiny { font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { background: var(--paper-2); border-color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: var(--danger); border-color: var(--danger); color: var(--paper); }
+.btn-sm { padding: 7px 10px; font-size: 13px; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); padding: 6px 8px; }
+.btn-quiet:hover { background: var(--paper-2); border-color: transparent; color: var(--ink); }
+.guest { max-width: 1180px; margin: 0 auto; padding: clamp(34px, 6vw, 82px) 24px 54px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.82fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+.hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 8vw, 104px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.hero-mark { display: inline-flex; align-items: center; gap: 14px; color: var(--accent); }
+.hero-mark svg { width: clamp(44px, 5vw, 70px); height: clamp(44px, 5vw, 70px); }
+.hero-lead { max-width: 35ch; margin: 0 0 28px; color: var(--ink-2); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hero-note { max-width: 40ch; margin: 18px 0 0; color: var(--ink-3); font-size: 13px; line-height: 1.65; }
+.upload-card { background: var(--surface); border: 1px solid var(--ink); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+.upload-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.upload-card-head h2 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.upload-cap { color: var(--ink-3); font-size: 12px; }
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  margin-top: 14px;
+  padding: 24px 18px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink-2);
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--surface-2); }
+.dropzone svg { width: 44px; height: 44px; color: var(--accent); }
+.dropzone strong { font-size: 18px; color: var(--ink); }
+.dropzone span { font-size: 14px; }
+.inline-btn { padding: 0; border: 0; background: transparent; color: var(--accent-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.drop-note { margin: 12px 0 0; color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+.feature-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(42px, 7vw, 78px); border-top: 1px solid var(--line); }
+.feature { padding: 18px 20px 0; border-left: 1px solid var(--line); min-width: 0; }
+.feature:first-child { padding-left: 0; border-left: 0; }
+.feature h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.feature p { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.65; }
+.app { max-width: var(--page-max); margin: 0 auto; padding: 0 20px 40px; display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: start; }
+.sidebar { position: sticky; top: 16px; min-height: calc(100vh - 80px); padding: 20px 16px 24px 0; border-right: 1px solid var(--line); }
+.user-card { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; min-width: 0; }
+.avatar { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 9px; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+.user-meta { min-width: 0; }
+.user-name { font-size: 15px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-sub { margin-top: 2px; color: var(--ink-3); font-size: 11px; font-family: var(--font-mono); }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 10px 10px; border: 0; border-left: 3px solid transparent; border-radius: 0; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; text-align: left; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.nav-btn:hover { background: var(--surface-2); color: var(--ink); }
+.nav-btn.active { border-left-color: var(--accent); background: var(--surface-2); color: var(--ink); }
+.nav-count { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+.storage { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 12px; line-height: 1.6; }
+.storage-bar { height: 6px; margin: 8px 0 6px; border: 1px solid var(--line); border-radius: 2px; background: var(--paper-2); overflow: hidden; }
+.storage-bar i { display: block; height: 100%; background: var(--accent); }
+.side-foot { margin: 26px 0 0; color: var(--ink-3); font-size: 11px; line-height: 1.7; }
+.content { min-width: 0; padding: 24px 0 40px clamp(20px, 3vw, 42px); }
+.view { min-width: 0; }
+.view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.view-title { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
+.view-sub { margin: 0; max-width: 74ch; color: var(--ink-2); font-size: 14px; line-height: 1.65; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; margin-bottom: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toolbar-spacer { flex: 1 1 20px; }
+.selected-text { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
+.dropzone-sm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 14px; padding: 10px 14px; border: 1px dashed var(--line-2); border-radius: 6px; background: var(--surface-2); color: var(--ink-2); font-size: 13px; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.dropzone-sm:hover, .dropzone-sm.drag { border-color: var(--accent); }
+.dropzone-sm .inline-btn { font-size: 13px; }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 12px; color: var(--ink-3); font-size: 13px; }
+.crumb { padding: 2px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--ink-2); font: inherit; }
+.crumb:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumb.current { color: var(--ink); font-weight: 700; }
+.crumb-sep { color: var(--ink-3); }
+.file-table { border-top: 1px solid var(--line); }
+.file-head, .file-row { display: grid; grid-template-columns: 32px 48px minmax(0, 1fr) 86px 108px minmax(148px, auto); gap: 10px; align-items: center; }
+.file-head { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: 12px; }
+.file-row { padding: 12px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.file-row:hover { background: var(--surface-2); }
+.file-row.selected { background: var(--surface-2); }
+.check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.kind { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 26px; padding: 0 5px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--paper); color: var(--ink-2); font-family: var(--font-mono); font-size: 10px; line-height: 1; text-align: center; overflow: hidden; }
+.kind.folder { background: var(--ink); border-color: var(--ink); color: var(--paper); font-family: var(--font-body); font-size: 11px; }
+.file-name { min-width: 0; font-size: 14px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-link { display: block; max-width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.file-size, .file-time { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+.file-actions { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; justify-content: flex-end; }
+.link-btn { padding: 4px 6px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600; line-height: 1.2; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.link-btn:hover { background: var(--paper-2); border-color: var(--line); color: var(--ink); }
+.link-btn.danger { color: var(--danger); }
+.link-btn.primary { color: var(--accent-2); }
+.empty { padding: 42px 20px; border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: 14px; line-height: 1.7; text-align: center; }
+.breadcrumb + .file-table, .empty + .file-table { margin-top: 0; }
+.channels { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.channel { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.channel:hover { border-color: var(--ink); color: var(--ink); }
+.channel.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.channel-avatar { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: var(--paper-2); color: var(--ink); font-family: var(--font-display); font-size: 11px; font-weight: 800; }
+.channel.active .channel-avatar { background: var(--accent); color: var(--paper); }
+.chat-panel { display: flex; flex-direction: column; min-height: 420px; height: calc(100vh - 310px); max-height: 720px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.chat-thread { display: flex; flex-direction: column; gap: 14px; flex: 1; overflow-y: auto; padding: 18px; }
+.chat-empty { margin: auto; color: var(--ink-3); font-size: 14px; text-align: center; line-height: 1.7; }
+.msg { display: flex; gap: 10px; max-width: 88%; }
+.msg.mine { align-self: flex-end; flex-direction: row-reverse; }
+.msg-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-2); color: var(--ink); font-family: var(--font-display); font-size: 14px; font-weight: 800; }
+.msg.mine .msg-avatar { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.msg-body { min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+.msg.mine .msg-body { background: var(--paper); }
+.msg-name { margin-bottom: 2px; color: var(--ink-3); font-size: 11px; }
+.msg-content { font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg-time { margin-top: 4px; color: var(--ink-3); font-size: 10px; font-family: var(--font-mono); }
+.chat-form { display: flex; align-items: flex-end; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.chat-input { flex: 1; min-height: 42px; max-height: 120px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.5; resize: none; }
+.friend-section { margin-bottom: 28px; }
+.section-title { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+.section-title span { margin-left: 6px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+.user-list { border-top: 1px solid var(--line); }
+.user-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.u-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 38px; height: 38px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper-2); color: var(--ink); font-family: var(--font-display); font-size: 16px; font-weight: 800; }
+.u-info { flex: 1 1 180px; min-width: 0; }
+.u-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.u-sub { margin-top: 2px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.u-actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.badge { display: inline-block; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--paper); color: var(--ink-2); font-size: 10px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.badge.admin { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+.badge.role { border-color: var(--line); color: var(--ink-3); }
+.state-on { color: var(--leaf); }
+.state-off { color: var(--ink-3); }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.tab-btn { padding: 9px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; transition: color 0.15s ease, border-color 0.15s ease; }
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { border-bottom-color: var(--accent); color: var(--ink); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 24px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.stat { padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.stat-num { font-family: var(--font-display); font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.stat-label { margin-top: 4px; color: var(--ink-3); font-size: 12px; line-height: 1.5; }
+.admin-section { margin-bottom: 26px; }
+.admin-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.table-wrap { width: 100%; overflow-x: auto; border-top: 1px solid var(--line); }
+.admin-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+.admin-table th { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
+.admin-table td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.admin-table .link-btn { margin: -4px 0; }
+.log-detail { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; line-height: 1.6; word-break: break-all; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.input, .select { padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.input { min-width: 0; }
+.filter-row .input { flex: 1 1 180px; max-width: 280px; }
+.muted { color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+.upload-tray { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 380px; max-width: calc(100% - 36px); border: 1px solid var(--ink); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.tray-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+.tray-body { max-height: 260px; overflow-y: auto; padding: 4px 14px; }
+.tray-empty { padding: 12px 0; color: var(--ink-3); font-size: 12px; }
+.task { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.task:last-child { border-bottom: 0; }
+.task-name { font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.task-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 3px; color: var(--ink-3); font-size: 11px; font-family: var(--font-mono); line-height: 1.5; }
+.task-bar { height: 4px; margin-top: 6px; border-radius: 2px; background: var(--paper-2); overflow: hidden; }
+.task-bar i { display: block; height: 100%; background: var(--accent); }
+.task.done .task-bar i { background: var(--leaf); }
+.task.error .task-bar i { background: var(--danger); }
+.task-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.task-actions .link-btn { padding: 2px 4px; font-size: 11px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: var(--scrim); overflow-y: auto; }
+.modal { display: flex; flex-direction: column; width: min(480px, 100%); max-height: calc(100vh - 36px); border: 1px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+.modal-head { padding: 18px 20px 0; }
+.modal-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.modal-sub { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.modal-body { padding: 16px 20px; overflow-y: auto; }
+.modal-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 0 20px 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.5; }
+.field textarea { min-height: 82px; resize: vertical; }
+.hint { margin: 0; color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+.form-error { margin: 6px 0 0; color: var(--danger); font-size: 13px; line-height: 1.5; }
+.share-link { padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 1.7; word-break: break-all; }
+.share-code { display: inline-block; padding: 7px 10px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-family: var(--font-mono); font-size: 20px; font-weight: 700; letter-spacing: 0.08em; }
+.share-message { padding: 10px 12px; margin-bottom: 12px; border-left: 3px solid var(--accent); background: var(--paper); color: var(--ink-2); font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.rule-list { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; line-height: 1.8; }
+.toasts { position: fixed; top: 74px; right: 18px; z-index: 100; display: flex; flex-direction: column; gap: 8px; width: 330px; max-width: calc(100% - 36px); pointer-events: none; }
+.toast { padding: 11px 13px; border: 1px solid var(--ink); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.55; box-shadow: var(--shadow); pointer-events: auto; overflow-wrap: anywhere; }
+.toast.success { border-left-color: var(--leaf); }
+.toast.error { border-left-color: var(--danger); }
+@media (max-width: 1000px) {
+  .app { grid-template-columns: 200px minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .upload-card { max-width: 640px; }
+  .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature:nth-child(3) { padding-left: 0; border-left: 0; }
+  .app { grid-template-columns: minmax(0, 1fr); padding: 0 14px 30px; }
+  .sidebar { position: static; min-height: 0; padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .user-card { margin-bottom: 0; }
+  .nav { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; gap: 2px; }
+  .nav-btn { width: auto; padding: 8px 10px; border-left: 0; border-bottom: 2px solid transparent; }
+  .nav-btn.active { border-bottom-color: var(--accent); }
+  .storage { flex: 1 1 100%; margin-top: 4px; padding-top: 10px; }
+  .side-foot { display: none; }
+  .content { padding: 18px 0 30px; }
+  .file-head, .file-row { grid-template-columns: 28px 44px minmax(0, 1fr) 78px 92px minmax(120px, auto); gap: 8px; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 11px 14px; }
+  .brand { font-size: 18px; }
+  .brand svg { width: 26px; height: 26px; }
+  .guest { padding: 28px 16px 40px; }
+  .hero-title { font-size: clamp(48px, 15vw, 72px); }
+  .upload-card { padding: 14px; }
+  .dropzone { min-height: 190px; }
+  .feature-strip { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  .feature { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .feature:first-child { border-top: 0; padding-top: 16px; }
+  .file-head { display: none; }
+  .file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .file-check { order: 1; }
+  .file-kind { order: 2; }
+  .file-name { order: 3; flex: 1 1 150px; }
+  .file-size, .file-time { display: none; }
+  .file-actions { order: 4; width: 100%; justify-content: flex-start; }
+  .file-actions .link-btn { padding: 5px 7px; font-size: 12px; }
+  .toolbar { gap: 6px; }
+  .toolbar-spacer { flex-basis: 100%; height: 0; }
+  .chat-panel { height: 64vh; min-height: 360px; }
+  .msg { max-width: 96%; }
+  .upload-tray { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; }
+  .upload-card-head { flex-wrap: wrap; gap: 4px; }
+  .toasts { top: 64px; right: 12px; left: 12px; width: auto; max-width: none; }
+  .modal-backdrop { padding: 10px; }
+  .modal-head { padding: 16px 16px 0; }
+  .modal-body { padding: 14px 16px; }
+  .modal-foot { padding: 0 16px 16px; }
+  .filter-row .input { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" type="button" data-action="home" aria-label="小飞棍网盘首页">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg>
+    <span>小飞棍网盘</span>
+  </button>
+  <div class="top-actions" id="topActions"></div>
+</header>
+
+<main id="guestView" class="guest">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="hero-title">小飞棍<span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg></span><br>网盘</h1>
+      <p class="hero-lead">拖文件进来。登录后，把需要的文件认领到自己的目录，再慢慢整理、分享给同学。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-action="pick-pool">选择文件上传</button>
+        <button class="btn" type="button" data-action="open-login">登录后管理文件</button>
+      </div>
+      <p class="hero-note">不用登录也能上传；文件会自动分片，网络不稳时继续重试。上传过程中请不要关闭页面。</p>
+    </div>
+    <section class="upload-card" aria-label="拖拽上传">
+      <div class="upload-card-head">
+        <h2>拖拽上传</h2>
+        <span class="upload-cap">自动分片</span>
+      </div>
+      <div class="dropzone" id="guestDrop" data-action="pick-pool" role="button" tabindex="0" aria-label="拖拽文件到此处，或点击选择文件">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <strong>把文件拖到这里</strong>
+        <span>或者 <button class="inline-btn" type="button" data-action="pick-pool">选择文件</button></span>
+      </div>
+      <p class="drop-note">文件会进入“未分类”。登录后可以认领到自己的云盘，也可以分享给没登录的人。</p>
+    </section>
+  </section>
+  <section class="feature-strip" aria-label="功能说明">
+    <article class="feature"><h3>未分类</h3><p>上传先落在公共桶里，登录用户都能看见。</p></article>
+    <article class="feature"><h3>认领</h3><p>选好位置再确认，文件就从公共桶搬进你的目录。</p></article>
+    <article class="feature"><h3>分享副站</h3><p>短链接发出去，提取码可选，过期时间可选。</p></article>
+    <article class="feature"><h3>群聊与好友</h3><p>公共聊天群随时说话；加好友要等对方同意。</p></article>
+  </section>
+</main>
+
+<div id="appView" class="app" hidden>
+  <aside class="sidebar">
+    <div class="user-card" id="sideUser"></div>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-btn" type="button" data-nav="pool">未分类<span class="nav-count" id="poolCount"></span></button>
+      <button class="nav-btn" type="button" data-nav="mine">我的云盘<span class="nav-count" id="myCount"></span></button>
+      <button class="nav-btn" type="button" data-nav="messages">消息</button>
+      <button class="nav-btn" type="button" data-nav="friends">好友<span class="nav-count" id="friendReqCount"></span></button>
+      <button class="nav-btn" type="button" data-nav="admin" id="adminNav" hidden>管理后台</button>
+    </nav>
+    <div class="storage" id="usageBox"></div>
+    <p class="side-foot">小飞棍网盘<br>校内的文件中转站</p>
+  </aside>
+  <section class="content">
+    <section id="poolView" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">未分类</h2>
+          <p class="view-sub">上传的文件先落在这里，所有登录用户都能看到。认领后，文件会移动到你的云盘。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-sm" type="button" data-action="pick-pool">上传文件</button>
+        <button class="btn btn-sm" type="button" data-action="refresh">刷新</button>
+        <span class="toolbar-spacer"></span>
+        <span class="selected-text" id="poolSelected">已选 0 个</span>
+        <button class="btn btn-sm" type="button" data-action="batch-download">批量下载</button>
+      </div>
+      <div class="dropzone-sm" id="poolDrop" data-action="pick-pool" role="button" tabindex="0" aria-label="拖拽文件到此处上传到未分类">
+        <span>把文件拖到这里，上传到未分类</span>
+        <button class="inline-btn" type="button" data-action="pick-pool">选择文件</button>
+      </div>
+      <div id="poolList" class="file-table"></div>
+    </section>
+
+    <section id="mineView" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">我的云盘</h2>
+          <p class="view-sub">这里只属于你。新建目录、上传到当前目录、移动、改名、分享，都在这页完成。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-sm" type="button" data-action="new-folder">新建文件夹</button>
+        <button class="btn btn-sm" type="button" data-action="pick-mine">上传到此文件夹</button>
+        <button class="btn btn-sm" type="button" data-action="refresh">刷新</button>
+        <span class="toolbar-spacer"></span>
+        <span class="selected-text" id="mineSelected">已选 0 个</span>
+        <button class="btn btn-sm" type="button" data-action="batch-download">批量下载</button>
+      </div>
+      <div id="mineCrumb" class="breadcrumb"></div>
+      <div class="dropzone-sm" id="mineDrop" data-action="pick-mine" role="button" tabindex="0" aria-label="拖拽文件到此处上传到当前文件夹">
+        <span>把文件拖到这里，上传到当前文件夹</span>
+        <button class="inline-btn" type="button" data-action="pick-mine">选择文件</button>
+      </div>
+      <div id="mineList" class="file-table"></div>
+    </section>
+
+    <section id="messagesView" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">消息</h2>
+          <p class="view-sub">公共聊天群所有登录用户可见；私聊只对已通过的好友开放。头像固定使用名字的第一个字。</p>
+        </div>
+      </div>
+      <div id="chatChannels" class="channels"></div>
+      <div class="chat-panel">
+        <div id="chatThread" class="chat-thread"><div class="chat-empty">选择一个频道开始聊天。</div></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+          <textarea id="chatInput" class="chat-input" rows="1" maxlength="2000" placeholder="说点什么…" aria-label="消息内容"></textarea>
+          <button class="btn btn-primary" type="submit" id="chatSend">发送</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="friendsView" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">好友</h2>
+          <p class="view-sub">加好友必须等对方同意；通过后才能发私信。头像固定为名字的第一个字符，不可更换。</p>
+        </div>
+      </div>
+      <div id="friendsBody"></div>
+    </section>
+
+    <section id="adminView" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">管理后台</h2>
+          <p class="view-sub">看日志、管用户、看全部文件、管分享、看容量。每个操作都记下是谁做的。</p>
+        </div>
+        <button class="btn btn-sm" type="button" data-action="admin-refresh">刷新</button>
+      </div>
+      <div id="adminTabs" class="admin-tabs"></div>
+      <div id="adminBody"></div>
+    </section>
+  </section>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="uploadTray" class="upload-tray" hidden></div>
+<input id="filePicker" type="file" multiple hidden>
+<script>
+'use strict';
+const CONFIG = {
+  servers: [
+    { id: 1, url: 'https://ekfntkpjqzmkibdimtru.supabase.co', key: 'sb_publishable_Z3wpxD9ZRbXm9-gPPQOGZg_KKhr_yIs', capacity: 1024 * 1024 * 1024 },
+    { id: 2, url: 'https://fceicwfgfbrltibexjkm.supabase.co', key: 'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu', capacity: 1024 * 1024 * 1024 }
+  ],
+  primaryId: 2,
+  bucket: 'public-uploads',
+  partSize: 45 * 1024 * 1024,
+  emailDomain: 'example.com',
+  shareOrigin: 'https://guenmu.pages.dev'
+};
+const SERVER_MAP = {};
+CONFIG.servers.forEach(function (srv) { SERVER_MAP[srv.id] = srv; });
+const PRIMARY = SERVER_MAP[CONFIG.primaryId];
+const TOTAL_CAPACITY = CONFIG.servers.reduce(function (sum, srv) { return sum + srv.capacity; }, 0);
+const SESSION_KEY = 'xfg_session_v1';
+const ACTION_LABELS = {
+  login: '登录', logout: '退出登录', leave: '离开网站', upload: '上传文件', claim: '认领文件', move_file: '移动文件',
+  rename_file: '重命名文件', delete_file: '删除文件', restore_file: '恢复文件', hide_file: '隐藏文件', unhide_file: '取消隐藏',
+  download: '下载文件', create_folder: '新建文件夹', rename_folder: '重命名文件夹', delete_folder: '删除文件夹',
+  create_share: '创建分享', revoke_share: '撤销分享', share_download: '分享下载', share_code_fail: '提取码错误',
+  friend_request: '好友申请', friend_accept: '通过好友申请', friend_reject: '拒绝好友申请', friend_remove: '删除好友',
+  message: '发送消息', role_update: '修改角色'
+};
+const state = {
+  token: null, refreshToken: null, expiresAt: 0, userId: null, profile: null,
+  view: 'pool', folderId: null, files: [], folders: [], profiles: [], friendships: [], friendList: [], incoming: [], outgoing: [],
+  selected: new Set(), tasks: [], uploading: false, downloadSet: new Set(), usage: null, usageReady: false,
+  chatRoom: 'public', chatMessages: [], chatTimer: null, socialTimer: null, chatLoading: false,
+  adminTab: 'overview', adminData: null, logFilter: { action: '', q: '' }, pickDest: 'pool', loggingOut: false,
+  refreshPromise: null, booted: false
+};
+
+function byId(id) { return document.getElementById(id); }
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+  });
+}
+function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+function fmtBytes(bytes) {
+  const n = Number(bytes) || 0;
+  if (n <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  let value = n;
+  let index = 0;
+  while (value >= 1024 && index < units.length - 1) { value /= 1024; index += 1; }
+  const text = index === 0 ? String(Math.round(value)) : value >= 100 ? value.toFixed(0) : value >= 10 ? value.toFixed(1) : value.toFixed(2);
+  return text + ' ' + units[index];
+}
+function fmtWhen(value) {
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  const pad = function (n) { return String(n).padStart(2, '0'); };
+  return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function fmtFull(value) {
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  const pad = function (n) { return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+function fileExt(name) {
+  const m = String(name || '').match(/\.([A-Za-z0-9]{1,8})$/);
+  return m ? m[1].toUpperCase() : 'FILE';
+}
+function fileBadge(name) { const ext = fileExt(name); return ext.length > 5 ? ext.slice(0, 5) : ext; }
+function avatarOf(name) {
+  const chars = Array.from(String(name || '').trim());
+  return chars.length ? chars[0].toUpperCase() : '?';
+}
+function uidText(profile) { return 'UID ' + String(profile && profile.uid != null ? profile.uid : '').padStart(6, '0'); }
+function formatTime(value) { return fmtWhen(value); }
+function makeId() {
+  const bytes = new Uint8Array(16);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 16; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+function randomCode() {
+  const bytes = new Uint8Array(4);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 4; i += 1) bytes[i] = Math.floor(Math.random() * 10);
+  let out = '';
+  for (let i = 0; i < 4; i += 1) out += String(bytes[i] % 10);
+  return out;
+}
+function encodePath(path) { return String(path).split('/').map(encodeURIComponent).join('/'); }
+function partPath(id, index) { return '_parts/' + id + '/' + String(index).padStart(5, '0') + '.part'; }
+function publicObjectUrl(serverId, path) {
+  const srv = SERVER_MAP[serverId];
+  return srv.url.replace(/\/+$/, '') + '/storage/v1/object/public/' + encodeURIComponent(CONFIG.bucket) + '/' + encodePath(path);
+}
+function toast(message, kind) {
+  const node = document.createElement('div');
+  node.className = 'toast ' + (kind || 'info');
+  node.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+  node.textContent = message;
+  const root = byId('toasts');
+  root.appendChild(node);
+  while (root.children.length > 4) root.removeChild(root.firstElementChild);
+  setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, kind === 'error' ? 5200 : 3300);
+}
+function errorMessage(err) {
+  if (!err) return '操作失败';
+  if (err.message) return err.message;
+  return String(err);
+}
+async function copyText(text, okMessage) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(okMessage || '已复制', 'success');
+  } catch (err) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); toast(okMessage || '已复制', 'success'); }
+    catch (e) { toast('复制失败，请手动选择复制', 'error'); }
+    area.remove();
+  }
+}
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+}
+function readSession() {
+  try { const raw = sessionStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; }
+  catch (err) { return null; }
+}
+function writeSession() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ access_token: state.token, refresh_token: state.refreshToken, expires_at: state.expiresAt, user_id: state.userId }));
+  } catch (err) {}
+}
+function clearStoredSession() {
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (err) {}
+}
+function applyAuth(data) {
+  if (!data || !data.access_token) return false;
+  state.token = data.access_token;
+  if (data.refresh_token) state.refreshToken = data.refresh_token;
+  state.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
+  if (data.user && data.user.id) state.userId = data.user.id;
+  writeSession();
+  return true;
+}
+async function refreshSession() {
+  if (!state.refreshToken) return false;
+  if (state.refreshPromise) return state.refreshPromise;
+  state.refreshPromise = (async function () {
+    try {
+      const res = await fetch(PRIMARY.url + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { apikey: PRIMARY.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: state.refreshToken })
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      return applyAuth(data);
+    } catch (err) { return false; }
+  })();
+  try { return await state.refreshPromise; } finally { state.refreshPromise = null; }
+}
+function clearAuth() {
+  state.token = null;
+  state.refreshToken = null;
+  state.expiresAt = 0;
+  state.userId = null;
+  state.profile = null;
+  clearStoredSession();
+}
+function expireSession() {
+  const had = !!state.profile;
+  clearAuth();
+  stopTimers();
+  showGuest();
+  if (had) toast('登录已过期，请重新登录', 'error');
+}
+async function authFetch(path, options) {
+  const opts = options || {};
+  const headers = Object.assign({}, opts.headers || {});
+  if (state.token && Date.now() > state.expiresAt - 60000) await refreshSession();
+  headers.apikey = PRIMARY.key;
+  headers.Authorization = 'Bearer ' + (state.token || PRIMARY.key);
+  let res = await fetch(PRIMARY.url + path, Object.assign({}, opts, { headers: headers }));
+  if (res.status === 401 && state.token) {
+    const ok = await refreshSession();
+    if (ok) {
+      headers.Authorization = 'Bearer ' + state.token;
+      res = await fetch(PRIMARY.url + path, Object.assign({}, opts, { headers: headers }));
+    } else {
+      expireSession();
+      throw new Error('登录已过期，请重新登录');
+    }
+  }
+  return res;
+}
+function apiErrorFrom(res, body) {
+  const err = new Error((body && (body.message || body.error_description || body.msg || body.error)) || ('请求失败（HTTP ' + res.status + '）'));
+  err.status = res.status;
+  return err;
+}
+async function restGet(table, query) {
+  const res = await authFetch('/rest/v1/' + table + (query ? '?' + query : ''), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+  let body = null;
+  try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (err) {}
+  if (!res.ok) throw apiErrorFrom(res, body);
+  return body;
+}
+async function rpc(name, args, anon) {
+  async function call() {
+    if (!anon && state.token && Date.now() > state.expiresAt - 60000) await refreshSession();
+    return fetch(PRIMARY.url + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + (anon ? PRIMARY.key : (state.token || PRIMARY.key)), 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    });
+  }
+  let res = await call();
+  if (res.status === 401 && !anon && state.token) {
+    const ok = await refreshSession();
+    if (ok) res = await call();
+    else { expireSession(); throw new Error('登录已过期，请重新登录'); }
+  }
+  let body = null;
+  try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (err) {}
+  if (!res.ok) throw apiErrorFrom(res, body);
+  return body;
+}
+async function loginRequest(username, password) {
+  const u = String(username || '').trim();
+  const email = u.indexOf('@') >= 0 ? u : u + '@' + CONFIG.emailDomain;
+  const res = await fetch(PRIMARY.url + '/auth/v1/token?grant_type=password', {
+    method: 'POST',
+    headers: { apikey: PRIMARY.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, password: password })
+  });
+  let body = null;
+  try { body = await res.json(); } catch (err) {}
+  if (!res.ok || !body || !body.access_token) {
+    const err = new Error((body && (body.error_description || body.msg || body.message || body.error)) || '登录失败');
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+async function fetchProfile(id) {
+  const rows = await restGet('profiles', 'select=id,uid,username,role,login_state,last_seen,created_at&id=eq.' + encodeURIComponent(id));
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
+async function loadUsage() {
+  try {
+    const call = function (srv) {
+      return fetch(srv.url.replace(/\/+$/, '') + '/rest/v1/rpc/cloud_usage', {
+        method: 'POST',
+        headers: { apikey: srv.key, Authorization: 'Bearer ' + srv.key, 'Content-Type': 'application/json' },
+        body: '{}'
+      }).then(function (r) { return r.ok ? r.json() : null; });
+    };
+    const [u1, u2] = await Promise.all([call(SERVER_MAP[1]), call(SERVER_MAP[2])]);
+    if (!u1 || !u2) throw new Error('无法读取容量');
+    const used1 = (Number(u1.drive) || 0) + (Number(u1.other) || 0);
+    const used2 = (Number(u2.drive) || 0) + (Number(u2.other) || 0);
+    state.usage = {
+      used1: used1,
+      used2: used2,
+      free1: Math.max(0, SERVER_MAP[1].capacity - used1),
+      free2: Math.max(0, SERVER_MAP[2].capacity - used2),
+      used: used1 + used2,
+      ready: true
+    };
+  } catch (err) {
+    state.usage = { used1: 0, used2: 0, free1: 0, free2: 0, used: 0, ready: false };
+  }
+  state.usageReady = !!(state.usage && state.usage.ready);
+  renderUsageBox();
+  return state.usage;
+}
+function renderUsageBox() {
+  const box = byId('usageBox');
+  if (!box) return;
+  const u = state.usage;
+  if (!u || !u.ready) {
+    box.innerHTML = '<div class="tiny">容量读取中…</div>';
+    return;
+  }
+  const pct = Math.min(100, Math.max(0, (u.used / TOTAL_CAPACITY) * 100));
+  box.innerHTML = '<div>已用 ' + fmtBytes(u.used) + ' / ' + fmtBytes(TOTAL_CAPACITY) + '</div>'
+    + '<div class="storage-bar" aria-hidden="true"><i style="width:' + pct.toFixed(2) + '%"></i></div>'
+    + '<div class="tiny">两台服务器合计</div>';
+}
+function showGuest() {
+  const guest = byId('guestView');
+  const app = byId('appView');
+  if (guest) guest.hidden = false;
+  if (app) app.hidden = true;
+  closeModal();
+  renderTopActions();
+}
+function showApp() {
+  byId('guestView').hidden = true;
+  byId('appView').hidden = false;
+  renderTopActions();
+  renderSideUser();
+  renderNav();
+}
+function renderTopActions() {
+  const root = byId('topActions');
+  if (!root) return;
+  if (state.profile) {
+    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="logout">退出登录</button>';
+  } else {
+    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="open-login">登录</button>'
+      + '<button class="btn btn-primary btn-sm" type="button" data-action="open-register">注册</button>';
+  }
+}
+function renderSideUser() {
+  const root = byId('sideUser');
+  if (!root || !state.profile) return;
+  const p = state.profile;
+  root.innerHTML = '<div class="avatar" aria-hidden="true">' + esc(avatarOf(p.username)) + '</div>'
+    + '<div class="user-meta"><div class="user-name" title="' + esc(p.username) + '">' + esc(p.username) + '</div>'
+    + '<div class="user-sub">' + esc(uidText(p)) + ' ' + (p.role === 'admin' ? '管理员' : '普通用户') + '</div></div>';
+}
+function renderNav() {
+  const navMap = { pool: 'poolCount', mine: 'myCount', friends: 'friendReqCount', messages: '', admin: '' };
+  Object.keys(navMap).forEach(function (key) {
+    const btn = document.querySelector('[data-nav="' + key + '"]');
+    if (btn) btn.classList.toggle('active', state.view === key);
+  });
+  const adminNav = byId('adminNav');
+  if (adminNav) adminNav.hidden = !(state.profile && state.profile.role === 'admin');
+  const poolCount = byId('poolCount');
+  if (poolCount) poolCount.textContent = String(poolFiles().length);
+  const myCount = byId('myCount');
+  if (myCount) myCount.textContent = String(myFiles().length);
+  const reqCount = byId('friendReqCount');
+  if (reqCount) reqCount.textContent = state.incoming && state.incoming.length ? String(state.incoming.length) : '';
+  const adminBody = byId('adminNav');
+  if (adminBody) adminBody.hidden = !(state.profile && state.profile.role === 'admin');
+}
+function poolFiles() {
+  return (state.files || []).filter(function (f) { return f.owner_id === null && !f.deleted_at && !f.hidden; }).sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+}
+function myFiles() {
+  if (!state.profile) return [];
+  return (state.files || []).filter(function (f) { return f.owner_id === state.profile.id && !f.deleted_at && !f.hidden; }).sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+}
+function myFolders() {
+  if (!state.profile) return [];
+  return (state.folders || []).filter(function (f) { return f.owner_id === state.profile.id && !f.deleted_at; });
+}
+function folderMap() {
+  const map = {};
+  myFolders().forEach(function (f) { map[f.id] = f; });
+  return map;
+}
+function folderChildren(parentId) {
+  return myFolders().filter(function (f) { return (f.parent_id || null) === (parentId || null); }).sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-CN'); });
+}
+function folderOptionsHtml(selectedId) {
+  const children = {};
+  myFolders().forEach(function (f) { const key = f.parent_id || ''; if (!children[key]) children[key] = []; children[key].push(f); });
+  Object.keys(children).forEach(function (key) { children[key].sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-CN'); }); });
+  const rows = [];
+  function walk(parent, depth) {
+    (children[parent] || []).forEach(function (f) {
+      rows.push({ id: f.id, name: f.name, depth: depth });
+      walk(f.id, depth + 1);
+    });
+  }
+  walk('', 0);
+  let html = '<option value="">我的云盘（根目录）</option>';
+  rows.forEach(function (row) {
+    html += '<option value="' + esc(row.id) + '"' + (row.id === selectedId ? ' selected' : '') + '>' + '　'.repeat(row.depth) + esc(row.name) + '</option>';
+  });
+  return html;
+}
+function folderTrail(folderId) {
+  const map = folderMap();
+  const trail = [];
+  let cur = folderId;
+  let guard = 0;
+  while (cur && map[cur] && guard < 100) {
+    trail.unshift(map[cur]);
+    cur = map[cur].parent_id || null;
+    guard += 1;
+  }
+  return trail;
+}
+function profileById(id) {
+  const list = state.profiles || [];
+  for (let i = 0; i < list.length; i += 1) if (list[i].id === id) return list[i];
+  return null;
+}
+function folderLabel(id) {
+  const map = folderMap();
+  if (!id) return '根目录';
+  const trail = [];
+  let cur = id;
+  let guard = 0;
+  while (cur && map[cur] && guard < 100) { trail.unshift(map[cur].name); cur = map[cur].parent_id || null; guard += 1; }
+  return trail.length ? trail.join(' / ') : '未知目录';
+}
+function currentSelectableFiles() {
+  if (state.view === 'pool') return poolFiles();
+  if (state.view === 'mine') return myFiles().filter(function (f) { return (f.folder_id || null) === (state.folderId || null); });
+  return [];
+}
+function currentSelectableIds() { return currentSelectableFiles().map(function (f) { return f.id; }); }
+function updateSelectedText() {
+  const label = '已选 ' + state.selected.size + ' 个';
+  const pool = byId('poolSelected');
+  const mine = byId('mineSelected');
+  if (pool) pool.textContent = label;
+  if (mine) mine.textContent = label;
+}
+function renderFileTable(container, files, folders, isPool) {
+  if (!container) return;
+  const validIds = files.map(function (f) { return f.id; });
+  state.selected.forEach(function (id) { if (validIds.indexOf(id) < 0) state.selected.delete(id); });
+  const allSelected = files.length > 0 && files.every(function (f) { return state.selected.has(f.id); });
+  let html = '<div class="file-head"><input class="check" type="checkbox" data-select-all aria-label="全选文件"' + (allSelected ? ' checked' : '') + '><span>类型</span><span>名称</span><span class="file-size">大小</span><span class="file-time">时间</span><span>操作</span></div>';
+  if (folders.length) {
+    folderChildren(state.folderId).forEach(function (folder) {
+      if (!folders.some(function (f) { return f.id === folder.id; })) return;
+      html += '<div class="file-row">'
+        + '<span></span>'
+        + '<span class="kind folder">目录</span>'
+        + '<div class="file-name"><button class="folder-link" type="button" data-action="open-folder" data-id="' + esc(folder.id) + '" title="' + esc(folder.name) + '">' + esc(folder.name) + '</button></div>'
+        + '<span class="file-size">—</span>'
+        + '<span class="file-time">' + esc(fmtWhen(folder.created_at)) + '</span>'
+        + '<div class="file-actions">'
+        + '<button class="link-btn" type="button" data-action="rename-folder" data-id="' + esc(folder.id) + '">重命名</button>'
+        + '<button class="link-btn danger" type="button" data-action="delete-folder" data-id="' + esc(folder.id) + '">删除</button>'
+        + '</div></div>';
+    });
+  }
+  files.forEach(function (file) {
+    const checked = state.selected.has(file.id);
+    let actions = '';
+    if (isPool) actions = '<button class="link-btn" type="button" data-action="download" data-id="' + esc(file.id) + '">下载</button><button class="link-btn primary" type="button" data-action="claim" data-id="' + esc(file.id) + '">认领</button>';
+    else actions = '<button class="link-btn" type="button" data-action="download" data-id="' + esc(file.id) + '">下载</button><button class="link-btn" type="button" data-action="share" data-id="' + esc(file.id) + '">分享</button><button class="link-btn" type="button" data-action="rename" data-id="' + esc(file.id) + '">重命名</button><button class="link-btn" type="button" data-action="move" data-id="' + esc(file.id) + '">移动</button><button class="link-btn danger" type="button" data-action="delete" data-id="' + esc(file.id) + '">删除</button>';
+    html += '<div class="file-row' + (checked ? ' selected' : '') + '">'
+      + '<input class="check file-check" type="checkbox" data-select-file="' + esc(file.id) + '" aria-label="选择 ' + esc(file.name) + '"' + (checked ? ' checked' : '') + '>'
+      + '<span class="kind">' + esc(fileBadge(file.name)) + '</span>'
+      + '<div class="file-name"><span title="' + esc(file.name) + '">' + esc(file.name) + '</span></div>'
+      + '<span class="file-size">' + esc(fmtBytes(file.size)) + '</span>'
+      + '<span class="file-time">' + esc(fmtWhen(file.created_at)) + '</span>'
+      + '<div class="file-actions">' + actions + '</div></div>';
+  });
+  if (!folders.length && !files.length) {
+    html += '<div class="empty">' + (isPool ? '未分类里还没有文件。上传一个，或者等同学上传。' : '这个目录还是空的。可以新建文件夹，或者到“未分类”里认领文件。') + '</div>';
+  }
+  container.innerHTML = html;
+  const selectAll = container.querySelector('[data-select-all]');
+  if (selectAll) {
+    const some = files.some(function (f) { return state.selected.has(f.id); });
+    selectAll.indeterminate = some && !allSelected;
+  }
+}
+function renderPool() {
+  const files = poolFiles();
+  const container = byId('poolList');
+  if (container) {
+    renderFileTable(container, files, [], true);
+  }
+  updateSelectedText();
+  const count = byId('poolCount');
+  if (count) count.textContent = String(files.length);
+}
+function renderMine() {
+  const folders = folderChildren(state.folderId);
+  const files = myFiles().filter(function (f) { return (f.folder_id || null) === (state.folderId || null); });
+  const crumb = byId('mineCrumb');
+  if (crumb) {
+    const trail = folderTrail(state.folderId);
+    let html = '<button class="crumb' + (trail.length ? '' : ' current') + '" type="button" data-action="open-folder" data-id="">我的云盘</button>';
+    trail.forEach(function (f, index) {
+      html += '<span class="crumb-sep">/</span><button class="crumb' + (index === trail.length - 1 ? ' current' : '') + '" type="button" data-action="open-folder" data-id="' + esc(f.id) + '">' + esc(f.name) + '</button>';
+    });
+    crumb.innerHTML = html;
+  }
+  const container = byId('mineList');
+  if (container) {
+    renderFileTable(container, files, folders, false);
+  }
+  updateSelectedText();
+  const count = byId('myCount');
+  if (count) count.textContent = String(myFiles().length);
+}
+function renderCurrentTable() {
+  if (state.view === 'pool') renderPool();
+  else if (state.view === 'mine') renderMine();
+  updateSelectedText();
+}
+function openModal(html) {
+  byId('modalRoot').innerHTML = html;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  byId('modalRoot').innerHTML = '';
+  document.body.style.overflow = '';
+}
+function modalShell(title, sub, body, foot) {
+  return '<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">'
+    + '<div class="modal-head"><h2 class="modal-title">' + esc(title) + '</h2>' + (sub ? '<p class="modal-sub">' + esc(sub) + '</p>' : '') + '</div>'
+    + '<div class="modal-body">' + body + '</div>'
+    + '<div class="modal-foot">' + foot + '</div></div></div>';
+}
+function openRegister() {
+  closeModal();
+  openModal(modalShell('注册', '暂未开放注册功能。', '<p class="hint">账号由管理员创建。需要账号时，请联系管理员添加。</p>', '<button class="btn btn-primary" type="button" data-action="close-modal">知道了</button>'));
+}
+function openLogin() {
+  closeModal();
+  const body = '<form id="loginForm" autocomplete="off">'
+    + '<div class="field"><label for="loginUsername">用户名</label><input id="loginUsername" name="username" type="text" autocomplete="off" maxlength="64" placeholder="输入用户名" required></div>'
+    + '<div class="field"><label for="loginPassword">密码</label><input id="loginPassword" name="password" type="password" autocomplete="new-password" maxlength="128" placeholder="输入密码" required></div>'
+    + '<p class="form-error" id="loginError" hidden></p>'
+    + '<p class="hint">账号由管理员创建；注册暂未开放。登录状态会在你彻底离开页面后切为离线。</p>'
+    + '</form>';
+  const foot = '<button class="btn" type="button" data-action="close-modal">取消</button>'
+    + '<button class="btn" type="button" data-action="open-register">注册</button>'
+    + '<button class="btn btn-primary" type="submit" form="loginForm" id="loginSubmit">登录</button>';
+  openModal(modalShell('登录小飞棍', '用管理员给你的账号登录。', body, foot));
+  byId('loginUsername').focus();
+  byId('loginForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const username = byId('loginUsername').value.trim();
+    const password = byId('loginPassword').value;
+    const errorNode = byId('loginError');
+    errorNode.hidden = true;
+    if (!username) { errorNode.textContent = '请输入用户名'; errorNode.hidden = false; byId('loginUsername').focus(); return; }
+    if (!password) { errorNode.textContent = '请输入密码'; errorNode.hidden = false; byId('loginPassword').focus(); return; }
+    const btn = byId('loginSubmit');
+    btn.disabled = true;
+    btn.textContent = '登录中…';
+    try {
+      const data = await loginRequest(username, password);
+      applyAuth(data);
+      const profile = await fetchProfile(state.userId);
+      if (!profile) throw new Error('账号资料不存在，请联系管理员');
+      state.profile = profile;
+      const started = await rpc('session_start', {});
+      if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
+      closeModal();
+      toast('欢迎回来，' + profile.username, 'success');
+      await enterApp();
+    } catch (err) {
+      clearAuth();
+      const status = err && err.status;
+      errorNode.textContent = status === 400 || status === 401 ? '账号不存在或密码错误' : errorMessage(err);
+      errorNode.hidden = false;
+      btn.disabled = false;
+      btn.textContent = '登录';
+    }
+  });
+}
+async function doLogout() {
+  if (!state.profile) return;
+  state.loggingOut = true;
+  const token = state.token;
+  try {
+    if (token) {
+      await fetch(PRIMARY.url + '/rest/v1/rpc/session_end', {
+        method: 'POST',
+        headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_reason: 'logout' })
+      }).catch(function () {});
+      await fetch(PRIMARY.url + '/auth/v1/logout', {
+        method: 'POST',
+        headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + token }
+      }).catch(function () {});
+    }
+  } catch (err) {}
+  clearAuth();
+  stopTimers();
+  state.view = 'pool';
+  state.folderId = null;
+  state.selected.clear();
+  state.chatRoom = 'public';
+  state.chatMessages = [];
+  state.loggingOut = false;
+  showGuest();
+  toast('已退出登录', 'info');
+}
+function stopTimers() {
+  if (state.chatTimer) { clearInterval(state.chatTimer); state.chatTimer = null; }
+  if (state.socialTimer) { clearInterval(state.socialTimer); state.socialTimer = null; }
+}
+function startChatPolling() {
+  if (state.chatTimer) clearInterval(state.chatTimer);
+  state.chatTimer = setInterval(function () {
+    if (state.view === 'messages' && state.profile && !document.hidden) refreshChat();
+  }, 2500);
+}
+function startSocialPolling() {
+  if (state.socialTimer) clearInterval(state.socialTimer);
+  state.socialTimer = setInterval(async function () {
+    if (!state.profile || document.hidden) return;
+    try {
+      await loadSocial();
+      renderNav();
+      if (state.view === 'friends') renderFriends();
+      if (state.view === 'messages') renderChannels();
+    } catch (err) {}
+  }, 10000);
+}
+async function loadCore() {
+  const results = await Promise.all([
+    restGet('cloud_files', 'select=*&order=created_at.desc'),
+    restGet('folders', 'select=*&order=created_at.desc'),
+    restGet('profiles', 'select=id,uid,username,role,login_state,last_seen&order=uid.asc')
+  ]);
+  state.files = results[0] || [];
+  state.folders = results[1] || [];
+  state.profiles = results[2] || [];
+  if (state.folderId && !myFolders().some(function (f) { return f.id === state.folderId; })) state.folderId = null;
+  renderSideUser();
+  renderNav();
+  if (state.view === 'pool') renderPool();
+  else if (state.view === 'mine') renderMine();
+  await Promise.allSettled([loadSocial(), loadUsage()]);
+  renderSideUser();
+  renderNav();
+  if (state.view === 'admin' && state.profile && state.profile.role === 'admin') renderAdminTabs();
+}
+async function loadSocial() {
+  if (!state.profile) return;
+  const results = await Promise.all([
+    restGet('friendships', 'select=*&order=created_at.desc'),
+    restGet('profiles', 'select=id,uid,username,role,login_state,last_seen&order=uid.asc')
+  ]);
+  state.friendships = results[0] || [];
+  state.profiles = results[1] || [];
+  const me = state.profile.id;
+  state.friendList = [];
+  state.incoming = [];
+  state.outgoing = [];
+  const map = {};
+  state.profiles.forEach(function (p) { map[p.id] = p; });
+  (state.friendships || []).forEach(function (f) {
+    if (f.status === 'accepted') {
+      const other = f.requester_id === me ? f.addressee_id : f.requester_id;
+      if (map[other]) state.friendList.push({ friendshipId: f.id, user: map[other] });
+    } else if (f.status === 'pending' && f.addressee_id === me) {
+      if (map[f.requester_id]) state.incoming.push({ friendshipId: f.id, user: map[f.requester_id] });
+    } else if (f.status === 'pending' && f.requester_id === me) {
+      if (map[f.addressee_id]) state.outgoing.push({ friendshipId: f.id, user: map[f.addressee_id] });
+    }
+  });
+  if (state.chatRoom !== 'public' && !state.friendList.some(function (x) { return x.user.id === state.chatRoom; })) state.chatRoom = 'public';
+  const reqCount = byId('friendReqCount');
+  if (reqCount) reqCount.textContent = state.incoming.length ? String(state.incoming.length) : '';
+}
+async function enterApp() {
+  showApp();
+  startSocialPolling();
+  await switchView('pool');
+}
+async function switchView(view) {
+  if (!state.profile) return;
+  if (view === 'admin' && state.profile.role !== 'admin') return;
+  state.view = view;
+  state.selected.clear();
+  stopChatPolling();
+  ['pool', 'mine', 'messages', 'friends', 'admin'].forEach(function (v) { const node = byId(v + 'View'); if (node) node.hidden = v !== view; });
+  renderNav();
+  if (view === 'pool' || view === 'mine') {
+    try { await loadCore(); } catch (err) { toast('刷新失败：' + errorMessage(err), 'error'); }
+    if (view === 'pool') renderPool(); else renderMine();
+  } else if (view === 'messages') {
+    renderChannels();
+    try { await loadSocial(); } catch (err) {}
+    renderChannels();
+    await loadChat();
+    startChatPolling();
+  } else if (view === 'friends') {
+    const body = byId('friendsBody');
+    if (body && !body.innerHTML.trim()) body.innerHTML = '<div class="empty">正在读取好友…</div>';
+    try { await loadSocial(); renderFriends(); } catch (err) { toast('读取好友失败：' + errorMessage(err), 'error'); }
+  } else if (view === 'admin') {
+    renderAdminTabs();
+    await enterAdmin();
+  }
+  window.scrollTo(0, 0);
+}
+function stopChatPolling() {
+  if (state.chatTimer) { clearInterval(state.chatTimer); state.chatTimer = null; }
+}
+async function updateNavAndRender() {
+  renderSideUser();
+  renderNav();
+  if (state.view === 'pool') renderPool();
+  else if (state.view === 'mine') renderMine();
+  else if (state.view === 'friends') renderFriends();
+  else if (state.view === 'messages') renderChannels();
+}
+function renderChannels() {
+  const root = byId('chatChannels');
+  if (!root) return;
+  let html = '<button class="channel' + (state.chatRoom === 'public' ? ' active' : '') + '" type="button" data-channel="public"><span class="channel-avatar" aria-hidden="true">群</span><span>公共聊天群</span></button>';
+  state.friendList.forEach(function (item) {
+    html += '<button class="channel' + (state.chatRoom === item.user.id ? ' active' : '') + '" type="button" data-channel="' + esc(item.user.id) + '"><span class="channel-avatar" aria-hidden="true">' + esc(avatarOf(item.user.username)) + '</span><span>' + esc(item.user.username) + '</span></button>';
+  });
+  root.innerHTML = html;
+}
+function renderChatThread() {
+  const thread = byId('chatThread');
+  if (!thread) return;
+  if (!state.chatMessages.length) {
+    thread.innerHTML = '<div class="chat-empty">' + (state.chatRoom === 'public' ? '公共群还没有消息，来发第一句。' : '还没有私信。先打个招呼吧。') + '</div>';
+    return;
+  }
+  thread.innerHTML = state.chatMessages.map(function (m) {
+    const sender = m.sender || { username: '未知用户', avatar: '?' };
+    return '<div class="msg' + (m.mine ? ' mine' : '') + '">'
+      + '<div class="msg-avatar" aria-hidden="true">' + esc(avatarOf(sender.username)) + '</div>'
+      + '<div class="msg-body"><div class="msg-name">' + esc(sender.username) + '</div>'
+      + '<div class="msg-content">' + esc(m.content) + '</div>'
+      + '<div class="msg-time">' + esc(formatTime(m.created_at)) + '</div></div></div>';
+  }).join('');
+  thread.scrollTop = thread.scrollHeight;
+}
+async function loadChat(force) {
+  if (!state.profile || (state.chatLoading && !force)) return;
+  state.chatLoading = true;
+  try {
+    const room = state.chatRoom === 'public' ? null : state.chatRoom;
+    const data = await rpc('social_fetch', { p_recipient_id: room });
+    state.chatMessages = Array.isArray(data) ? data : [];
+    renderChatThread();
+  } catch (err) {
+    if (state.view === 'messages') {
+      const thread = byId('chatThread');
+      if (thread) thread.innerHTML = '<div class="chat-empty">读取消息失败：' + esc(errorMessage(err)) + '</div>';
+    }
+  } finally { state.chatLoading = false; }
+}
+async function refreshChat() {
+  if (!state.profile || state.view !== 'messages' || state.chatLoading) return;
+  try {
+    const room = state.chatRoom === 'public' ? null : state.chatRoom;
+    const data = await rpc('social_fetch', { p_recipient_id: room });
+    const list = Array.isArray(data) ? data : [];
+    const oldLast = state.chatMessages.length ? state.chatMessages[state.chatMessages.length - 1].id : null;
+    const newLast = list.length ? list[list.length - 1].id : null;
+    if (list.length !== state.chatMessages.length || oldLast !== newLast) {
+      state.chatMessages = list;
+      renderChatThread();
+    }
+  } catch (err) {}
+}
+async function onChatSubmit(event) {
+  if (event) event.preventDefault();
+  const input = byId('chatInput');
+  const content = input ? input.value.trim() : '';
+  if (!content || !state.profile) return;
+  const btn = byId('chatSend');
+  if (btn) btn.disabled = true;
+  try {
+    await rpc('social_send', { p_content: content, p_recipient_id: state.chatRoom === 'public' ? null : state.chatRoom });
+    input.value = '';
+    await loadChat(true);
+  } catch (err) {
+    toast(errorMessage(err), 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+function relationship(userId) {
+  if (state.friendList.some(function (x) { return x.user.id === userId; })) return 'friend';
+  if (state.incoming.some(function (x) { return x.user.id === userId; })) return 'incoming';
+  if (state.outgoing.some(function (x) { return x.user.id === userId; })) return 'outgoing';
+  return 'none';
+}
+function userRow(user, kind, friendshipId) {
+  const online = user.login_state === 1;
+  let actions = '';
+  if (kind === 'friend') {
+    actions = '<button class="btn btn-sm" type="button" data-action="friend-message" data-id="' + esc(user.id) + '">发消息</button>'
+      + '<button class="link-btn danger" type="button" data-action="friend-remove" data-id="' + esc(friendshipId) + '">删除好友</button>';
+  } else if (kind === 'incoming') {
+    actions = '<button class="btn btn-sm btn-primary" type="button" data-action="friend-accept" data-id="' + esc(friendshipId) + '">接受</button>'
+      + '<button class="link-btn" type="button" data-action="friend-reject" data-id="' + esc(friendshipId) + '">拒绝</button>';
+  } else if (kind === 'outgoing') {
+    actions = '<span class="badge">等待对方同意</span>';
+  } else {
+    actions = '<button class="btn btn-sm" type="button" data-action="friend-add" data-id="' + esc(user.id) + '">加好友</button>';
+  }
+  return '<div class="user-row">'
+    + '<div class="u-avatar" aria-hidden="true">' + esc(avatarOf(user.username)) + '</div>'
+    + '<div class="u-info"><p class="u-name">' + esc(user.username) + (user.role === 'admin' ? '<span class="badge admin">管理员</span>' : '') + '</p>'
+    + '<div class="u-sub">' + esc(uidText(user)) + ' ' + (online ? '<span class="state-on">在线</span>' : '<span class="state-off">离线</span>') + '</div></div>'
+    + '<div class="u-actions">' + actions + '</div></div>';
+}
+function renderFriends() {
+  const root = byId('friendsBody');
+  if (!root || !state.profile) return;
+  let html = '';
+  const requests = [];
+  state.incoming.forEach(function (item) { requests.push(userRow(item.user, 'incoming', item.friendshipId)); });
+  state.outgoing.forEach(function (item) { requests.push(userRow(item.user, 'outgoing', item.friendshipId)); });
+  if (requests.length) html += '<section class="friend-section"><h3 class="section-title">好友申请<span>' + requests.length + '</span></h3><div class="user-list">' + requests.join('') + '</div></section>';
+  if (state.friendList.length) {
+    html += '<section class="friend-section"><h3 class="section-title">我的好友<span>' + state.friendList.length + '</span></h3><div class="user-list">'
+      + state.friendList.map(function (item) { return userRow(item.user, 'friend', item.friendshipId); }).join('') + '</div></section>';
+  } else {
+    html += '<section class="friend-section"><h3 class="section-title">我的好友<span>0</span></h3><div class="empty">还没有好友。在下面找到同学，发个好友申请吧。</div></section>';
+  }
+  const me = state.profile.id;
+  const others = (state.profiles || []).filter(function (p) { return p.id !== me; }).sort(function (a, b) { return Number(a.uid) - Number(b.uid); });
+  html += '<section class="friend-section"><h3 class="section-title">全部用户<span>' + others.length + '</span></h3>';
+  if (!others.length) html += '<div class="empty">目前只有你一个账号。新账号由管理员创建。</div>';
+  else {
+    html += '<div class="user-list">' + others.map(function (p) {
+      const rel = relationship(p.id);
+      let fid = '';
+      if (rel === 'friend') { const f = state.friendList.find(function (x) { return x.user.id === p.id; }); fid = f ? f.friendshipId : ''; }
+      else if (rel === 'incoming') { const f = state.incoming.find(function (x) { return x.user.id === p.id; }); fid = f ? f.friendshipId : ''; }
+      return userRow(p, rel, fid);
+    }).join('') + '</div>';
+  }
+  html += '</section>';
+  root.innerHTML = html;
+}
+async function refreshAdmin() {
+  if (!state.profile || state.profile.role !== 'admin') return;
+  await loadAdminData();
+  renderAdminBody();
+  toast('后台数据已刷新', 'success');
+}
+function renderAdminTabs() {
+  const root = byId('adminTabs');
+  if (!root) return;
+  const tabs = [['overview', '概览'], ['logs', '日志'], ['users', '用户'], ['files', '全部文件'], ['shares', '分享']];
+  root.innerHTML = tabs.map(function (tab) {
+    return '<button class="tab-btn' + (state.adminTab === tab[0] ? ' active' : '') + '" type="button" data-admin-tab="' + tab[0] + '">' + tab[1] + '</button>';
+  }).join('');
+}
+async function enterAdmin() {
+  renderAdminTabs();
+  const body = byId('adminBody');
+  if (body) body.innerHTML = '<div class="empty">正在读取后台数据…</div>';
+  await loadAdminData();
+  renderAdminBody();
+}
+async function loadAdminData() {
+  const results = await Promise.all([
+    restGet('cloud_files', 'select=*&order=created_at.desc'),
+    restGet('folders', 'select=*&order=created_at.desc'),
+    restGet('profiles', 'select=id,uid,username,role,login_state,last_seen,created_at&order=uid.asc'),
+    restGet('file_shares', 'select=*&order=created_at.desc'),
+    restGet('audit_logs', 'select=*&order=created_at.desc&limit=500'),
+    loadUsage()
+  ]);
+  state.adminData = { files: results[0] || [], folders: results[1] || [], profiles: results[2] || [], shares: results[3] || [], logs: results[4] || [], usage: results[5] };
+}
+function adminStats() {
+  const d = state.adminData;
+  if (!d) return null;
+  const liveFiles = d.files.filter(function (f) { return !f.deleted_at; });
+  const now = Date.now();
+  const activeShares = d.shares.filter(function (s) { return !s.revoked_at && (!s.expires_at || new Date(s.expires_at).getTime() > now); });
+  return {
+    users: d.profiles.length,
+    online: d.profiles.filter(function (p) { return p.login_state === 1; }).length,
+    files: liveFiles.length,
+    pool: liveFiles.filter(function (f) { return f.owner_id === null; }).length,
+    deleted: d.files.filter(function (f) { return !!f.deleted_at; }).length,
+    hidden: liveFiles.filter(function (f) { return !!f.hidden; }).length,
+    shares: d.shares.length,
+    activeShares: activeShares.length,
+    logs: d.logs.length,
+    used: d.usage && d.usage.ready ? d.usage.used : 0
+  };
+}
+function adminProfileName(id) {
+  const p = state.adminData && state.adminData.profiles.find(function (x) { return x.id === id; });
+  return p ? p.username : '未知用户';
+}
+function adminFolderName(id) {
+  if (!id) return '根目录';
+  const map = {};
+  (state.adminData.folders || []).forEach(function (f) { map[f.id] = f; });
+  const trail = [];
+  let cur = id;
+  let guard = 0;
+  while (cur && map[cur] && guard < 100) { trail.unshift(map[cur].name); cur = map[cur].parent_id || null; guard += 1; }
+  return trail.length ? trail.join(' / ') : '未知目录';
+}
+function logDetailText(detail) {
+  if (!detail || typeof detail !== 'object') return '';
+  try { return JSON.stringify(detail); } catch (err) { return ''; }
+}
+function actionLabel(action) {
+  return ACTION_LABELS[action] || action || '操作';
+}
+function renderAdminBody() {
+  const root = byId('adminBody');
+  if (!root || !state.adminData) return;
+  const d = state.adminData;
+  if (state.adminTab === 'overview') {
+    const s = adminStats();
+    root.innerHTML = '<div class="stat-grid">'
+      + '<div class="stat"><div class="stat-num">' + s.users + '</div><div class="stat-label">用户数</div></div>'
+      + '<div class="stat"><div class="stat-num">' + s.online + '</div><div class="stat-label">当前在线</div></div>'
+      + '<div class="stat"><div class="stat-num">' + s.files + '</div><div class="stat-label">文件总数</div></div>'
+      + '<div class="stat"><div class="stat-num">' + s.pool + '</div><div class="stat-label">未分类文件</div></div>'
+      + '<div class="stat"><div class="stat-num">' + s.hidden + '</div><div class="stat-label">隐藏文件</div></div>'
+      + '<div class="stat"><div class="stat-num">' + s.deleted + '</div><div class="stat-label">已删除文件</div></div>'
+      + '<div class="stat"><div class="stat-num">' + s.activeShares + ' / ' + s.shares + '</div><div class="stat-label">有效 / 全部分享</div></div>'
+      + '<div class="stat"><div class="stat-num">' + esc(fmtBytes(s.used)) + '</div><div class="stat-label">已用容量 / ' + esc(fmtBytes(TOTAL_CAPACITY)) + '</div></div>'
+      + '</div>'
+      + '<section class="admin-section"><div class="admin-section-head"><h3 class="section-title">最近动态</h3></div>'
+      + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>详情</th></tr></thead><tbody>'
+      + d.logs.slice(0, 8).map(function (log) {
+        return '<tr><td>' + esc(fmtFull(log.created_at)) + '</td><td>' + esc(log.actor_name) + (log.actor_uid ? ' <span class="tiny">UID ' + esc(log.actor_uid) + '</span>' : '') + '</td><td>' + esc(actionLabel(log.action)) + '</td><td><span class="log-detail">' + esc(logDetailText(log.detail)) + '</span></td></tr>';
+      }).join('')
+      + '</tbody></table></div></section>';
+    return;
+  }
+  if (state.adminTab === 'logs') {
+    const actions = Array.from(new Set(d.logs.map(function (log) { return log.action; }))).sort();
+    const f = state.logFilter;
+    const rows = d.logs.filter(function (log) {
+      if (f.action && log.action !== f.action) return false;
+      const hay = [log.actor_name, log.actor_uid || '', log.action, actionLabel(log.action), log.target_type || '', log.target_id || '', logDetailText(log.detail)].join(' ').toLowerCase();
+      return !f.q || hay.indexOf(f.q.toLowerCase()) >= 0;
+    });
+    root.innerHTML = '<div class="filter-row">'
+      + '<select class="select" id="logAction" aria-label="按动作筛选"><option value="">全部动作</option>' + actions.map(function (a) { return '<option value="' + esc(a) + '"' + (f.action === a ? ' selected' : '') + '>' + esc(actionLabel(a)) + '</option>'; }).join('') + '</select>'
+      + '<input class="input" id="logQuery" type="search" placeholder="搜索账号、文件名或详情" value="' + esc(f.q) + '" aria-label="搜索日志">'
+      + '<button class="btn btn-sm" type="button" data-action="filter-logs">筛选</button>'
+      + '<span class="muted">显示 ' + rows.length + ' / ' + d.logs.length + ' 条</span></div>'
+      + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>详情</th></tr></thead><tbody>'
+      + (rows.length ? rows.map(function (log) {
+        return '<tr><td>' + esc(fmtFull(log.created_at)) + '</td><td>' + esc(log.actor_name) + (log.actor_uid ? '<br><span class="tiny">UID ' + esc(log.actor_uid) + '</span>' : '') + '</td><td>' + esc(actionLabel(log.action)) + '</td><td>' + esc((log.target_type || '') + ' ' + (log.target_id || '')) + '</td><td><span class="log-detail">' + esc(logDetailText(log.detail)) + '</span></td></tr>';
+      }).join('') : '<tr><td colspan="5"><span class="muted">没有匹配的日志。</span></td></tr>')
+      + '</tbody></table></div>';
+    const input = byId('logQuery');
+    if (input) input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); state.logFilter.q = input.value.trim(); state.logFilter.action = byId('logAction').value; renderAdminBody(); } });
+    return;
+  }
+  if (state.adminTab === 'users') {
+    root.innerHTML = '<p class="muted">新账号由部署方在 Supabase Auth 创建；这里可以查看用户、在线状态和调整角色。注册入口暂未开放。</p>'
+      + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>用户</th><th>UID</th><th>角色</th><th>状态</th><th>最近活跃</th><th>操作</th></tr></thead><tbody>'
+      + d.profiles.map(function (p) {
+        const self = p.id === state.profile.id;
+        return '<tr><td><span class="u-avatar" style="display:inline-grid;vertical-align:middle;margin-right:8px">' + esc(avatarOf(p.username)) + '</span>' + esc(p.username) + '</td>'
+          + '<td>' + esc(uidText(p)) + '</td>'
+          + '<td>' + (p.role === 'admin' ? '<span class="badge admin">管理员</span>' : '<span class="badge">普通用户</span>') + '</td>'
+          + '<td>' + (p.login_state === 1 ? '<span class="state-on">在线</span>' : '<span class="state-off">离线</span>') + '</td>'
+          + '<td>' + esc(p.last_seen ? fmtFull(p.last_seen) : '—') + '</td>'
+          + '<td>' + (self ? '<span class="muted">当前账号</span>' : '<button class="link-btn" type="button" data-action="admin-role" data-id="' + esc(p.id) + '" data-role="' + esc(p.role) + '" data-name="' + esc(p.username) + '">' + (p.role === 'admin' ? '设为普通用户' : '设为管理员') + '</button>') + '</td></tr>';
+      }).join('')
+      + '</tbody></table></div>';
+    return;
+  }
+  if (state.adminTab === 'files') {
+    root.innerHTML = '<div class="table-wrap"><table class="admin-table"><thead><tr><th>文件</th><th>归属</th><th>位置</th><th>大小</th><th>状态</th><th>操作</th></tr></thead><tbody>'
+      + (d.files.length ? d.files.map(function (f) {
+        const owner = f.owner_id ? adminProfileName(f.owner_id) : '未分类';
+        const flags = [];
+        if (f.hidden) flags.push('<span class="badge">隐藏</span>');
+        if (f.deleted_at) flags.push('<span class="badge">已删除</span>');
+        let acts = '<button class="link-btn" type="button" data-action="admin-hide" data-id="' + esc(f.id) + '" data-hidden="' + (f.hidden ? '1' : '0') + '">' + (f.hidden ? '取消隐藏' : '隐藏') + '</button>';
+        if (f.deleted_at) acts += '<button class="link-btn" type="button" data-action="admin-restore" data-id="' + esc(f.id) + '">恢复</button>';
+        else acts += '<button class="link-btn danger" type="button" data-action="admin-delete" data-id="' + esc(f.id) + '" data-name="' + esc(f.name) + '">删除</button>';
+        return '<tr><td>' + esc(f.name) + '</td><td>' + esc(owner) + '</td><td>' + esc(f.owner_id ? adminFolderName(f.folder_id) : '未分类') + '</td><td>' + esc(fmtBytes(f.size)) + '</td><td>' + (flags.length ? flags.join(' ') : '<span class="muted">正常</span>') + '</td><td>' + acts + '</td></tr>';
+      }).join('') : '<tr><td colspan="6"><span class="muted">暂无文件。</span></td></tr>')
+      + '</tbody></table></div>';
+    return;
+  }
+  if (state.adminTab === 'shares') {
+    const now = Date.now();
+    root.innerHTML = '<div class="table-wrap"><table class="admin-table"><thead><tr><th>文件</th><th>创建人</th><th>提取码</th><th>下载</th><th>有效期</th><th>状态</th><th>操作</th></tr></thead><tbody>'
+      + (d.shares.length ? d.shares.map(function (s) {
+        const file = d.files.find(function (f) { return f.id === s.file_id; });
+        const expired = s.expires_at && new Date(s.expires_at).getTime() <= now;
+        const status = s.revoked_at ? '已撤销' : expired ? '已过期' : '有效';
+        return '<tr><td>' + esc(file ? file.name : '文件已删除') + '<br><span class="tiny">' + esc(s.token) + '</span></td>'
+          + '<td>' + esc(adminProfileName(s.created_by)) + '</td><td>' + (s.code_hash ? '有' : '无') + '</td><td>' + esc(String(s.downloads || 0)) + '</td>'
+          + '<td>' + esc(s.expires_at ? fmtFull(s.expires_at) : '永久') + '</td><td>' + esc(status) + '</td>'
+          + '<td>' + (status === '有效' ? '<button class="link-btn danger" type="button" data-action="admin-share-revoke" data-id="' + esc(s.id) + '">撤销</button>' : '—') + '</td></tr>';
+      }).join('') : '<tr><td colspan="7"><span class="muted">还没有分享记录。</span></td></tr>')
+      + '</tbody></table></div>';
+    return;
+  }
+}
+function openConfirm(title, desc, confirmText, danger, onConfirm) {
+  openModal(modalShell(title, desc, '', '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" type="button" id="confirmGo">' + esc(confirmText || '确认') + '</button>'));
+  const btn = byId('confirmGo');
+  btn.addEventListener('click', async function () {
+    btn.disabled = true;
+    btn.textContent = '处理中…';
+    try {
+      await onConfirm();
+      closeModal();
+    } catch (err) {
+      toast(errorMessage(err), 'error');
+      btn.disabled = false;
+      btn.textContent = confirmText || '确认';
+    }
+  });
+  btn.focus();
+}
+function openClaim(file) {
+  const defaultName = file.name;
+  const body = '<form id="claimForm">'
+    + '<div class="field"><label for="claimName">保存为</label><input id="claimName" type="text" maxlength="255" value="' + esc(defaultName) + '" required></div>'
+    + '<div class="field"><label for="claimFolder">保存到</label><select id="claimFolder">' + folderOptionsHtml('') + '</select></div>'
+    + '<div class="field"><label for="claimNewFolder">新建文件夹（可选）</label><div class="btn-row"><input id="claimNewFolder" type="text" maxlength="80" placeholder="新文件夹名称" style="flex:1 1 160px"><button class="btn btn-sm" type="button" id="claimNewFolderBtn">新建并选中</button></div><p class="hint">新文件夹会建在当前选中的位置下面；建好后会自动选中。</p></div>'
+    + '<p class="hint">确认后，文件会从“未分类”移动到你的云盘。</p><p class="form-error" id="claimError" hidden></p>'
+    + '</form>';
+  openModal(modalShell('认领文件', '选一个位置，把文件搬进你的云盘。', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="claimForm" id="claimSubmit">确认认领</button>'));
+  byId('claimForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('claimError'); err.hidden = true;
+    const name = byId('claimName').value.trim();
+    if (!name) { err.textContent = '请输入文件名'; err.hidden = false; return; }
+    const folder = byId('claimFolder').value || null;
+    const btn = byId('claimSubmit'); btn.disabled = true; btn.textContent = '认领中…';
+    try {
+      await rpc('claim_file', { p_file_id: file.id, p_folder_id: folder, p_new_name: name });
+      closeModal();
+      toast('已认领：' + name, 'success');
+      await loadCore();
+      renderCurrentTable();
+    } catch (e) {
+      err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '确认认领';
+    }
+  });
+  byId('claimNewFolderBtn').addEventListener('click', async function () {
+    const err = byId('claimError'); err.hidden = true;
+    const input = byId('claimNewFolder');
+    const name = input.value.trim();
+    if (!name) { err.textContent = '请输入新文件夹名称'; err.hidden = false; input.focus(); return; }
+    const parent = byId('claimFolder').value || null;
+    const btn = byId('claimNewFolderBtn'); btn.disabled = true;
+    try {
+      const created = await rpc('create_folder', { p_name: name, p_parent_id: parent });
+      await loadCore();
+      const select = byId('claimFolder');
+      select.innerHTML = folderOptionsHtml(created.id);
+      input.value = '';
+      toast('文件夹已创建：' + name, 'success');
+    } catch (e) {
+      err.textContent = errorMessage(e); err.hidden = false;
+    } finally { btn.disabled = false; }
+  });
+}
+function openNewFolder() {
+  const parent = state.folderId || null;
+  const body = '<form id="folderForm"><div class="field"><label for="folderName">文件夹名称</label><input id="folderName" type="text" maxlength="80" placeholder="例如：课程资料" required></div><p class="hint">建在：' + esc(folderLabel(parent)) + '</p><p class="form-error" id="folderError" hidden></p></form>';
+  openModal(modalShell('新建文件夹', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="folderForm" id="folderSubmit">创建</button>'));
+  byId('folderName').focus();
+  byId('folderForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('folderError'); err.hidden = true;
+    const name = byId('folderName').value.trim();
+    if (!name) { err.textContent = '请输入文件夹名称'; err.hidden = false; return; }
+    const btn = byId('folderSubmit'); btn.disabled = true; btn.textContent = '创建中…';
+    try {
+      await rpc('create_folder', { p_name: name, p_parent_id: parent });
+      closeModal();
+      toast('文件夹已创建：' + name, 'success');
+      await loadCore();
+      renderMine();
+    } catch (e) {
+      err.textContent = /duplicate|unique/i.test(errorMessage(e)) ? '已存在同名文件夹' : errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '创建';
+    }
+  });
+}
+function openRenameFile(file) {
+  const body = '<form id="renameFileForm"><div class="field"><label for="renameFileName">文件名</label><input id="renameFileName" type="text" maxlength="255" value="' + esc(file.name) + '" required></div><p class="form-error" id="renameFileError" hidden></p></form>';
+  openModal(modalShell('重命名文件', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="renameFileForm" id="renameFileSubmit">保存</button>'));
+  byId('renameFileName').focus(); byId('renameFileName').select();
+  byId('renameFileForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('renameFileError'); err.hidden = true;
+    const name = byId('renameFileName').value.trim();
+    if (!name) { err.textContent = '请输入文件名'; err.hidden = false; return; }
+    const btn = byId('renameFileSubmit'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      await rpc('rename_file', { p_file_id: file.id, p_new_name: name });
+      closeModal(); toast('已重命名：' + name, 'success'); await loadCore(); renderCurrentTable();
+    } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '保存'; }
+  });
+}
+function openMove(file) {
+  const body = '<form id="moveForm"><div class="field"><label for="moveFolder">移动到</label><select id="moveFolder">' + folderOptionsHtml(file.folder_id || '') + '</select></div><p class="form-error" id="moveError" hidden></p></form>';
+  openModal(modalShell('移动文件', '把「' + file.name + '」移到你的另一个目录。', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="moveForm" id="moveSubmit">移动</button>'));
+  byId('moveForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('moveError'); err.hidden = true;
+    const folder = byId('moveFolder').value || null;
+    const btn = byId('moveSubmit'); btn.disabled = true; btn.textContent = '移动中…';
+    try {
+      await rpc('move_file', { p_file_id: file.id, p_folder_id: folder });
+      closeModal(); toast('已移动：' + file.name, 'success'); await loadCore(); renderCurrentTable();
+    } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '移动'; }
+  });
+}
+function openRenameFolder(folder) {
+  const body = '<form id="renameFolderForm"><div class="field"><label for="renameFolderName">文件夹名称</label><input id="renameFolderName" type="text" maxlength="80" value="' + esc(folder.name) + '" required></div><p class="form-error" id="renameFolderError" hidden></p></form>';
+  openModal(modalShell('重命名文件夹', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="renameFolderForm" id="renameFolderSubmit">保存</button>'));
+  byId('renameFolderName').focus(); byId('renameFolderName').select();
+  byId('renameFolderForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('renameFolderError'); err.hidden = true;
+    const name = byId('renameFolderName').value.trim();
+    if (!name) { err.textContent = '请输入文件夹名称'; err.hidden = false; return; }
+    const btn = byId('renameFolderSubmit'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      await rpc('rename_folder', { p_folder_id: folder.id, p_new_name: name });
+      closeModal(); toast('文件夹已重命名：' + name, 'success'); await loadCore(); renderMine();
+    } catch (e) { err.textContent = /duplicate|unique/i.test(errorMessage(e)) ? '已存在同名文件夹' : errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '保存'; }
+  });
+}
+function openDeleteFile(file) {
+  openConfirm('删除文件', '确定删除「' + file.name + '」吗？文件会从列表里消失；管理员可在后台恢复记录。', '删除', true, async function () {
+    await rpc('delete_file', { p_file_id: file.id });
+    state.selected.delete(file.id);
+    await loadCore(); renderCurrentTable(); toast('已删除：' + file.name, 'success');
+  });
+}
+function openDeleteFolder(folder) {
+  openConfirm('删除文件夹', '确定删除文件夹「' + folder.name + '」吗？里面的文件和子文件夹也会一起被删除；管理员可在后台恢复文件记录。', '删除', true, async function () {
+    await rpc('delete_folder', { p_folder_id: folder.id });
+    await loadCore(); renderMine(); toast('已删除文件夹：' + folder.name, 'success');
+  });
+}
+function openShare(file) {
+  const body = '<form id="shareForm">'
+    + '<p class="hint">给「' + esc(file.name) + '」生成分享链接。链接会使用副域名 ' + esc(CONFIG.shareOrigin) + '。</p>'
+    + '<div class="field"><label for="shareCode">提取码（留空则无需提取码）</label><div class="btn-row"><input id="shareCode" type="text" maxlength="12" autocomplete="off" placeholder="4-12 位字母或数字" style="flex:1 1 140px"><button class="btn btn-sm" type="button" id="shareCodeRandom">随机生成</button></div></div>'
+    + '<div class="field"><label for="shareExpiry">有效期</label><select id="shareExpiry"><option value="">永久有效</option><option value="24">1 天</option><option value="168">7 天</option><option value="720">30 天</option></select></div>'
+    + '<p class="form-error" id="shareError" hidden></p>'
+    + '</form>';
+  openModal(modalShell('分享文件', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="shareForm" id="shareSubmit">生成链接</button>'));
+  byId('shareCodeRandom').addEventListener('click', function () { byId('shareCode').value = randomCode(); });
+  byId('shareForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('shareError'); err.hidden = true;
+    const code = byId('shareCode').value.trim();
+    const hours = byId('shareExpiry').value ? Number(byId('shareExpiry').value) : null;
+    if (code && !/^[A-Za-z0-9]{4,12}$/.test(code)) { err.textContent = '提取码需为 4-12 位字母或数字'; err.hidden = false; return; }
+    const btn = byId('shareSubmit'); btn.disabled = true; btn.textContent = '生成中…';
+    try {
+      const created = await rpc('create_share', { p_file_id: file.id, p_code: code || null, p_expires_hours: hours });
+      const link = CONFIG.shareOrigin.replace(/\/+$/, '') + '/' + created.token;
+      const message = '我用【小飞棍网盘】给你分享了一个文件，点击下方链接即可查看\n' + link;
+      const result = '<div class="share-link">' + esc(link) + '</div>'
+        + (code ? '<div class="share-code">' + esc(code) + '</div><p class="hint">提取码只在这里显示一次，请单独告诉对方。</p>' : '<p class="hint">这个分享没有提取码，对方打开链接即可下载。</p>')
+        + '<div class="share-message" id="shareMessage">' + esc(message) + '</div>'
+        + '<div class="btn-row"><button class="btn btn-primary btn-sm" type="button" id="copyShareMessage">复制分享文案</button>' + (code ? '<button class="btn btn-sm" type="button" id="copyShareCode">复制提取码</button>' : '') + '<button class="btn btn-sm" type="button" id="copyShareLink">复制链接</button></div>';
+      openModal(modalShell('分享已生成', '', result, '<button class="btn" type="button" data-action="close-modal">完成</button>'));
+      byId('copyShareMessage').addEventListener('click', function () { copyText(message, '分享文案已复制'); });
+      byId('copyShareLink').addEventListener('click', function () { copyText(link, '链接已复制'); });
+      if (code) byId('copyShareCode').addEventListener('click', function () { copyText(code, '提取码已复制'); });
+    } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '生成链接'; }
+  });
+}
+function resetPicker(dest) {
+  state.pickDest = dest;
+  const picker = byId('filePicker');
+  if (picker) { picker.value = ''; picker.click(); }
+}
+async function handleFiles(fileList, dest, folderId) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  if (dest === 'personal' && !state.profile) dest = 'pool';
+  let rejected = 0;
+  files.forEach(function (file) {
+    if (!file || file.size === 0) { rejected += 1; return; }
+    const task = {
+      id: makeId(), file: file, name: file.name || '未命名文件', size: file.size,
+      dest: dest, folderId: dest === 'personal' ? (folderId || null) : null,
+      status: 'waiting', progress: 0, uploaded: 0, error: '', note: '', parts: [], serverId: null
+    };
+    state.tasks.push(task);
+  });
+  if (rejected) toast('有 ' + rejected + ' 个空文件无法上传', 'error');
+  renderUploadTray();
+  processUploadQueue();
+}
+function activeUploads() {
+  return state.tasks.some(function (t) { return t.status === 'waiting' || t.status === 'uploading'; });
+}
+function renderUploadTray() {
+  const tray = byId('uploadTray');
+  if (!tray) return;
+  if (!state.tasks.length) { tray.hidden = true; tray.innerHTML = ''; return; }
+  tray.hidden = false;
+  const hasDone = state.tasks.some(function (t) { return t.status === 'done'; });
+  let html = '<div class="tray-head"><span>上传任务' + (activeUploads() ? ' · 上传中' : '') + '</span>'
+    + (hasDone ? '<button class="link-btn" type="button" data-action="clear-done">清空已完成</button>' : '') + '</div><div class="tray-body">';
+  state.tasks.forEach(function (task) {
+    const pct = task.status === 'done' ? 100 : Math.min(100, Math.max(0, task.size ? (task.uploaded / task.size) * 100 : 0));
+    let status = '等待中';
+    if (task.status === 'uploading') status = task.note || '上传中';
+    if (task.status === 'done') status = '上传完成';
+    if (task.status === 'error') status = '上传失败';
+    html += '<div class="task ' + task.status + '">'
+      + '<div class="task-name">' + esc(task.name) + '</div>'
+      + '<div class="task-meta"><span>' + esc(status) + '</span><span>' + esc(fmtBytes(task.uploaded)) + ' / ' + esc(fmtBytes(task.size)) + '</span></div>'
+      + '<div class="task-bar" aria-hidden="true"><i style="width:' + pct.toFixed(2) + '%"></i></div>'
+      + (task.status === 'error' ? '<div class="task-meta"><span>' + esc(task.error || '上传失败') + '</span></div><div class="task-actions"><button class="link-btn" type="button" data-action="retry-upload" data-id="' + esc(task.id) + '">重试</button></div>' : '')
+      + '</div>';
+  });
+  html += '</div>';
+  tray.innerHTML = html;
+}
+async function processUploadQueue() {
+  if (state.uploading) return;
+  state.uploading = true;
+  try {
+    while (true) {
+      const task = state.tasks.find(function (t) { return t.status === 'waiting'; });
+      if (!task) break;
+      await uploadOne(task);
+    }
+  } finally { state.uploading = false; }
+}
+function uploadPart(serverId, path, blob, onProgress) {
+  return new Promise(function (resolve, reject) {
+    const srv = SERVER_MAP[serverId];
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', srv.url.replace(/\/+$/, '') + '/storage/v1/object/' + encodeURIComponent(CONFIG.bucket) + '/' + encodePath(path), true);
+    xhr.setRequestHeader('apikey', srv.key);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + srv.key);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    xhr.setRequestHeader('x-upsert', 'false');
+    xhr.timeout = 0;
+    xhr.upload.onprogress = function (event) { if (event.lengthComputable && onProgress) onProgress(event.loaded); };
+    xhr.onload = function () {
+      let body = null;
+      try { body = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch (err) {}
+      const duplicate = body && (String(body.statusCode) === '409' || /already exists|duplicate/i.test(JSON.stringify(body)));
+      if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 409 || duplicate) resolve();
+      else {
+        const err = new Error((body && (body.message || body.error)) || ('上传分片失败（HTTP ' + xhr.status + '）'));
+        err.status = xhr.status;
+        reject(err);
+      }
+    };
+    xhr.onerror = function () { const err = new Error('网络异常'); err.network = true; reject(err); };
+    xhr.ontimeout = function () { const err = new Error('网络超时'); err.network = true; reject(err); };
+    xhr.onabort = function () { const err = new Error('上传被中断'); err.network = true; reject(err); };
+    try { xhr.send(blob); } catch (err) { reject(err); }
+  });
+}
+async function uploadPartWithRetry(task, serverId, path, blob, onProgress) {
+  let attempts = 0;
+  while (true) {
+    attempts += 1;
+    try {
+      task.note = '';
+      await uploadPart(serverId, path, blob, onProgress);
+      return;
+    } catch (err) {
+      const status = err && err.status;
+      if (status && status !== 408 && status !== 425 && status !== 429 && status < 500) throw err;
+      if (attempts > 2) { task.note = '网络波动，继续重试'; renderUploadTray(); }
+      await sleep(Math.min(6000, 800 + attempts * 500));
+    }
+  }
+}
+async function uploadOne(task) {
+  task.status = 'uploading';
+  task.note = '';
+  task.error = '';
+  task.progress = 0;
+  task.uploaded = 0;
+  renderUploadTray();
+  try {
+    const usage = await loadUsage();
+    if (!usage || !usage.ready) throw new Error('无法读取存储容量，请稍后重试');
+    const totalFree = usage.free1 + usage.free2;
+    if (task.size > totalFree) throw new Error('空间不足，当前剩余 ' + fmtBytes(totalFree));
+    if (task.dest === 'personal' && !state.profile) throw new Error('请先登录');
+    const id = makeId();
+    const count = Math.max(1, Math.ceil(task.size / CONFIG.partSize));
+    const plan = [];
+    let free1 = usage.free1;
+    let free2 = usage.free2;
+    for (let i = 0; i < count; i += 1) {
+      const start = i * CONFIG.partSize;
+      const end = Math.min(task.size, start + CONFIG.partSize);
+      const length = end - start;
+      let serverId;
+      if (free1 >= free2) {
+        if (free1 >= length) serverId = 1;
+        else if (free2 >= length) serverId = 2;
+        else throw new Error('空间不足，无法继续上传');
+      } else {
+        if (free2 >= length) serverId = 2;
+        else if (free1 >= length) serverId = 1;
+        else throw new Error('空间不足，无法继续上传');
+      }
+      if (serverId === 1) free1 -= length; else free2 -= length;
+      plan.push({ index: i, serverId: serverId, start: start, end: end, path: partPath(id, i), n: length });
+    }
+    let uploadedBefore = 0;
+    const parts = [];
+    for (let i = 0; i < plan.length; i += 1) {
+      const part = plan[i];
+      const blob = task.file.slice(part.start, part.end);
+      const serverId = part.serverId;
+      await uploadPartWithRetry(task, serverId, part.path, blob, function (loaded) {
+        task.uploaded = Math.min(task.size, uploadedBefore + loaded);
+        task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
+        renderUploadTray();
+      });
+      uploadedBefore += part.n;
+      task.uploaded = uploadedBefore;
+      task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
+      parts.push({ s: serverId, p: part.path, n: part.n });
+      renderUploadTray();
+    }
+    const dest = task.dest === 'personal' && state.profile ? 'personal' : 'pool';
+    const reg = await rpc('register_upload', {
+      p_id: id,
+      p_name: task.name,
+      p_size: task.size,
+      p_mime: task.file.type || 'application/octet-stream',
+      p_parts: parts,
+      p_dest: dest,
+      p_folder_id: dest === 'personal' ? task.folderId : null
+    }, !state.profile);
+    task.status = 'done';
+    task.uploaded = task.size;
+    task.progress = 100;
+    task.note = '';
+    renderUploadTray();
+    toast('上传完成：' + task.name, 'success');
+    if (state.profile) {
+      await loadCore();
+      if (state.view === 'pool' || state.view === 'mine') renderCurrentTable();
+    }
+  } catch (err) {
+    task.status = 'error';
+    task.error = errorMessage(err);
+    renderUploadTray();
+    toast('上传失败：' + task.name + '（' + task.error + '）', 'error');
+  }
+}
+async function downloadFileById(fileId, silent) {
+  if (state.downloadSet.has(fileId)) return false;
+  state.downloadSet.add(fileId);
+  try {
+    const file = await rpc('download_file', { p_file_id: fileId });
+    if (!file || !Array.isArray(file.parts) || !file.parts.length) throw new Error('文件记录损坏');
+    if (!silent) toast('正在下载：' + file.name, 'info');
+    const chunks = [];
+    for (let i = 0; i < file.parts.length; i += 1) {
+      const part = file.parts[i];
+      const res = await fetch(publicObjectUrl(part.s, part.p), { cache: 'no-store' });
+      if (!res.ok) throw new Error('第 ' + (i + 1) + '/' + file.parts.length + ' 个分片下载失败（HTTP ' + res.status + '）');
+      chunks.push(await res.blob());
+    }
+    const blob = new Blob(chunks, { type: file.mime || 'application/octet-stream' });
+    if (Number(blob.size) !== Number(file.size)) throw new Error('合并后的文件大小与记录不一致');
+    saveBlob(blob, file.name);
+    toast('下载已开始：' + file.name, 'success');
+    return true;
+  } catch (err) {
+    toast('下载失败：' + errorMessage(err), 'error');
+    return false;
+  } finally { state.downloadSet.delete(fileId); }
+}
+async function batchDownload() {
+  const files = currentSelectableFiles().filter(function (f) { return state.selected.has(f.id); });
+  if (!files.length) { toast('先勾选要下载的文件', 'info'); return; }
+  toast('开始下载已选的 ' + files.length + ' 个文件', 'info');
+  for (let i = 0; i < files.length; i += 1) {
+    const ok = await downloadFileById(files[i].id, true);
+    if (!ok) break;
+    if (i < files.length - 1) await sleep(350);
+  }
+}
+function openAdminRole(id, currentRole, name) {
+  const target = currentRole === 'admin' ? 'user' : 'admin';
+  openConfirm('修改角色', '把「' + name + '」设为' + (target === 'admin' ? '管理员' : '普通用户') + '？', '确认', false, async function () {
+    await rpc('admin_set_role', { p_user_id: id, p_role: target });
+    await loadAdminData(); renderAdminBody(); toast('角色已更新：' + name, 'success');
+  });
+}
+async function onBeforeUnload(event) {
+  if (state.loggingOut) return;
+  if (state.profile || activeUploads()) {
+    event.preventDefault();
+    event.returnValue = '';
+    return '';
+  }
+  return undefined;
+}
+function onPageHide(event) {
+  if (event && event.persisted) return;
+  if (!state.profile || state.loggingOut || !state.token) return;
+  try {
+    fetch(PRIMARY.url + '/rest/v1/rpc/session_end', {
+      method: 'POST',
+      keepalive: true,
+      headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + state.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_reason: 'leave' })
+    }).catch(function () {});
+  } catch (err) {}
+}
+function findFile(fileId) {
+  return (state.files || []).find(function (f) { return f.id === fileId; }) || (state.adminData && state.adminData.files || []).find(function (f) { return f.id === fileId; }) || null;
+}
+function findFolder(folderId) {
+  return myFolders().find(function (f) { return f.id === folderId; }) || null;
+}
+async function handleAction(action, el) {
+  if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'open-login') { openLogin(); return; }
+  if (action === 'open-register') { openRegister(); return; }
+  if (action === 'home') { if (state.profile) await switchView('pool'); else window.scrollTo(0, 0); return; }
+  if (action === 'pick-pool') { resetPicker('pool'); return; }
+  if (action === 'pick-mine') { if (!state.profile) { openLogin(); return; } resetPicker('personal'); return; }
+  if (action === 'refresh') { await switchView(state.view); toast('已刷新', 'success'); return; }
+  if (action === 'batch-download') { await batchDownload(); return; }
+  if (action === 'new-folder') { openNewFolder(); return; }
+  if (action === 'open-folder') { state.folderId = el.dataset.id || null; state.selected.clear(); renderMine(); return; }
+  if (action === 'download') { await downloadFileById(el.dataset.id, false); return; }
+  if (action === 'claim') { const f = findFile(el.dataset.id); if (f) openClaim(f); return; }
+  if (action === 'share') { const f = findFile(el.dataset.id); if (f) openShare(f); return; }
+  if (action === 'rename') { const f = findFile(el.dataset.id); if (f) openRenameFile(f); return; }
+  if (action === 'move') { const f = findFile(el.dataset.id); if (f) openMove(f); return; }
+  if (action === 'delete') { const f = findFile(el.dataset.id); if (f) openDeleteFile(f); return; }
+  if (action === 'rename-folder') { const f = findFolder(el.dataset.id); if (f) openRenameFolder(f); return; }
+  if (action === 'delete-folder') { const f = findFolder(el.dataset.id); if (f) openDeleteFolder(f); return; }
+  if (action === 'logout') { await doLogout(); return; }
+  if (action === 'clear-done') { state.tasks = state.tasks.filter(function (t) { return t.status !== 'done'; }); renderUploadTray(); return; }
+  if (action === 'retry-upload') {
+    const task = state.tasks.find(function (t) { return t.id === el.dataset.id; });
+    if (task && task.status === 'error') { task.status = 'waiting'; task.error = ''; task.uploaded = 0; task.note = ''; renderUploadTray(); processUploadQueue(); }
+    return;
+  }
+  if (action === 'friend-add') { await rpc('send_friend_request', { p_target: el.dataset.id }); toast('好友申请已发送', 'success'); await loadSocial(); renderNav(); renderFriends(); return; }
+  if (action === 'friend-accept') { await rpc('respond_friend_request', { p_friendship_id: el.dataset.id, p_accept: true }); toast('已通过好友申请', 'success'); await loadSocial(); renderNav(); renderFriends(); if (state.view === 'messages') { renderChannels(); } return; }
+  if (action === 'friend-reject') { await rpc('respond_friend_request', { p_friendship_id: el.dataset.id, p_accept: false }); toast('已拒绝好友申请', 'info'); await loadSocial(); renderNav(); renderFriends(); return; }
+  if (action === 'friend-remove') {
+    openConfirm('删除好友', '删除后双方不能再发私信，公共群聊不受影响。', '删除', true, async function () {
+      await rpc('remove_friend', { p_friendship_id: el.dataset.id });
+      await loadSocial(); renderNav(); renderFriends(); toast('已删除好友', 'success');
+      if (state.view === 'messages') { renderChannels(); await loadChat(); }
+    });
+    return;
+  }
+  if (action === 'friend-message') { state.chatRoom = el.dataset.id; await switchView('messages'); return; }
+  if (action === 'admin-refresh') { await refreshAdmin(); return; }
+  if (action === 'filter-logs') {
+    state.logFilter.action = byId('logAction') ? byId('logAction').value : '';
+    state.logFilter.q = byId('logQuery') ? byId('logQuery').value.trim() : '';
+    renderAdminBody(); return;
+  }
+  if (action === 'admin-role') { openAdminRole(el.dataset.id, el.dataset.role, el.dataset.name || ''); return; }
+  if (action === 'admin-hide') {
+    const id = el.dataset.id;
+    const hidden = el.dataset.hidden === '1';
+    await rpc('admin_set_hidden', { p_file_id: id, p_hidden: !hidden });
+    await loadAdminData(); await loadCore(); renderAdminBody(); toast(hidden ? '已取消隐藏' : '已隐藏文件', 'success'); return;
+  }
+  if (action === 'admin-delete') {
+    const id = el.dataset.id;
+    const name = el.dataset.name || '';
+    openConfirm('删除文件', '确定删除「' + name + '」吗？可在全部文件里恢复记录。', '删除', true, async function () {
+      await rpc('delete_file', { p_file_id: id });
+      await loadAdminData(); await loadCore(); renderAdminBody(); toast('已删除：' + name, 'success');
+    });
+    return;
+  }
+  if (action === 'admin-restore') {
+    await rpc('admin_restore_file', { p_file_id: el.dataset.id });
+    await loadAdminData(); await loadCore(); renderAdminBody(); toast('文件已恢复', 'success'); return;
+  }
+  if (action === 'admin-share-revoke') {
+    openConfirm('撤销分享', '撤销后这个链接立刻失效。', '撤销', true, async function () {
+      await rpc('revoke_share', { p_share_id: el.dataset.id });
+      await loadAdminData(); renderAdminBody(); toast('分享已撤销', 'success');
+    });
+    return;
+  }
+}
+async function onClick(event) {
+  const nav = event.target.closest('[data-nav]');
+  if (nav) { try { await switchView(nav.dataset.nav); } catch (err) { toast(errorMessage(err), 'error'); } return; }
+  const tab = event.target.closest('[data-admin-tab]');
+  if (tab) { state.adminTab = tab.dataset.adminTab; renderAdminTabs(); renderAdminBody(); return; }
+  const channel = event.target.closest('[data-channel]');
+  if (channel) { state.chatRoom = channel.dataset.channel; renderChannels(); await loadChat(); return; }
+  const el = event.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === 'pick-pool' || action === 'pick-mine') {
+    event.preventDefault();
+  }
+  try { await handleAction(action, el); }
+  catch (err) { toast(errorMessage(err), 'error'); }
+}
+function onChange(event) {
+  const selectAll = event.target.closest('[data-select-all]');
+  if (selectAll) {
+    const ids = currentSelectableIds();
+    if (selectAll.checked) ids.forEach(function (id) { state.selected.add(id); });
+    else ids.forEach(function (id) { state.selected.delete(id); });
+    renderCurrentTable();
+    return;
+  }
+  const box = event.target.closest('[data-select-file]');
+  if (box) {
+    const id = box.dataset.selectFile;
+    if (box.checked) state.selected.add(id);
+    else state.selected.delete(id);
+    renderCurrentTable();
+  }
+}
+function onKey(event) {
+  if (event.key === 'Escape') {
+    if (byId('modalRoot').innerHTML) closeModal();
+  }
+}
+function bindEvents() {
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('beforeunload', onBeforeUnload);
+  window.addEventListener('pagehide', onPageHide);
+  const picker = byId('filePicker');
+  if (picker) {
+    picker.addEventListener('change', function () {
+      const files = Array.from(picker.files || []);
+      picker.value = '';
+      if (files.length) handleFiles(files, state.pickDest, state.folderId);
+    });
+  }
+  const zones = [['guestDrop', 'pool'], ['poolDrop', 'pool'], ['mineDrop', 'personal']];
+  zones.forEach(function (pair) {
+    const zone = byId(pair[0]);
+    if (!zone) return;
+    zone.addEventListener('dragenter', function (event) { event.preventDefault(); zone.classList.add('drag'); });
+    zone.addEventListener('dragover', function (event) { event.preventDefault(); zone.classList.add('drag'); });
+    zone.addEventListener('dragleave', function (event) { event.preventDefault(); zone.classList.remove('drag'); });
+    zone.addEventListener('drop', function (event) {
+      event.preventDefault(); zone.classList.remove('drag');
+      const files = Array.from(event.dataTransfer.files || []);
+      if (files.length) handleFiles(files, pair[1], state.folderId);
+    });
+  });
+  const form = byId('chatForm');
+  if (form) form.addEventListener('submit', onChatSubmit);
+  const input = byId('chatInput');
+  if (input) input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); onChatSubmit(event); }
+  });
+}
+async function boot() {
+  bindEvents();
+  renderTopActions();
+  const sess = readSession();
+  if (sess && sess.access_token) {
+    state.token = sess.access_token;
+    state.refreshToken = sess.refresh_token || null;
+    state.expiresAt = Number(sess.expires_at) || 0;
+    state.userId = sess.user_id || null;
+    if (!state.expiresAt || Date.now() > state.expiresAt - 60000) {
+      const ok = await refreshSession();
+      if (!ok) { clearAuth(); showGuest(); return; }
+    }
+    try {
+      if (!state.userId) throw new Error('会话无效');
+      const profile = await fetchProfile(state.userId);
+      if (!profile) throw new Error('账号资料不存在');
+      state.profile = profile;
+      const started = await rpc('session_start', {});
+      if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
+      showApp();
+      startSocialPolling();
+      await switchView('pool');
+      return;
+    } catch (err) {
+      clearAuth();
+      showGuest();
+    }
+  } else {
+    showGuest();
+  }
+}
+boot();
+
+</script>
+</body>
+</html>
