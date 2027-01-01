@@ -1,1 +1,2560 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>文件管理 · 小飞棍网盘</title><meta http-equiv="refresh" content="0;url=/"><style>body{font-family:"Microsoft YaHei",sans-serif;background:#f2eee5;color:#181712;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px}</style></head><body><div><h1>文件管理正在升级</h1><p>新的资源管理器式文件管理即将上线，先带你返回网盘首页。</p><p><a href="/" style="color:#cf4a23;font-weight:700">返回小飞棍网盘</a></p></div><script>setTimeout(function(){location.replace('/')},1200);</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="medium">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2eee5">
+<meta name="format-detection" content="telephone=no">
+<title>文件管理 · 小飞棍网盘</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181712'/%3E%3Cpath d='M6 23 20 9' stroke='%23cf4a23' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='9' r='2.4' fill='%23cf4a23'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f2eee5; --paper-2: #e9e2d5; --surface: #faf8f2; --surface-2: #f4efe4;
+  --ink: #181712; --ink-2: #5d574c; --ink-3: #857e70; --line: #d8d0c1; --line-2: #bfb6a5;
+  --accent: #cf4a23; --accent-2: #a63a1a; --accent-soft: rgba(207, 74, 35, .10);
+  --leaf: #2f6b4f; --leaf-soft: rgba(47, 107, 79, .11); --warn: #9a5b16; --warn-soft: rgba(154, 91, 22, .12);
+  --danger: #b3261e; --danger-soft: rgba(179, 38, 30, .10); --scrim: rgba(24, 23, 18, .56);
+  --folder: #a56a1c; --folder-soft: rgba(197, 139, 49, .16);
+  --shadow: 8px 8px 0 rgba(24, 23, 18, .07);
+  --shadow-sm: 4px 4px 0 rgba(24, 23, 18, .06);
+  --font-body: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --font-display: "Bahnschrift", "DIN Alternate", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", monospace;
+  --fs-base: 15px; --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 22px;
+  --topbar-h: 58px;
+}
+html[data-theme="dark"] {
+  --paper: #14130f; --paper-2: #1a1813; --surface: #1f1c16; --surface-2: #27231b;
+  --ink: #f3eee3; --ink-2: #c6bfb0; --ink-3: #958c7b; --line: #3a3429; --line-2: #514838;
+  --accent: #e2643b; --accent-2: #f07a52; --accent-soft: rgba(226, 100, 59, .14);
+  --leaf: #63b08b; --leaf-soft: rgba(99, 176, 139, .14); --warn: #e2a64f; --warn-soft: rgba(226, 166, 79, .14);
+  --danger: #f07066; --danger-soft: rgba(240, 112, 102, .14); --scrim: rgba(0, 0, 0, .68);
+  --folder: #e2b061; --folder-soft: rgba(226, 176, 97, .14);
+  --shadow: 8px 8px 0 rgba(0, 0, 0, .28); --shadow-sm: 4px 4px 0 rgba(0, 0, 0, .24);
+}
+html[data-font="small"] { --fs-base: 14px; --fs-2xs: 10px; --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-lg: 15px; --fs-xl: 20px; }
+html[data-font="large"] { --fs-base: 17px; --fs-2xs: 12px; --fs-xs: 13px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 18px; --fs-xl: 25px; }
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper); font-family: var(--font-body); font-size: var(--fs-base); line-height: 1.5;
+  background-image: radial-gradient(900px 420px at 90% -14%, rgba(207, 74, 35, .10), transparent 62%), radial-gradient(700px 380px at -8% 0%, rgba(47, 107, 79, .07), transparent 60%);
+}
+html[data-theme="dark"] body { background-image: radial-gradient(900px 460px at 90% -16%, rgba(226, 100, 59, .10), transparent 62%), radial-gradient(700px 380px at -8% 0%, rgba(99, 176, 139, .06), transparent 60%); }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ico { width: 18px; height: 18px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+
+/* ---------- boot / auth ---------- */
+.boot { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--paper); }
+.boot-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.boot-brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: clamp(26px, 5vw, 36px); font-weight: 800; letter-spacing: .01em; }
+.boot-brand .mark { width: 40px; height: 40px; }
+.boot-bar { position: relative; width: 170px; height: 4px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.boot-bar i { position: absolute; inset: 0 auto 0 0; width: 42%; border-radius: inherit; background: var(--accent); animation: slide 1.05s ease-in-out infinite; }
+.boot-text { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+@keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(320%); } }
+.brand-mark { display: inline-flex; width: 32px; height: 32px; border-radius: 8px; overflow: hidden; flex: 0 0 auto; box-shadow: var(--shadow-sm); }
+.brand-mark svg { width: 100%; height: 100%; display: block; }
+.auth-screen { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.auth-card { width: min(480px, 100%); background: var(--surface); border: 1px solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); padding: 32px 28px; text-align: center; }
+.auth-card .mark { width: 52px; height: 52px; margin: 0 auto 14px; }
+.auth-card h1 { margin: 0 0 8px; font-family: var(--font-display); font-size: 26px; font-weight: 800; }
+.auth-card p { margin: 0 0 18px; color: var(--ink-2); font-size: var(--fs-md); line-height: 1.7; }
+.auth-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.auth-note { margin-top: 16px !important; margin-bottom: 0 !important; font-size: var(--fs-xs) !important; color: var(--ink-3) !important; }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 14px; border: 1px solid var(--ink); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: var(--fs-md); font-weight: 600; text-decoration: none; transition: background .15s, transform .15s, box-shadow .15s; white-space: nowrap; }
+.btn:hover { background: var(--paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn-sm { min-height: 30px; padding: 4px 10px; font-size: var(--fs-sm); border-radius: 8px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { background: #8f1d17; border-color: #8f1d17; }
+.btn-ghost { border-color: transparent; background: transparent; color: var(--ink-2); }
+.btn-ghost:hover { background: var(--paper-2); color: var(--ink); }
+.link-btn { border: 0; background: transparent; padding: 2px 4px; color: var(--accent-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: var(--fs-sm); }
+.btn[disabled], .btn.is-busy { opacity: .55; cursor: not-allowed; }
+
+/* ---------- topbar ---------- */
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.topbar { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; height: var(--topbar-h); padding: 0 18px; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); position: relative; z-index: 40; }
+.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: .01em; white-space: nowrap; }
+.top-divider { width: 1px; height: 24px; background: var(--line-2); flex: 0 0 auto; }
+.page-id { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.page-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; white-space: nowrap; }
+.page-code { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); letter-spacing: .12em; white-space: nowrap; }
+.mode-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface-2); gap: 2px; }
+.mode-link { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 7px; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.mode-link:hover { color: var(--ink); }
+.mode-link.active { background: var(--ink); color: var(--paper); box-shadow: var(--shadow-sm); }
+.top-spacer { flex: 1 1 auto; }
+.user-chip { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 3px 8px 3px 4px; border: 1px solid transparent; border-radius: 999px; min-width: 0; }
+.user-chip:hover { background: var(--paper-2); border-color: var(--line); }
+.avatar { width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; background: linear-gradient(145deg, var(--accent), #8d3317); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-meta { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
+.user-name { font-size: var(--fs-sm); font-weight: 700; max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-sub { font-size: var(--fs-2xs); color: var(--ink-3); font-family: var(--font-mono); white-space: nowrap; }
+.top-links { display: inline-flex; align-items: center; gap: 6px; }
+.top-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 8px; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.top-link:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ---------- explorer layout ---------- */
+.explorer { flex: 1 1 auto; min-height: 0; display: flex; position: relative; }
+.tree-panel { flex: 0 0 258px; width: 258px; min-width: 0; display: flex; flex-direction: column; background: var(--surface-2); border-right: 1px solid var(--line); min-height: 0; }
+.tree-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 8px 16px; gap: 8px; }
+.tree-headings { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.tree-title { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-lg); letter-spacing: .01em; }
+.tree-close { display: none; border: 1px solid var(--line-2); background: var(--surface); width: 36px; height: 36px; border-radius: 9px; align-items: center; justify-content: center; }
+.tree-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 4px 8px 10px; overscroll-behavior: contain; }
+.tree-node { position: relative; }
+.tree-row { display: flex; align-items: center; gap: 0; min-width: 0; border-radius: 9px; }
+.tree-twist { flex: 0 0 auto; width: 26px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink-3); border-radius: 6px; padding: 0; }
+.tree-twist:hover { background: var(--paper-2); color: var(--ink); }
+.tree-twist .ico { width: 14px; height: 14px; transition: transform .15s ease; }
+.tree-twist[aria-expanded="true"] .ico { transform: rotate(90deg); }
+.tree-twist.leaf { visibility: hidden; pointer-events: none; }
+.tree-label { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; border: 0; background: transparent; text-align: left; padding: 6px 8px 6px 2px; min-height: 34px; border-radius: 9px; color: var(--ink-2); font-size: var(--fs-md); }
+.tree-label:hover { background: var(--paper-2); color: var(--ink); }
+.tree-row.active { background: var(--ink); color: var(--paper); box-shadow: var(--shadow-sm); }
+.tree-row.active .tree-label { color: var(--paper); font-weight: 700; }
+.tree-row.active .tree-label:hover { background: transparent; }
+.tree-row.active .tree-twist { color: var(--paper); }
+.tree-row.active .tree-twist:hover { background: rgba(255, 255, 255, .14); }
+.tree-row.active .ficon { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .2); color: #f6c98a; }
+.tree-row.active .tree-count { color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .12); }
+.tree-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tree-count { flex: 0 0 auto; font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); background: var(--paper); border-radius: 999px; padding: 1px 6px; min-width: 22px; text-align: center; }
+.tree-children { margin-left: 13px; padding-left: 6px; border-left: 1px dashed var(--line-2); }
+.tree-note { margin: 8px 10px 2px; color: var(--ink-3); font-size: var(--fs-xs); line-height: 1.65; }
+.tree-flat-root { margin: 2px 0 6px; }
+.tree-loading, .tree-empty-note { padding: 12px 10px; color: var(--ink-3); font-size: var(--fs-sm); }
+.tree-foot { flex: 0 0 auto; border-top: 1px solid var(--line); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); }
+.tree-foot .btn { flex: 1 1 auto; }
+.tree-foot-link { font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; font-weight: 600; padding: 6px 8px; border-radius: 7px; white-space: nowrap; }
+.tree-foot-link:hover { background: var(--paper-2); color: var(--ink); }
+.tree-backdrop { display: none; }
+.ficon { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; }
+.ficon .ico { width: 19px; height: 19px; }
+.ficon.sm { width: 22px; height: 22px; border-radius: 6px; border-color: transparent; background: transparent; color: var(--folder); }
+.ficon.sm .ico { width: 17px; height: 17px; }
+.ficon.folder { background: var(--folder-soft); color: var(--folder); border-color: color-mix(in srgb, var(--folder) 28%, transparent); }
+.ficon.cat-doc { color: var(--accent-2); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 24%, transparent); }
+.ficon.cat-img { color: var(--leaf); background: var(--leaf-soft); border-color: color-mix(in srgb, var(--leaf) 24%, transparent); }
+.ficon.cat-archive { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+.ficon.cat-media { color: #6b4a8a; background: rgba(107, 74, 138, .11); border-color: rgba(107, 74, 138, .2); }
+html[data-theme="dark"] .ficon.cat-media { color: #c7a6e6; background: rgba(199, 166, 230, .12); border-color: rgba(199, 166, 230, .2); }
+.ficon.cat-other { color: var(--ink-2); background: var(--surface-2); }
+
+/* ---------- main ---------- */
+.main-panel { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 12px 18px 10px; gap: 9px; }
+.admin-bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 12px; background: color-mix(in srgb, var(--ink) 5%, var(--surface)); border: 1px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.admin-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-sm); letter-spacing: .04em; }
+.admin-tag .ico { width: 16px; height: 16px; color: var(--accent); }
+.admin-tag small { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); font-weight: 600; letter-spacing: .1em; }
+.admin-field { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--ink-2); font-weight: 600; }
+.select { min-height: 34px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); padding: 4px 26px 4px 9px; font-size: var(--fs-sm); font-weight: 600; max-width: 100%; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px; background: var(--paper-2); border: 1px solid var(--line); }
+.seg button { border: 0; background: transparent; padding: 4px 11px; border-radius: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); min-height: 28px; }
+.seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(24, 23, 18, .12); }
+.admin-note { font-size: var(--fs-xs); color: var(--ink-3); margin-left: auto; }
+.nav-row { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-btns { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+.nav-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); background: var(--surface); border-radius: 9px; color: var(--ink-2); transition: background .15s, color .15s; }
+.nav-btn:hover { background: var(--paper-2); color: var(--ink); }
+.nav-btn.is-disabled { opacity: .36; cursor: not-allowed; }
+.nav-btn .ico { width: 17px; height: 17px; }
+.mobile-only { display: none; }
+.breadcrumb { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 2px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 7px; min-height: 38px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4); }
+html[data-theme="dark"] .breadcrumb { box-shadow: none; }
+.crumb { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 4px 7px; border-radius: 7px; font-size: var(--fs-sm); color: var(--ink-2); font-weight: 600; max-width: 200px; min-height: 28px; }
+.crumb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumb:hover { background: var(--paper-2); color: var(--ink); }
+.crumb.current { color: var(--ink); background: var(--paper-2); font-weight: 700; cursor: default; }
+.crumb-root .ico { width: 15px; height: 15px; color: var(--accent); }
+.crumb-sep { color: var(--ink-3); display: inline-flex; align-items: center; }
+.crumb-sep .ico { width: 13px; height: 13px; }
+.crumb-deleted { display: inline-flex; align-items: center; gap: 6px; color: var(--danger); font-weight: 700; font-size: var(--fs-sm); padding: 4px 7px; }
+.crumb-copy { margin-left: auto; flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink-3); border-radius: 7px; }
+.crumb-copy:hover { background: var(--paper-2); color: var(--ink); }
+.crumb-copy .ico { width: 15px; height: 15px; }
+.search-form { flex: 0 1 280px; display: flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 4px 0 10px; min-height: 38px; }
+.search-form:focus-within { border-color: var(--ink); }
+.search-form .ico { width: 16px; height: 16px; color: var(--ink-3); }
+.search-input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; outline: none; font-size: var(--fs-sm); height: 34px; }
+.search-input::placeholder { color: var(--ink-3); }
+.search-submit { border: 0; background: var(--ink); color: var(--paper); border-radius: 7px; min-height: 28px; padding: 3px 10px; font-size: var(--fs-xs); font-weight: 700; flex: 0 0 auto; }
+.search-opts { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 2px 4px; font-size: var(--fs-sm); color: var(--ink-2); }
+.chk-line { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; cursor: pointer; user-select: none; }
+.chk-line input { accent-color: var(--accent); width: 15px; height: 15px; }
+.chk-line.disabled { opacity: .6; }
+.search-scope { font-size: var(--fs-xs); color: var(--ink-3); }
+.search-clear { margin-left: auto; }
+.cmdbar { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cmd { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 11px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); font-size: var(--fs-sm); font-weight: 600; transition: background .15s, border-color .15s; }
+.cmd:hover { background: var(--surface); border-color: var(--line); }
+.cmd .ico { width: 17px; height: 17px; color: var(--ink-2); }
+.cmd.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: var(--shadow-sm); padding: 6px 13px; }
+.cmd.primary .ico { color: var(--paper); }
+.cmd.primary:hover { background: var(--accent); border-color: var(--accent); }
+.cmd.danger { color: var(--danger); }
+.cmd.danger .ico { color: var(--danger); }
+.cmd.danger:hover { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.cmd.quiet { color: var(--ink-2); }
+.cmd.is-disabled { opacity: .42; cursor: not-allowed; }
+.cmd.is-disabled:hover { background: transparent; border-color: transparent; }
+.cmd-sep { width: 1px; height: 22px; background: var(--line-2); margin: 0 4px; flex: 0 0 auto; }
+.cmd-spacer { flex: 1 1 auto; }
+.cmd-hint { flex: 0 0 auto; display: flex; align-items: flex-start; gap: 6px; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.55; padding: 0 4px; min-height: 0; }
+.cmd-hint .ico { width: 14px; height: 14px; margin-top: 2px; color: var(--ink-3); }
+.cmd-hint:empty { display: none; }
+.sheet { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.sheet-head { flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.sheet-head-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sheet-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-xl); line-height: 1.2; letter-spacing: .005em; overflow-wrap: anywhere; }
+.sheet-head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--ink-3); }
+.sheet-count { font-family: var(--font-mono); color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+.sheet-tip { white-space: nowrap; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.file-table { display: flex; flex-direction: column; min-width: 0; }
+.thead { display: grid; grid-template-columns: 42px minmax(160px, 1fr) 102px 92px 128px 142px; align-items: center; gap: 4px; padding: 7px 12px 7px 10px; border-bottom: 1px solid var(--line); background: var(--surface-2); position: sticky; top: 0; z-index: 3; font-size: var(--fs-xs); color: var(--ink-3); }
+.cell { min-width: 0; display: flex; align-items: center; }
+.thead .cell { font-weight: 700; }
+.thead .c-size { justify-content: flex-end; }
+.thead .c-actions { justify-content: flex-end; padding-right: 4px; }
+.sort-btn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; padding: 3px 4px; margin-left: -4px; border-radius: 6px; color: var(--ink-2); font-weight: 700; font-size: var(--fs-xs); min-height: 26px; }
+.sort-btn:hover { background: var(--paper); color: var(--ink); }
+.sort-arrow { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); width: 10px; display: inline-block; }
+.sort-btn.active { color: var(--accent-2); }
+.sort-btn.active .sort-arrow { color: var(--accent-2); }
+.tbody { display: flex; flex-direction: column; min-width: 0; }
+.row { display: grid; grid-template-columns: 42px minmax(160px, 1fr) 102px 92px 128px 142px; align-items: center; gap: 4px; padding: 7px 12px 7px 10px; border-bottom: 1px solid var(--line); min-height: 54px; position: relative; cursor: default; transition: background .12s; scroll-margin-top: 44px; }
+.row:hover { background: var(--surface-2); }
+.row.selected { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.row.selected:hover { background: var(--accent-soft); }
+.row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.row .c-check { justify-content: center; }
+.chk { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; flex: 0 0 auto; margin: 0; }
+.row .c-name { gap: 9px; align-items: center; }
+.name-wrap { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+.name-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; min-width: 0; }
+.item-link { border: 0; background: transparent; padding: 0; margin: 0; font-size: var(--fs-md); font-weight: 650; text-align: left; color: var(--ink); overflow-wrap: anywhere; word-break: break-word; line-height: 1.45; border-radius: 4px; }
+.item-link:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.item-name { font-size: var(--fs-md); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; word-break: break-word; line-height: 1.45; }
+.item-sub { display: none; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.5; overflow-wrap: anywhere; margin-top: 1px; }
+.row.has-sub .item-sub { display: block; }
+.item-meta-mobile { display: none; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.5; overflow-wrap: anywhere; margin-top: 1px; }
+.row .c-type { font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 54px; }
+.row .c-size { justify-content: flex-end; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+.row .c-time { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+.row .c-actions { justify-content: flex-end; gap: 1px; }
+.icon-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink-3); border-radius: 8px; padding: 0; flex: 0 0 auto; }
+.icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+.icon-btn[data-act="delete"]:hover { background: var(--danger-soft); color: var(--danger); }
+.icon-btn[data-act="restore"]:hover { background: var(--leaf-soft); color: var(--leaf); }
+.icon-btn .ico { width: 17px; height: 17px; }
+.row-actions-empty { color: var(--ink-3); font-size: var(--fs-xs); padding-right: 6px; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); font-size: var(--fs-2xs); font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.badge-warn { border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: var(--warn-soft); color: var(--warn); }
+.badge-danger { border-color: color-mix(in srgb, var(--danger) 38%, transparent); background: var(--danger-soft); color: var(--danger); }
+.badge-accent { border-color: color-mix(in srgb, var(--accent) 38%, transparent); background: var(--accent-soft); color: var(--accent-2); }
+.state-block { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 44px 20px 52px; }
+.state-art { width: 74px; height: 74px; border-radius: 20px; background: var(--surface-2); border: 1px dashed var(--line-2); display: flex; align-items: center; justify-content: center; color: var(--ink-3); margin-bottom: 2px; }
+.state-art .ico { width: 34px; height: 34px; }
+.state-art.accent { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); border-style: solid; }
+.state-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 800; }
+.state-text { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); max-width: 42ch; line-height: 1.7; }
+.state-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.skeleton { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.skel-row { display: grid; grid-template-columns: 34px 1fr 90px 60px 110px; gap: 12px; align-items: center; padding: 6px 0; }
+.skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--paper-2) 25%, var(--surface-2) 50%, var(--paper-2) 75%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+.skel.sq { width: 32px; height: 32px; border-radius: 9px; }
+.skel.w60 { width: 60%; } .skel.w40 { width: 40%; } .skel.w80 { width: 80%; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.statusbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; padding: 2px 4px 0; font-size: var(--fs-xs); color: var(--ink-2); min-height: 24px; }
+.status-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.status-left b { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+.status-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); display: inline-block; }
+.status-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.status-sel { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; color: var(--accent-2); white-space: nowrap; }
+.status-sel.none { color: var(--ink-3); font-weight: 500; }
+.status-clear { border: 1px solid var(--line-2); background: var(--surface); border-radius: 7px; padding: 2px 8px; font-size: var(--fs-2xs); color: var(--ink-2); min-height: 24px; }
+.status-clear:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ---------- toasts ---------- */
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 500; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; max-width: min(420px, calc(100vw - 24px)); }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 11px; background: var(--ink); color: var(--paper); font-size: var(--fs-sm); font-weight: 600; box-shadow: 6px 6px 0 rgba(24, 23, 18, .18); animation: toast-in .2s ease both; overflow-wrap: anywhere; max-width: 100%; }
+.toast.success { background: var(--leaf); color: #fff; }
+.toast.error { background: var(--danger); color: #fff; }
+.toast.info { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .toast { border: 1px solid var(--line-2); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- modal ---------- */
+.modal-layer { position: fixed; inset: 0; z-index: 400; background: var(--scrim); display: flex; align-items: center; justify-content: center; padding: 18px 14px; overflow-y: auto; animation: fade-in .14s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-card { width: min(var(--mw, 540px), 100%); max-height: calc(100dvh - 36px); background: var(--surface); border: 1px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; animation: pop-in .16s ease both; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+.modal-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 10px; }
+.modal-kicker { font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: .13em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 3px; }
+.modal-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 21px; line-height: 1.25; overflow-wrap: anywhere; }
+.modal-sub { margin: 6px 0 0; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.65; overflow-wrap: anywhere; }
+.modal-x { flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-2); }
+.modal-x:hover { background: var(--paper-2); color: var(--ink); }
+.modal-x .ico { width: 16px; height: 16px; }
+.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 18px 16px; }
+.modal-foot { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+.field > label { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.input { width: 100%; min-height: 40px; border: 1px solid var(--line-2); background: var(--paper); border-radius: 9px; padding: 8px 11px; font-size: var(--fs-md); outline: none; }
+.input:focus { border-color: var(--ink); background: var(--surface); }
+.input::placeholder { color: var(--ink-3); }
+.btn-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.btn-row .input { flex: 1 1 140px; width: auto; min-width: 0; }
+.hint { margin: 6px 0 0; color: var(--ink-3); font-size: var(--fs-xs); line-height: 1.65; overflow-wrap: anywhere; }
+.hint strong { color: var(--ink-2); }
+.form-error { margin: 9px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); color: var(--danger); font-size: var(--fs-sm); font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
+.info-box { margin: 10px 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.7; }
+.info-box strong { color: var(--ink); }
+.confirm-stats { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; margin: 10px 0 12px; background: var(--paper); }
+.confirm-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.confirm-row:last-child { border-bottom: 0; }
+.confirm-row span { color: var(--ink-3); flex: 0 0 auto; }
+.confirm-row b { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.confirm-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+.confirm-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 3px 8px; border-radius: 7px; background: var(--paper); border: 1px solid var(--line); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.confirm-chip .ico { width: 13px; height: 13px; color: var(--ink-3); }
+.confirm-note { margin: 10px 0 0; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.7; }
+.confirm-note.warn { color: var(--ink-2); }
+.confirm-note a { color: var(--accent-2); font-weight: 700; }
+.pick-tree { border: 1px solid var(--line); border-radius: 11px; background: var(--paper); padding: 6px; max-height: 300px; overflow-y: auto; margin: 10px 0; }
+.pick-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px calc(8px + var(--depth, 0) * 19px); border-radius: 8px; cursor: pointer; min-height: 38px; font-size: var(--fs-sm); }
+.pick-row:hover { background: var(--surface-2); }
+.pick-row.on { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.pick-row input { accent-color: var(--accent); width: 16px; height: 16px; flex: 0 0 auto; margin: 0; }
+.pick-row .ficon.sm { width: 22px; height: 22px; }
+.pick-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.pick-tag { flex: 0 0 auto; font-size: var(--fs-2xs); color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; background: var(--surface); font-weight: 600; }
+.share-preview { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 2px; }
+.share-link { margin: 8px 0; padding: 11px 12px; border: 1px solid var(--ink); border-radius: 10px; background: var(--paper); font-family: var(--font-mono); font-size: var(--fs-sm); overflow-wrap: anywhere; user-select: all; }
+.share-code { display: inline-block; margin: 8px 0 2px; padding: 6px 14px; border-radius: 9px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 22px; font-weight: 700; letter-spacing: .18em; }
+.share-message { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px dashed var(--line-2); font-size: var(--fs-sm); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.batch-top { display: flex; align-items: center; gap: 10px; margin: 12px 0 10px; }
+.batch-bar { flex: 1 1 auto; height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+.batch-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width .18s ease; }
+.batch-count { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); flex: 0 0 auto; }
+.batch-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--paper); max-height: 280px; overflow-y: auto; }
+.batch-item { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); min-height: 38px; }
+.batch-item:last-child { border-bottom: 0; }
+.bi-ico { flex: 0 0 auto; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3); }
+.bi-ico .ico { width: 16px; height: 16px; }
+.bi-label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--ink-2); }
+.bi-msg { flex: 0 0 auto; font-size: var(--fs-xs); color: var(--ink-3); max-width: 46%; overflow-wrap: anywhere; text-align: right; }
+.batch-item.running { background: var(--surface); }
+.batch-item.running .bi-ico { color: var(--accent); }
+.batch-item.running .bi-label { color: var(--ink); font-weight: 600; }
+.batch-item.ok .bi-ico { color: var(--leaf); }
+.batch-item.ok .bi-msg { color: var(--leaf); }
+.batch-item.fail { background: var(--danger-soft); }
+.batch-item.fail .bi-ico { color: var(--danger); }
+.batch-item.fail .bi-msg { color: var(--danger); font-weight: 600; }
+.spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--accent); animation: spin .7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.batch-summary { margin-top: 11px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); font-size: var(--fs-sm); line-height: 1.65; }
+.batch-summary.ok { border-color: color-mix(in srgb, var(--leaf) 35%, transparent); background: var(--leaf-soft); color: var(--leaf); font-weight: 700; }
+.batch-summary.fail { border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: var(--danger-soft); color: var(--danger); }
+.batch-summary .fail-list { margin: 6px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-weight: 500; font-size: var(--fs-xs); }
+.batch-summary .fail-list li { margin: 3px 0; overflow-wrap: anywhere; }
+.help-section { margin: 12px 0; }
+.help-section h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 800; }
+.help-section p, .help-section li { color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.75; }
+.help-section ul { margin: 4px 0 0; padding-left: 18px; }
+.help-section code, .kbd { font-family: var(--font-mono); font-size: var(--fs-xs); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
+.matrix { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); margin-top: 4px; }
+.matrix th, .matrix td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.matrix th { color: var(--ink-3); font-size: var(--fs-xs); font-weight: 700; }
+.matrix td:first-child { font-weight: 700; }
+.tick { color: var(--leaf); font-weight: 700; }
+.cross { color: var(--danger); font-weight: 700; }
+
+/* ---------- responsive ---------- */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .thead, .row { grid-template-columns: 42px minmax(150px, 1fr) 84px 118px 136px; }
+  .c-type { display: none !important; }
+  .row .c-type { display: none; }
+}
+@media (max-width: 900px) {
+  :root { --topbar-h: 54px; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .brand { font-size: 16px; gap: 7px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .top-divider, .page-id, .top-links { display: none; }
+  .mode-link { padding: 3px 9px; font-size: var(--fs-xs); min-height: 30px; }
+  .user-chip { padding: 2px; gap: 0; }
+  .user-meta { display: none; }
+  .user-chip .avatar { width: 32px; height: 32px; }
+  .explorer { min-height: 0; }
+  .tree-panel { position: fixed; z-index: 120; top: var(--topbar-h); bottom: 0; left: 0; width: min(84vw, 320px); transform: translateX(-104%); transition: transform .22s ease; box-shadow: 14px 0 34px rgba(24, 23, 18, .22); }
+  .explorer.tree-open .tree-panel { transform: none; }
+  .tree-backdrop { display: block; position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 110; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .explorer.tree-open .tree-backdrop { opacity: 1; pointer-events: auto; }
+  .tree-close { display: inline-flex; }
+  .tree-label { min-height: 44px; font-size: var(--fs-md); }
+  .tree-twist { width: 34px; height: 44px; }
+  .tree-twist .ico { width: 16px; height: 16px; }
+  .tree-foot .btn { min-height: 44px; }
+  .tree-foot-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .main-panel { padding: 9px 10px 8px; gap: 8px; }
+  .mobile-only { display: inline-flex; }
+  .nav-btns { width: 100%; flex-wrap: wrap; }
+  .nav-btn { width: 44px; height: 44px; }
+  .nav-btn .ico { width: 19px; height: 19px; }
+  .breadcrumb { order: 2; flex: 1 1 100%; min-height: 42px; padding: 4px 6px; }
+  .crumb { min-height: 36px; padding: 5px 7px; font-size: var(--fs-sm); max-width: 150px; }
+  .crumb-copy { width: 38px; height: 38px; }
+  .search-form { order: 3; flex: 1 1 100%; min-height: 44px; padding-left: 11px; }
+  .search-input { height: 40px; font-size: 16px; }
+  .search-submit { min-height: 36px; padding: 4px 13px; font-size: var(--fs-sm); }
+  .search-opts { gap: 4px 14px; font-size: var(--fs-sm); }
+  .chk-line { min-height: 40px; }
+  .chk-line input { width: 18px; height: 18px; }
+  .cmdbar { gap: 2px; flex-wrap: wrap; }
+  .cmd { min-width: 44px; min-height: 44px; padding: 8px 10px; justify-content: center; }
+  .cmd:not(.primary) .cmd-label { display: none; }
+  .cmd.primary { padding: 8px 12px; }
+  .cmd .ico { width: 19px; height: 19px; }
+  .cmd-sep { display: none; }
+  .cmd-spacer { flex: 0 0 auto; }
+  .cmd-hint { font-size: var(--fs-xs); }
+  .sheet { border-radius: 12px; box-shadow: var(--shadow-sm); }
+  .sheet-head { padding: 10px 12px 8px; }
+  .sheet-title { font-size: var(--fs-lg); }
+  .sheet-tip { display: none; }
+  .thead { display: none; }
+  .row { display: grid; grid-template-columns: 35px minmax(0, 1fr) auto; grid-template-areas: "check name actions"; align-items: start; padding: 9px 8px 9px 6px; gap: 2px 4px; min-height: 62px; }
+  .row .c-check { grid-area: check; justify-content: center; padding-top: 12px; min-height: 44px; align-items: flex-start; }
+  .row .chk { width: 20px; height: 20px; }
+  .row .c-name { grid-area: name; padding-top: 5px; gap: 8px; }
+  .row .c-type, .row .c-size, .row .c-time { display: none; }
+  .row .c-actions { grid-area: actions; align-self: center; gap: 0; }
+  .icon-btn { width: 44px; height: 44px; }
+  .icon-btn .ico { width: 19px; height: 19px; }
+  .act-secondary { display: none; }
+  .item-link, .item-name { font-size: var(--fs-md); }
+  .item-meta-mobile { display: block; }
+  .row .c-name .ficon { width: 34px; height: 34px; }
+  .item-sub { font-size: var(--fs-xs); }
+  .row-actions-empty { display: none; }
+  .state-block { padding: 34px 16px 40px; }
+  .state-art { width: 62px; height: 62px; border-radius: 17px; }
+  .state-art .ico { width: 28px; height: 28px; }
+  .statusbar { font-size: var(--fs-2xs); gap: 4px 10px; padding: 2px 2px 0; }
+  .status-sel { font-size: var(--fs-2xs); }
+  .status-clear { min-height: 30px; padding: 3px 9px; }
+  .admin-bar { padding: 8px 10px; gap: 7px; }
+  .admin-note { flex-basis: 100%; margin-left: 0; }
+  .admin-field { flex: 1 1 100%; }
+  .admin-field .select { flex: 1 1 auto; min-height: 40px; }
+  .seg button { min-height: 34px; padding: 5px 12px; }
+  .modal-layer { padding: 10px; align-items: flex-end; }
+  .modal-card { max-height: calc(100dvh - 20px); border-radius: 16px; }
+  .modal-head { padding: 14px 14px 8px; }
+  .modal-body { padding: 2px 14px 14px; }
+  .modal-foot { padding: 10px 14px; }
+  .modal-foot .btn { min-height: 44px; flex: 1 1 auto; }
+  .btn { min-height: 40px; }
+  .toasts { left: 12px; right: 12px; bottom: 12px; align-items: stretch; max-width: none; }
+  .toast { justify-content: center; }
+  .pick-row { min-height: 44px; }
+  .batch-item { min-height: 42px; }
+  .confirm-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .confirm-row b { text-align: left; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 15px; }
+  .mode-link { padding: 3px 8px; }
+  .main-panel { padding: 8px 8px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#181712"/><path d="M6 23 20 9" stroke="#cf4a23" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="9" r="2.4" fill="#cf4a23"/></svg></span>
+      <span>小飞棍网盘</span>
+    </div>
+    <div class="boot-bar" aria-hidden="true"><i></i></div>
+    <p class="boot-text">正在打开文件管理…</p>
+  </div>
+</div>
+
+<section class="auth-screen" id="authScreen" hidden>
+  <div class="auth-card">
+    <span class="brand-mark mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#181712"/><path d="M6 23 20 9" stroke="#cf4a23" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="9" r="2.4" fill="#cf4a23"/></svg></span>
+    <h1>文件管理</h1>
+    <p id="authMessage">登录后即可像 Windows 资源管理器一样管理你的文件与文件夹。</p>
+    <div class="auth-actions">
+      <a class="btn btn-primary" href="index.html">去主站登录</a>
+      <a class="btn" href="recycle.html">打开回收站</a>
+    </div>
+    <p class="auth-note">文件管理页使用与主站相同的登录状态，不会单独保存密码。</p>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html" title="返回小飞棍网盘">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#181712"/><path d="M6 23 20 9" stroke="#cf4a23" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="9" r="2.4" fill="#cf4a23"/></svg></span>
+      <span>小飞棍网盘</span>
+    </a>
+    <span class="top-divider" aria-hidden="true"></span>
+    <div class="page-id"><span class="page-title">文件管理</span><span class="page-code">EXPLORER</span></div>
+    <nav class="mode-switch" id="modeSwitch" aria-label="文件管理模式" hidden></nav>
+    <span class="top-spacer"></span>
+    <a class="user-chip" id="userChip" href="profile.html" title="我的个人主页" aria-label="我的个人主页"></a>
+    <span class="top-links">
+      <a class="top-link" href="recycle.html" title="打开回收站"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.4 7 7.3 20h9.4l.9-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg>回收站</a>
+      <a class="top-link" href="index.html" title="返回主站"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg>返回网盘</a>
+    </span>
+  </header>
+
+  <div class="explorer" id="explorer">
+    <aside class="tree-panel" id="treePanel" aria-label="文件夹目录树">
+      <div class="tree-head">
+        <div class="tree-headings">
+          <span class="eyebrow" id="treeKicker">DIRECTORIES</span>
+          <span class="tree-title" id="treeTitle">目录</span>
+        </div>
+        <button class="tree-close" type="button" id="treeCloseBtn" aria-label="收起目录">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg>
+        </button>
+      </div>
+      <div class="tree-scroll" id="treeRoot" role="tree" aria-label="文件夹树"></div>
+      <div class="tree-foot">
+        <button class="btn btn-sm" type="button" id="treeNewFolder"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z"/><path d="M12 11.2v5"/><path d="M9.5 13.7h5"/></svg>新建文件夹</button>
+        <a class="tree-foot-link" href="recycle.html">回收站</a>
+        <a class="tree-foot-link" href="index.html">主站</a>
+      </div>
+    </aside>
+    <div class="tree-backdrop" id="treeBackdrop" hidden></div>
+
+    <main class="main-panel">
+      <div class="admin-bar" id="adminBar" hidden></div>
+      <div class="nav-row">
+        <div class="nav-btns">
+          <button class="nav-btn" type="button" id="btnBack" aria-label="返回上一个位置" title="返回"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
+          <button class="nav-btn" type="button" id="btnUp" aria-label="上一级" title="上一级"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+          <button class="nav-btn" type="button" id="btnRefresh" aria-label="刷新" title="刷新"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 0 1-12.2 4.7"/><path d="M5 12a7 7 0 0 1 12.2-4.7"/><path d="M17.5 3.6v4h-4"/><path d="M6.5 20.4v-4h4"/></svg></button>
+          <button class="nav-btn mobile-only" type="button" id="btnTreeMobile" aria-label="打开目录树" title="目录"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg></button>
+        </div>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="当前位置"></nav>
+        <form class="search-form" id="searchForm" role="search">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></svg>
+          <input class="search-input" id="searchInput" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="搜索当前文件夹…" aria-label="搜索文件或文件夹">
+          <button class="search-submit" type="submit">搜索</button>
+        </form>
+      </div>
+      <div class="search-opts" id="searchOpts" hidden></div>
+      <div class="cmdbar" id="cmdbar" role="toolbar" aria-label="文件操作">
+        <button class="cmd primary" type="button" data-cmd="new-folder" data-title="在当前文件夹内新建子文件夹"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z"/><path d="M12 11.2v5"/><path d="M9.5 13.7h5"/></svg><span class="cmd-label">新建文件夹</span></button>
+        <span class="cmd-sep" aria-hidden="true"></span>
+        <button class="cmd" type="button" data-cmd="download" data-title="下载所选的单个或多个文件（逐个保存）"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M4.5 19.5h15"/></svg><span class="cmd-label">下载</span></button>
+        <button class="cmd" type="button" data-cmd="move" data-title="把所选文件移动到其他文件夹"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z"/><path d="M9.5 13.6h7"/><path d="m14 11 2.7 2.6-2.7 2.6"/></svg><span class="cmd-label">移动</span></button>
+        <button class="cmd" type="button" data-cmd="copy" data-title="复制"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.7a2 2 0 0 0-2-2H6.7a2 2 0 0 0-2 2v6.8a2 2 0 0 0 2 2h1.8"/></svg><span class="cmd-label">复制</span></button>
+        <button class="cmd" type="button" data-cmd="share" data-title="为所选文件生成分享链接"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1"/><path d="m8.2 13.2 7.6 4.1"/></svg><span class="cmd-label">分享</span></button>
+        <button class="cmd" type="button" data-cmd="rename" data-title="重命名所选的文件或文件夹"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 7.5 3 3"/></svg><span class="cmd-label">重命名</span></button>
+        <button class="cmd danger" type="button" data-cmd="delete" data-title="删除所选项目（进入回收站）"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.4 7 7.3 20h9.4l.9-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg><span class="cmd-label">删除</span></button>
+        <button class="cmd" type="button" data-cmd="hide" data-title="隐藏或取消隐藏所选文件"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="cmd-label">隐藏</span></button>
+        <button class="cmd" type="button" data-cmd="restore" data-title="恢复所选的已删除项目到原位置"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V8h3.5"/><path d="M12 8v4.4l2.9 1.8"/></svg><span class="cmd-label">恢复</span></button>
+        <span class="cmd-spacer"></span>
+        <button class="cmd quiet" type="button" data-cmd="help" data-title="使用说明与功能边界"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.4 1.1-1.4 2.2"/><circle cx="12" cy="16.9" r=".8" fill="currentColor" stroke="none"/></svg><span class="cmd-label">说明</span></button>
+      </div>
+      <div class="cmd-hint" id="cmdHint"></div>
+      <section class="sheet" id="sheet" aria-label="文件列表"></section>
+      <footer class="statusbar" id="statusbar" aria-live="polite"></footer>
+    </main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script src="session-crypto.js"></script>
+<script>
+'use strict';
+/* =========================================================================
+   小飞棍网盘 · 文件管理（Windows 资源管理器式）
+   个人模式：多级目录树 / 面包屑 / 文件+文件夹勾选 / 任意层级新建文件夹 /
+             批量删除 / 移动文件 / 重命名 / 分享 / 下载 / 搜索 / 排序
+   管理员模式：?tab=admin，仅 superadmin / vice_superadmin / admin（超管需主站二次验证）
+   仅使用 DB2 publishable key 与当前登录用户会话；无外部依赖。
+   ========================================================================= */
+const DB = { url: 'https://fceicwfgfbrltibexjkm.supabase.co', key: 'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu' };
+const SESSION_KEY = 'xfg_session_v1';
+const DISPLAY_CACHE_KEY = 'xfg_display_v1';
+const ROOT = '__root__';
+const SHARE_ORIGIN = 'https://gun-mu.pages.dev';
+const BUCKET = 'public-uploads';
+const ROLE_LABEL = { superadmin: '超级管理员', vice_superadmin: '副超管', admin: '管理员', special_admin: '特殊管理员', xiaogun: '小棍棍用户', user: '普通用户' };
+
+const state = {
+  token: null, refreshToken: null, expiresAt: 0, userId: null, email: null, profile: null,
+  mode: 'personal', files: [], folders: [], profiles: [],
+  loaded: false, dataLoading: false, dataError: '', authDead: false, pendingNotice: '',
+  folderId: null, expanded: new Set([ROOT]), history: [],
+  admin: { user: '', view: 'active', folderId: null }, adminExpanded: new Set([ROOT]), adminHistory: [],
+  selection: new Set(), anchorKey: null, viewItems: [], listing: null,
+  sort: { key: 'name', dir: 'asc' },
+  search: { query: '', subfolders: true, global: false },
+  modal: null, lastNavAt: 0, searchTimer: null, drawerOpen: false,
+  noticeShown: false
+};
+
+/* ------------------------------ tiny utils ------------------------------ */
+function byId(id) { return document.getElementById(id); }
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+  });
+}
+function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+function fmtBytes(bytes) {
+  const n = Number(bytes) || 0;
+  if (n <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  let value = n; let index = 0;
+  while (value >= 1024 && index < units.length - 1) { value /= 1024; index += 1; }
+  const text = index === 0 ? String(Math.round(value)) : value >= 100 ? value.toFixed(0) : value >= 10 ? value.toFixed(1) : value.toFixed(2);
+  return text + ' ' + units[index];
+}
+function pad2(n) { return String(n).padStart(2, '0'); }
+function fmtWhen(value) {
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '—';
+  return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function fmtFull(value) {
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+function tsOf(value) { const t = new Date(value || 0).getTime(); return isNaN(t) ? 0 : t; }
+function extOf(name) {
+  const m = String(name || '').match(/\.([A-Za-z0-9]{1,8})$/);
+  return m ? m[1].toUpperCase() : '';
+}
+function typeLabel(name) {
+  const ext = extOf(name);
+  const map = {
+    TXT: '文本文件', MD: 'Markdown 文档', PDF: 'PDF 文档', PNG: 'PNG 图片', JPG: 'JPEG 图片', JPEG: 'JPEG 图片', GIF: 'GIF 图片', WEBP: 'WebP 图片', SVG: 'SVG 图片',
+    MP4: 'MP4 视频', MOV: '视频', MP3: 'MP3 音频', WAV: '音频', ZIP: 'ZIP 压缩包', RAR: 'RAR 压缩包', '7Z': '7Z 压缩包', TAR: 'TAR 归档', GZ: 'GZ 压缩包',
+    DOC: 'Word 文档', DOCX: 'Word 文档', XLS: 'Excel 表格', XLSX: 'Excel 表格', PPT: 'PPT 演示', PPTX: 'PPT 演示', JSON: 'JSON 数据', HTML: 'HTML 网页', CSS: 'CSS 样式', JS: 'JS 脚本', CSV: 'CSV 表格', EXE: '程序', BAT: '批处理脚本'
+  };
+  return map[ext] || (ext ? ext + ' 文件' : '文件');
+}
+function fileCat(name) {
+  const ext = extOf(name);
+  if (/^(PNG|JPG|JPEG|GIF|WEBP|SVG|BMP|ICO|HEIC)$/.test(ext)) return 'img';
+  if (/^(MP4|MOV|AVI|MKV|WEBM|MP3|WAV|FLAC|M4A|OGG)$/.test(ext)) return 'media';
+  if (/^(ZIP|RAR|7Z|TAR|GZ|BZ2|XZ)$/.test(ext)) return 'archive';
+  if (/^(TXT|MD|PDF|DOC|DOCX|XLS|XLSX|PPT|PPTX|JSON|HTML|CSS|JS|CSV|XML|YAML|YML)$/.test(ext)) return 'doc';
+  return 'other';
+}
+function randomShareCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(6);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 6; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  let out = '';
+  for (let i = 0; i < 6; i += 1) out += chars[bytes[i] % chars.length];
+  return out;
+}
+function safeFileName(name) { return String(name || '文件').replace(/[\\/:*?"<>|]/g, '_').slice(0, 240) || '文件'; }
+function encodePath(path) { return String(path || '').split('/').map(encodeURIComponent).join('/'); }
+function publicObjectUrl(path) { return DB.url + '/storage/v1/object/public/' + encodeURIComponent(BUCKET) + '/' + encodePath(path); }
+function displayName(p) { return (p && (p.nickname || p.account_name || p.username)) || '用户'; }
+function roleLabel(role) { return ROLE_LABEL[role] || '普通用户'; }
+function uidText(p) { return 'UID ' + String(p && p.uid != null ? p.uid : '').padStart(6, '0'); }
+function errorMessage(err) { if (!err) return '操作失败'; if (err.message) return err.message; return String(err); }
+function friendlyError(err) {
+  const msg = errorMessage(err);
+  if (/duplicate|unique/i.test(msg)) return '已存在同名项目，请换一个名称。';
+  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return '网络连接失败，请检查网络后重试。';
+  if (/JWT|token|expired|登录/i.test(msg) && /expired|invalid|JWT/i.test(msg)) return '登录已过期，请重新登录。';
+  return msg;
+}
+function avatarInitial(name) { const chars = Array.from(String(name || '用户').trim()); return chars.length ? chars[0].toUpperCase() : '?'; }
+
+/* ------------------------------ icons ------------------------------ */
+const ICONS = {
+  x: '<path d="m6 6 12 12"/><path d="m18 6-12 12"/>',
+  check: '<path d="m5 12.6 4.4 4.4L19 7.4"/>',
+  chevronRight: '<path d="m9 5 7 7-7 7"/>',
+  chevronDown: '<path d="m5 9 7 7 7-7"/>',
+  folder: '<path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z"/>',
+  file: '<path d="M6.8 3.8h7.4l3.8 3.7v11.7a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 19.2V5.6a1.8 1.8 0 0 1 1.8-1.8Z"/><path d="M14 3.8v3.8h4"/><path d="M8.4 12.2h6"/><path d="M8.4 15.6h4.4"/>',
+  trash: '<path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.4 7 7.3 20h9.4l.9-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/>',
+  pencil: '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 7.5 3 3"/>',
+  download: '<path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M4.5 19.5h15"/>',
+  share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1"/><path d="m8.2 13.2 7.6 4.1"/>',
+  restore: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V8h3.5"/><path d="M12 8v4.4l2.9 1.8"/>',
+  eye: '<path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/>',
+  eyeOff: '<path d="m4 4 16 16"/><path d="M9.9 5.3A9.8 9.8 0 0 1 12 5c5.7 0 9 7 9 7a15 15 0 0 1-2.8 3.7"/><path d="M6.5 7.2C4.3 8.8 3 12 3 12s3.3 6 9 6c1.2 0 2.3-.2 3.3-.6"/><path d="M10.2 10.2a2.6 2.6 0 0 0 3.6 3.6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 10.8V16"/><circle cx="12" cy="7.9" r=".8" fill="currentColor" stroke="none"/>',
+  alert: '<path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".8" fill="currentColor" stroke="none"/>',
+  link: '<path d="M10 13.8a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10.2a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1-1"/>',
+  home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/>',
+  arrowLeft: '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+  arrowUp: '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>',
+  refresh: '<path d="M19 12a7 7 0 0 1-12.2 4.7"/><path d="M5 12a7 7 0 0 1 12.2-4.7"/><path d="M17.5 3.6v4h-4"/><path d="M6.5 20.4v-4h4"/>',
+  folderPlus: '<path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z"/><path d="M12 11.2v5"/><path d="M9.5 13.7h5"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.7a2 2 0 0 0-2-2H6.7a2 2 0 0 0-2 2v6.8a2 2 0 0 0 2 2h1.8"/>',
+  move: '<path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z"/><path d="M9.5 13.6h7"/><path d="m14 11 2.7 2.6-2.7 2.6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.4 1.1-1.4 2.2"/><circle cx="12" cy="16.9" r=".8" fill="currentColor" stroke="none"/>',
+  shield: '<path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6l7-2.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.1 1.9"/>'
+};
+function icon(name, cls) {
+  return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+}
+
+/* ------------------------------ toast / copy / save ------------------------------ */
+function toast(message, kind) {
+  const root = byId('toasts');
+  if (!root) return;
+  const node = document.createElement('div');
+  node.className = 'toast ' + (kind || 'info');
+  node.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+  node.textContent = message;
+  root.appendChild(node);
+  while (root.children.length > 4) root.removeChild(root.firstElementChild);
+  setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, kind === 'error' ? 5600 : 3600);
+}
+async function copyText(text, okMessage) {
+  try { await navigator.clipboard.writeText(text); toast(okMessage || '已复制', 'success'); }
+  catch (err) {
+    const area = document.createElement('textarea');
+    area.value = text; area.style.position = 'fixed'; area.style.left = '-9999px'; area.setAttribute('readonly', '');
+    document.body.appendChild(area); area.select();
+    try { document.execCommand('copy'); toast(okMessage || '已复制', 'success'); } catch (e) { toast('复制失败，请手动选择文本复制', 'error'); }
+    area.remove();
+  }
+}
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+}
+
+/* ------------------------------ display / theme ------------------------------ */
+function themeResolved(theme) {
+  if (theme === 'dark' || theme === 'light') return theme;
+  try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; }
+}
+function applyDisplay(display) {
+  const d = display || {};
+  const theme = themeResolved(['light', 'dark', 'system'].indexOf(d.theme) >= 0 ? d.theme : 'system');
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.setAttribute('data-font', ['small', 'medium', 'large'].indexOf(d.font_size) >= 0 ? d.font_size : 'medium');
+  document.documentElement.setAttribute('data-density', ['compact', 'comfortable', 'spacious'].indexOf(d.density) >= 0 ? d.density : 'comfortable');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#14130f' : '#f2eee5');
+}
+function readDisplayCache() { try { const raw = localStorage.getItem(DISPLAY_CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function loadDisplay() {
+  const cache = readDisplayCache();
+  if (cache) applyDisplay(cache);
+  try {
+    const res = await rpc('get_my_settings', {});
+    const d = res && res.settings && res.settings.display;
+    if (d && typeof d === 'object' && Object.keys(d).length) applyDisplay(d);
+    else if (!cache) applyDisplay(null);
+  } catch (e) { if (!cache) applyDisplay(null); }
+}
+
+/* ------------------------------ session / api ------------------------------ */
+function readPlainSession() { try { const raw = sessionStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function readStoredSession() {
+  let sess = null;
+  try { if (window.XFGSession && typeof window.XFGSession.read === 'function') sess = await window.XFGSession.read(); } catch (e) { sess = null; }
+  if (!sess) sess = readPlainSession();
+  return sess && sess.access_token ? sess : null;
+}
+async function persistSession() {
+  const payload = { access_token: state.token, refresh_token: state.refreshToken, expires_at: state.expiresAt, user_id: state.userId, email: state.email };
+  if (window.XFGSession && typeof window.XFGSession.write === 'function') {
+    try { await window.XFGSession.write(payload); return; } catch (e) {}
+  }
+  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch (e) {}
+}
+async function refreshSession() {
+  if (!state.refreshToken) return false;
+  try {
+    const res = await fetch(DB.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: DB.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: state.refreshToken })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (!data || !data.access_token) return false;
+    state.token = data.access_token;
+    if (data.refresh_token) state.refreshToken = data.refresh_token;
+    state.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
+    if (data.user && data.user.id) state.userId = data.user.id;
+    await persistSession();
+    return true;
+  } catch (e) { return false; }
+}
+async function sessionExpired(message) {
+  if (state.authDead) return;
+  state.authDead = true;
+  try { if (window.XFGSession && typeof window.XFGSession.clear === 'function') await window.XFGSession.clear(); else sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  try { closeModal(true); } catch (e) {}
+  showAuth(message || '登录已过期，请重新登录。');
+}
+function apiError(res, body) {
+  const err = new Error((body && (body.message || body.error_description || body.msg || body.error)) || ('请求失败（HTTP ' + res.status + '）'));
+  err.status = res.status;
+  return err;
+}
+async function rpc(name, args) {
+  async function call() {
+    if (state.token && Date.now() > state.expiresAt - 60000) await refreshSession();
+    return fetch(DB.url + '/rest/v1/rpc/' + name, {
+      method: 'POST', headers: { apikey: DB.key, Authorization: 'Bearer ' + (state.token || DB.key), 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    });
+  }
+  let res = await call();
+  if (res.status === 401 && state.token) {
+    const ok = await refreshSession();
+    if (ok) res = await call();
+    else { await sessionExpired(); const e = new Error('登录已过期，请重新登录'); e.authExpired = true; throw e; }
+  }
+  let body = null;
+  try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!res.ok) throw apiError(res, body);
+  return body;
+}
+async function restGet(path) {
+  async function call() {
+    if (state.token && Date.now() > state.expiresAt - 60000) await refreshSession();
+    return fetch(DB.url + path, { headers: { apikey: DB.key, Authorization: 'Bearer ' + (state.token || DB.key), Accept: 'application/json' }, cache: 'no-store' });
+  }
+  let res = await call();
+  if (res.status === 401) {
+    if (!state.token) { await sessionExpired(); const e = new Error('请先登录'); e.authExpired = true; throw e; }
+    const ok = await refreshSession();
+    if (ok) res = await call();
+    else { await sessionExpired(); const e = new Error('登录已过期，请重新登录'); e.authExpired = true; throw e; }
+  }
+  let body = null;
+  try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!res.ok) throw apiError(res, body);
+  return body;
+}
+async function fetchMe() {
+  if (!state.userId) {
+    const res = await fetch(DB.url + '/auth/v1/user', { headers: { apikey: DB.key, Authorization: 'Bearer ' + state.token } });
+    if (res.ok) { const u = await res.json(); state.userId = u.id || state.userId; state.email = u.email || state.email; await persistSession(); }
+  }
+  if (!state.userId) throw new Error('无法识别登录账号，请重新登录');
+  const rows = await restGet('/rest/v1/profiles?select=*&id=eq.' + encodeURIComponent(state.userId));
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
+
+/* ------------------------------ roles / admin access ------------------------------ */
+function roleOf() { return (state.profile && state.profile.role) || ''; }
+function isStaffAdmin() { return ['superadmin', 'vice_superadmin', 'admin'].indexOf(roleOf()) >= 0; }
+function adminVerified() {
+  try {
+    const raw = sessionStorage.getItem('xfg_admin_verified');
+    if (!raw) return false;
+    const obj = JSON.parse(raw);
+    return !!(obj && Number(obj.until) > Date.now());
+  } catch (e) { return false; }
+}
+function adminAllowed() { return isStaffAdmin() && (roleOf() !== 'superadmin' || adminVerified()); }
+function wantsAdminUrl() { try { return new URLSearchParams(location.search).get('tab') === 'admin'; } catch (e) { return false; } }
+
+/* ------------------------------ data helpers ------------------------------ */
+function profileById(id) { if (!id) return null; const list = state.profiles || []; for (let i = 0; i < list.length; i += 1) if (list[i].id === id) return list[i]; return null; }
+function ownerLabel(id) { if (!id) return '公共池'; const p = profileById(id); return p ? displayName(p) : '未知用户'; }
+function personalFolders() { return (state.folders || []).filter(function (f) { return f && !f.deleted_at && f.owner_id === state.userId; }); }
+function personalFiles() { return (state.files || []).filter(function (f) { return f && !f.deleted_at && !f.owner_hidden_at && f.owner_id === state.userId; }); }
+function scopeActiveFolders() { return (state.folders || []).filter(function (f) { return f && !f.deleted_at; }); }
+function scopeActiveFiles() { return (state.files || []).filter(function (f) { return f && !f.deleted_at && (state.mode === 'personal' ? (f.owner_id === state.userId && !f.owner_hidden_at) : true); }); }
+function myDriveFolders() { return (state.folders || []).filter(function (f) { return f && !f.deleted_at && f.owner_id === state.userId; }); }
+function folderPath(folderId, folders) {
+  if (!folderId) return '';
+  const map = new Map(); (folders || state.folders || []).forEach(function (f) { map.set(f.id, f); });
+  const parts = []; const seen = new Set(); let cur = folderId;
+  while (cur && map.has(cur) && !seen.has(cur)) { seen.add(cur); const f = map.get(cur); parts.unshift(f.name); cur = f.parent_id || null; }
+  return parts.join(' / ');
+}
+function folderTrail(folderId, folders) {
+  if (!folderId) return [];
+  const map = new Map(); (folders || state.folders || []).forEach(function (f) { map.set(f.id, f); });
+  const out = []; const seen = new Set(); let cur = folderId;
+  while (cur && map.has(cur) && !seen.has(cur)) { seen.add(cur); const f = map.get(cur); out.unshift(f); cur = f.parent_id || null; }
+  return out;
+}
+function folderDescendants(folderId, folders) {
+  const children = new Map();
+  (folders || []).forEach(function (f) { const p = f.parent_id || null; if (!children.has(p)) children.set(p, []); children.get(p).push(f); });
+  const out = new Set();
+  const stack = (children.get(folderId || null) || []).slice();
+  while (stack.length) {
+    const f = stack.pop();
+    if (!f || out.has(f.id)) continue;
+    out.add(f.id);
+    (children.get(f.id) || []).forEach(function (c) { stack.push(c); });
+  }
+  return out;
+}
+function expandForFolder(folderId, set, folders) {
+  set.add(ROOT);
+  if (!folderId) return;
+  const map = new Map(); (folders || []).forEach(function (f) { map.set(f.id, f); });
+  const seen = new Set(); let cur = folderId;
+  while (cur && map.has(cur) && !seen.has(cur)) { seen.add(cur); set.add(cur); cur = map.get(cur).parent_id || null; }
+}
+
+/* ------------------------------ listing / sorting ------------------------------ */
+function folderItem(f, extra) {
+  return Object.assign({ key: 'd:' + f.id, kind: 'folder', id: f.id, name: f.name, data: f, size: 0, time: f.updated_at || f.created_at || '' }, extra || {});
+}
+function fileItem(f, extra) {
+  return Object.assign({ key: 'f:' + f.id, kind: 'file', id: f.id, name: f.name, data: f, size: Number(f.size) || 0, time: f.updated_at || f.created_at || '' }, extra || {});
+}
+function sortItems(items) {
+  const key = state.sort.key; const mul = state.sort.dir === 'desc' ? -1 : 1;
+  function nameCmp(a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN', { numeric: true, sensitivity: 'base' }); }
+  return items.slice().sort(function (a, b) {
+    if (a.kind !== b.kind) return a.kind === 'folder' ? -1 : 1;
+    if (key === 'size') {
+      const av = a.kind === 'file' ? a.size : 0; const bv = b.kind === 'file' ? b.size : 0;
+      if (av !== bv) return (av - bv) * mul;
+      return nameCmp(a, b);
+    }
+    if (key === 'time') {
+      const at = tsOf(a.time); const bt = tsOf(b.time);
+      if (at !== bt) return (at - bt) * mul;
+      return nameCmp(a, b);
+    }
+    return nameCmp(a, b) * mul;
+  });
+}
+function personalSearchScope(folders, files) {
+  if (state.search.global) return { candFolders: folders, candFiles: files, scopeText: '整个我的云盘（全盘搜索）' };
+  if (state.search.subfolders) {
+    const desc = folderDescendants(state.folderId, folders);
+    const scope = new Set([state.folderId || '', ...desc]);
+    return { candFolders: folders.filter(function (f) { return desc.has(f.id); }), candFiles: files.filter(function (f) { return scope.has(f.folder_id || null); }), scopeText: '当前文件夹及所有子文件夹' };
+  }
+  const cur = state.folderId || null;
+  return { candFolders: folders.filter(function (f) { return (f.parent_id || null) === cur; }), candFiles: files.filter(function (f) { return (f.folder_id || null) === cur; }), scopeText: '仅当前文件夹' };
+}
+function personalListing() {
+  const folders = personalFolders(); const files = personalFiles();
+  const q = state.search.query.trim();
+  if (q) {
+    const lower = q.toLowerCase();
+    const sc = personalSearchScope(folders, files);
+    const matched = sc.candFolders.filter(function (f) { return String(f.name || '').toLowerCase().indexOf(lower) >= 0; });
+    const matchedFiles = sc.candFiles.filter(function (f) { return String(f.name || '').toLowerCase().indexOf(lower) >= 0; });
+    const items = matched.map(function (f) {
+      const p = folderPath(f.parent_id, folders);
+      return folderItem(f, { sub: '位置：' + esc('我的云盘' + (p ? ' / ' + p : '')) });
+    }).concat(matchedFiles.map(function (f) {
+      const p = folderPath(f.folder_id, folders);
+      return fileItem(f, { sub: '位置：' + esc('我的云盘' + (p ? ' / ' + p : '')) });
+    }));
+    return { items: sortItems(items), title: '搜索「' + q + '」', isSearch: true, scopeText: sc.scopeText,
+      empty: { kind: 'search', title: '没有找到匹配项', text: '换个关键词，或调整搜索范围（子文件夹 / 全盘）再试。', action: 'clear-search' } };
+  }
+  const cur = state.folderId || null;
+  const curFolder = cur ? folders.find(function (f) { return f.id === cur; }) : null;
+  const fs = folders.filter(function (f) { return (f.parent_id || null) === cur; });
+  const fl = files.filter(function (f) { return (f.folder_id || null) === cur; });
+  const items = fs.map(function (f) { return folderItem(f); }).concat(fl.map(function (f) { return fileItem(f); }));
+  return {
+    items: sortItems(items), title: curFolder ? curFolder.name : '我的云盘', isSearch: false,
+    empty: cur ? { kind: 'folder', title: '这个文件夹还是空的', text: '可以在这里继续新建子文件夹；上传文件请在主站选择此目录。', action: 'new-folder' }
+      : { kind: 'root', title: '云盘里还没有内容', text: '点击「新建文件夹」开始整理，或回主站上传文件。', action: 'new-folder' }
+  };
+}
+function adminSearchScope(activeFolders, activeFiles) {
+  const user = state.admin.user;
+  if (user === '') return { candFolders: activeFolders, candFiles: activeFiles, scopeText: '全部用户' };
+  const uf = activeFolders.filter(function (f) { return f.owner_id === user; });
+  const ufl = activeFiles.filter(function (f) { return f.owner_id === user; });
+  if (state.search.global) return { candFolders: uf, candFiles: ufl, scopeText: '该用户整个云盘' };
+  if (state.search.subfolders) {
+    const desc = folderDescendants(state.admin.folderId, uf);
+    const scope = new Set([state.admin.folderId || '', ...desc]);
+    return { candFolders: uf.filter(function (f) { return desc.has(f.id); }), candFiles: ufl.filter(function (f) { return scope.has(f.folder_id || null); }), scopeText: '当前文件夹及子文件夹' };
+  }
+  const cur = state.admin.folderId || null;
+  return { candFolders: uf.filter(function (f) { return (f.parent_id || null) === cur; }), candFiles: ufl.filter(function (f) { return (f.folder_id || null) === cur; }), scopeText: '仅当前文件夹' };
+}
+function adminListing() {
+  const view = state.admin.view; const user = state.admin.user; const q = state.search.query.trim();
+  const activeFolders = state.folders.filter(function (f) { return !f.deleted_at; });
+  const activeFiles = state.files.filter(function (f) { return !f.deleted_at; });
+  function subFor(item) {
+    const owner = ownerLabel(item.data.owner_id);
+    const loc = item.kind === 'folder' ? (folderPath(item.data.parent_id, state.folders) || '根目录') : (folderPath(item.data.folder_id, state.folders) || '根目录');
+    let s = '所属：' + owner + ' · 位置：' + loc;
+    if (view === 'deleted') {
+      const scope = item.data.recycle_scope || 'user';
+      s += ' · ' + (scope === 'user' ? '用户回收站' : '管理员回收站');
+      if (item.data.deleted_at) s += ' · 删除于 ' + fmtWhen(item.data.deleted_at);
+    }
+    return esc(s);
+  }
+  if (view === 'deleted') {
+    const fs = state.folders.filter(function (f) { return f.deleted_at && (user === '' || f.owner_id === user); });
+    const fl = state.files.filter(function (f) { return f.deleted_at && (user === '' || f.owner_id === user); });
+    const items = fs.map(function (f) { return folderItem(f); }).concat(fl.map(function (f) { return fileItem(f); }));
+    items.forEach(function (i) { i.sub = subFor(i); });
+    return { items: sortItems(items), title: '已删除项目', isDeleted: true,
+      empty: { kind: 'admin-deleted', title: '没有已删除项目', text: user ? '所选用户目前没有已删除的文件或文件夹。' : '当前没有已删除的文件或文件夹。' } };
+  }
+  if (q) {
+    const lower = q.toLowerCase();
+    const sc = adminSearchScope(activeFolders, activeFiles);
+    const fs = sc.candFolders.filter(function (f) { return String(f.name || '').toLowerCase().indexOf(lower) >= 0; });
+    const fl = sc.candFiles.filter(function (f) { return String(f.name || '').toLowerCase().indexOf(lower) >= 0; });
+    const items = fs.map(function (f) { return folderItem(f); }).concat(fl.map(function (f) { return fileItem(f); }));
+    items.forEach(function (i) { i.sub = subFor(i); });
+    return { items: sortItems(items), title: '搜索「' + q + '」', isSearch: true, scopeText: sc.scopeText,
+      empty: { kind: 'search', title: '没有找到匹配项', text: '换个关键词，或调整搜索范围再试。', action: 'clear-search' } };
+  }
+  if (user === '') {
+    const items = activeFolders.map(function (f) { return folderItem(f); }).concat(activeFiles.map(function (f) { return fileItem(f); }));
+    items.forEach(function (i) { i.sub = subFor(i); });
+    return { items: sortItems(items), title: '全部用户文件', flat: true, empty: { kind: 'admin-all', title: '暂无正常文件', text: '当前没有可见的文件或文件夹。' } };
+  }
+  const uf = activeFolders.filter(function (f) { return f.owner_id === user; });
+  const ufl = activeFiles.filter(function (f) { return f.owner_id === user; });
+  const cur = state.admin.folderId || null;
+  const fs = uf.filter(function (f) { return (f.parent_id || null) === cur; });
+  const fl = ufl.filter(function (f) { return (f.folder_id || null) === cur; });
+  const items = fs.map(function (f) { return folderItem(f); }).concat(fl.map(function (f) { return fileItem(f); }));
+  const p = profileById(user);
+  const curPath = cur ? folderPath(cur, uf) : '';
+  return { items: sortItems(items), title: (p ? displayName(p) : '用户') + ' 的云盘' + (curPath ? ' / ' + curPath : ''),
+    empty: { kind: 'admin-folder', title: cur ? '该文件夹为空' : '该用户的云盘为空', text: '管理员模式不会代建文件夹；可切换用户或查看已删除项目。' } };
+}
+function currentListing() { return state.mode === 'admin' ? adminListing() : personalListing(); }
+function selectedItems() { return (state.viewItems || []).filter(function (i) { return state.selection.has(i.key); }); }
+function selCounts() {
+  const items = selectedItems();
+  return { items: items, files: items.filter(function (i) { return i.kind === 'file'; }), folders: items.filter(function (i) { return i.kind === 'folder'; }) };
+}
+function selectedShareFiles(itemsOverride) {
+  const items = itemsOverride && itemsOverride.length ? itemsOverride : selectedItems();
+  const folders = personalFolders(); const files = personalFiles();
+  const out = new Map();
+  items.forEach(function (i) {
+    if (i.kind === 'file') { out.set(i.id, i.data); return; }
+    const desc = folderDescendants(i.id, folders);
+    files.forEach(function (f) { if (f.folder_id === i.id || (f.folder_id && desc.has(f.folder_id))) out.set(f.id, f); });
+  });
+  return Array.from(out.values());
+}
+function shareableCount() { return selectedShareFiles().length; }
+
+/* ------------------------------ command meta ------------------------------ */
+function cmdMeta(cmd) {
+  const m = { hidden: false, disabled: false, reason: '', label: '' };
+  const sel = selCounts(); const total = sel.items.length;
+  const searching = !!state.search.query.trim();
+  if (state.mode === 'personal') {
+    if (cmd === 'new-folder') { m.disabled = searching; m.reason = '搜索时不能新建文件夹，请先退出搜索。'; }
+    else if (cmd === 'download') { m.disabled = sel.files.length === 0; m.reason = '请先勾选要下载的文件（文件夹不参与下载）。'; }
+    else if (cmd === 'move') { m.disabled = sel.files.length === 0; m.reason = sel.folders.length ? '文件夹暂不支持移动（后端没有用户端文件夹移动接口），请只选择文件。' : '请先勾选要移动的文件。'; }
+    else if (cmd === 'copy') { m.disabled = true; m.reason = '后端暂未提供用户端复制接口（仅有管理员复制 admin_copy_file）；为避免假操作，个人模式不提供复制。'; }
+    else if (cmd === 'share') { m.disabled = selectedShareFiles().length === 0; m.reason = '请先勾选要分享的文件，或包含文件的文件夹。'; }
+    else if (cmd === 'rename') { m.disabled = total !== 1; m.reason = total === 0 ? '请先勾选 1 个文件或文件夹。' : '一次只能重命名 1 项，请只勾选一个。'; }
+    else if (cmd === 'delete') { m.disabled = total === 0; m.reason = '请先勾选要删除的文件或文件夹。'; }
+    else if (cmd === 'hide' || cmd === 'restore') { m.hidden = true; }
+  } else {
+    const deleted = state.admin.view === 'deleted';
+    if (cmd === 'new-folder' || cmd === 'share' || cmd === 'rename') m.hidden = true;
+    else if (cmd === 'download' || cmd === 'move' || cmd === 'copy') { if (deleted) m.hidden = true; }
+    else if (cmd === 'delete') { if (deleted) m.hidden = true; }
+    else if (cmd === 'hide') { if (deleted) m.hidden = true; }
+    else if (cmd === 'restore') { if (!deleted) m.hidden = true; }
+    if (cmd === 'download') { m.disabled = sel.files.length === 0; m.reason = '请先勾选要下载的文件。'; }
+    else if (cmd === 'move') { m.label = '移动到我的云盘'; m.disabled = sel.files.length === 0; m.reason = sel.folders.length && !sel.files.length ? '文件夹不能移动，请只选择文件；目标为当前管理员的云盘。' : '请先勾选要移动的文件（仅文件）。'; }
+    else if (cmd === 'copy') { m.label = '复制到我的云盘'; m.disabled = sel.files.length === 0; m.reason = '请先勾选要复制的文件；副本会保存到当前管理员的云盘。'; }
+    else if (cmd === 'delete') { m.disabled = total === 0; m.reason = '请先勾选要删除的文件或文件夹。'; }
+    else if (cmd === 'hide') {
+      m.disabled = sel.files.length === 0;
+      const allHidden = sel.files.length > 0 && sel.files.every(function (i) { return !!i.data.hidden; });
+      m.label = allHidden ? '取消隐藏' : '隐藏';
+      m.reason = '请先勾选文件（文件夹不支持隐藏）。';
+    }
+    else if (cmd === 'restore') { m.disabled = total === 0; m.reason = '请先勾选要恢复的项目。'; }
+  }
+  return m;
+}
+
+/* ------------------------------ render: topbar / admin bar ------------------------------ */
+function renderUserChip() {
+  const el = byId('userChip'); const p = state.profile; if (!el || !p) return;
+  const av = p.avatar_url ? '<img src="' + esc(p.avatar_url) + '" alt="">' : esc(avatarInitial(displayName(p)));
+  el.innerHTML = '<span class="avatar" aria-hidden="true">' + av + '</span><span class="user-meta"><span class="user-name">' + esc(displayName(p)) + '</span><span class="user-sub">' + esc(uidText(p)) + ' · ' + esc(roleLabel(p.role)) + '</span></span>';
+}
+function renderModeSwitch() {
+  const el = byId('modeSwitch'); if (!el) return;
+  if (!isStaffAdmin()) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = '<a class="mode-link' + (state.mode === 'personal' ? ' active' : '') + '" href="explorer.html" data-mode-link="personal">我的文件</a>'
+    + '<a class="mode-link' + (state.mode === 'admin' ? ' active' : '') + '" href="explorer.html?tab=admin" data-mode-link="admin">管理后台</a>';
+}
+function renderAdminBar() {
+  const bar = byId('adminBar'); if (!bar) return;
+  if (state.mode !== 'admin') { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  const opts = ['<option value="">全部用户</option>'].concat((state.profiles || []).map(function (p) {
+    return '<option value="' + esc(p.id) + '"' + (state.admin.user === p.id ? ' selected' : '') + '>' + esc(displayName(p)) + '（' + esc(uidText(p)) + ' · ' + esc(roleLabel(p.role)) + '）</option>';
+  })).join('');
+  const userSelected = state.admin.user;
+  const note = state.admin.view === 'deleted'
+    ? '勾选后可恢复到原位置；管理员删除他人项目进入管理员回收站，仅超管/副超管可恢复。'
+    : '管理员操作立即生效；移动/复制目标为当前管理员的云盘；删除/隐藏仅作用于所选项目。';
+  bar.innerHTML = '<span class="admin-tag">' + icon('shield') + '管理后台 <small>ADMIN</small></span>'
+    + '<label class="admin-field">用户 <select class="select" id="adminUserSel" aria-label="选择用户">' + opts + '</select></label>'
+    + '<div class="seg" role="tablist" aria-label="数据视图"><button type="button" role="tab" data-admin-view="active" class="' + (state.admin.view === 'active' ? 'active' : '') + '" aria-selected="' + (state.admin.view === 'active') + '">正常项目</button><button type="button" role="tab" data-admin-view="deleted" class="' + (state.admin.view === 'deleted' ? 'active' : '') + '" aria-selected="' + (state.admin.view === 'deleted') + '">已删除</button></div>'
+    + (userSelected ? '<span class="badge badge-accent">' + esc(ownerLabel(userSelected)) + ' · ' + esc(uidText(profileById(userSelected))) + '</span>' : '')
+    + '<span class="admin-note">' + esc(note) + '</span>';
+}
+
+/* ------------------------------ render: tree ------------------------------ */
+function renderTree() {
+  const root = byId('treeRoot'); if (!root) return;
+  const kicker = byId('treeKicker'); const title = byId('treeTitle'); const newBtn = byId('treeNewFolder');
+  if (newBtn) newBtn.hidden = state.mode === 'admin';
+  if (!state.loaded) {
+    if (kicker) kicker.textContent = state.mode === 'admin' ? 'ADMIN DIRECTORY' : 'DIRECTORIES';
+    if (title) title.textContent = state.mode === 'admin' ? '用户目录' : '目录';
+    root.innerHTML = state.dataLoading ? '<div class="tree-loading">正在读取目录…</div>' : '<div class="tree-loading">目录暂不可用</div>';
+    return;
+  }
+  if (state.mode === 'admin') {
+    if (kicker) kicker.textContent = 'ADMIN DIRECTORY';
+    if (title) title.textContent = '用户目录';
+    if (state.admin.view === 'deleted') {
+      root.innerHTML = '<div class="tree-node"><div class="tree-row active"><span class="tree-twist leaf"></span><span class="tree-label" style="cursor:default">' + icon('trash') + '<span class="tree-name">已删除项目</span><span class="tree-count">' + esc(state.files.filter(function (f) { return f.deleted_at; }).length + state.folders.filter(function (f) { return f.deleted_at; }).length) + '</span></span></div></div>'
+        + '<p class="tree-note">已删除视图为扁平列表：包含所选用户（或全部用户）的已删除文件与文件夹，可在右侧勾选后恢复。</p>';
+      return;
+    }
+    if (state.admin.user === '') {
+      const total = state.files.filter(function (f) { return !f.deleted_at; }).length + state.folders.filter(function (f) { return !f.deleted_at; }).length;
+      root.innerHTML = '<div class="tree-node tree-flat-root"><div class="tree-row active"><span class="tree-twist leaf"></span><span class="tree-label" style="cursor:default">' + icon('folder') + '<span class="tree-name">全部用户</span><span class="tree-count">' + esc(total) + '</span></span></div></div>'
+        + '<p class="tree-note">当前为扁平列表：文件与文件夹跨用户显示，勾选后可批量删除/隐藏/移动/复制；点击文件夹名可进入该用户的目录树。</p>';
+      return;
+    }
+    const owner = profileById(state.admin.user);
+    const folders = state.folders.filter(function (f) { return !f.deleted_at && f.owner_id === state.admin.user; });
+    const files = state.files.filter(function (f) { return !f.deleted_at && f.owner_id === state.admin.user; });
+    root.innerHTML = treeHtml(folders, files, folders, files, (owner ? displayName(owner) : '用户') + ' 的云盘', state.admin.folderId || null, state.adminExpanded, 'admin');
+    finishTreeScroll(root);
+    return;
+  }
+  if (kicker) kicker.textContent = 'DIRECTORIES';
+  if (title) title.textContent = '目录';
+  const folders = personalFolders(); const files = personalFiles();
+  root.innerHTML = treeHtml(folders, files, folders, files, '我的云盘', state.folderId || null, state.expanded, 'personal');
+  finishTreeScroll(root);
+}
+function treeCounts(folders, files) {
+  const children = new Map(); const direct = new Map();
+  folders.forEach(function (f) { const p = f.parent_id || null; if (!children.has(p)) children.set(p, []); children.get(p).push(f); });
+  files.forEach(function (f) { const p = f.folder_id || null; direct.set(p, (direct.get(p) || 0) + 1); });
+  const memo = new Map();
+  function calc(id) {
+    if (memo.has(id)) return memo.get(id);
+    let n = direct.get(id) || 0;
+    (children.get(id) || []).forEach(function (c) { n += 1 + calc(c.id); });
+    memo.set(id, n); return n;
+  }
+  return { calc: calc, total: folders.length + files.length };
+}
+function treeHtml(folders, files, allFolders, allFiles, rootLabel, activeFolderId, expandedSet, mode) {
+  const counts = treeCounts(allFolders, allFiles);
+  const children = new Map(); const ids = new Set(folders.map(function (f) { return f.id; }));
+  folders.forEach(function (f) {
+    const p = f.parent_id && ids.has(f.parent_id) ? f.parent_id : null;
+    if (!children.has(p)) children.set(p, []);
+    children.get(p).push(f);
+  });
+  children.forEach(function (list) { list.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN', { numeric: true }); }); });
+  function nodeHtml(f) {
+    const kids = children.get(f.id) || [];
+    const open = kids.length > 0 && expandedSet.has(f.id);
+    const active = activeFolderId === f.id;
+    const count = counts.calc(f.id);
+    return '<div class="tree-node" role="treeitem" aria-expanded="' + (kids.length ? (open ? 'true' : 'false') : '') + '">'
+      + '<div class="tree-row' + (active ? ' active' : '') + '">'
+      + (kids.length ? '<button class="tree-twist" type="button" data-tree-toggle="' + esc(f.id) + '" aria-label="' + (open ? '收起' : '展开') + ' ' + esc(f.name) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + icon('chevronRight') + '</button>' : '<span class="tree-twist leaf"></span>')
+      + '<button class="tree-label" type="button" data-tree-open="' + esc(f.id) + '" title="' + esc(f.name + '（含子文件夹共 ' + count + ' 项）') + '" aria-current="' + (active ? 'true' : 'false') + '">' + icon('folder', 'sm') + '<span class="tree-name">' + esc(f.name) + '</span><span class="tree-count">' + esc(count) + '</span></button>'
+      + '</div>'
+      + (kids.length ? '<div class="tree-children" role="group"' + (open ? '' : ' hidden') + '>' + kids.map(nodeHtml).join('') + '</div>' : '')
+      + '</div>';
+  }
+  const roots = children.get(null) || [];
+  const rootOpen = expandedSet.has(ROOT);
+  return '<div class="tree-node" role="treeitem" aria-expanded="' + (rootOpen ? 'true' : 'false') + '">'
+    + '<div class="tree-row' + (!activeFolderId ? ' active' : '') + '">'
+    + '<button class="tree-twist" type="button" data-tree-toggle="' + ROOT + '" aria-label="' + (rootOpen ? '收起' : '展开') + ' ' + esc(rootLabel) + '" aria-expanded="' + (rootOpen ? 'true' : 'false') + '">' + icon('chevronRight') + '</button>'
+    + '<button class="tree-label" type="button" data-tree-open="' + ROOT + '" title="' + esc(rootLabel + '（共 ' + counts.total + ' 项）') + '" aria-current="' + (!activeFolderId ? 'true' : 'false') + '">' + icon('folder', 'sm') + '<span class="tree-name">' + esc(rootLabel) + '</span><span class="tree-count">' + esc(counts.total) + '</span></button>'
+    + '</div>'
+    + '<div class="tree-children" role="group"' + (rootOpen ? '' : ' hidden') + '>' + roots.map(nodeHtml).join('') + '</div>'
+    + '</div>';
+}
+function finishTreeScroll(root) {
+  try {
+    const active = root.querySelector('.tree-row.active');
+    if (active && typeof active.scrollIntoView === 'function') active.scrollIntoView({ block: 'nearest' });
+  } catch (e) {}
+}
+
+/* ------------------------------ render: breadcrumb / search / nav ------------------------------ */
+function renderBreadcrumb() {
+  const el = byId('breadcrumb'); if (!el) return;
+  if (state.mode === 'personal') {
+    const folders = personalFolders();
+    const trail = folderTrail(state.folderId, folders);
+    if (state.folderId && !folders.some(function (f) { return f.id === state.folderId; })) state.folderId = null;
+    let html = '<button class="crumb crumb-root current" type="button" data-crumb-personal="" aria-current="page">' + icon('home') + '<span>我的云盘</span></button>';
+    trail.forEach(function (f, idx) {
+      html += '<span class="crumb-sep" aria-hidden="true">' + icon('chevronRight') + '</span><button class="crumb' + (idx === trail.length - 1 ? ' current' : '') + '" type="button" data-crumb-personal="' + esc(f.id) + '"' + (idx === trail.length - 1 ? ' aria-current="page"' : '') + ' title="' + esc(f.name) + '"><span>' + esc(f.name) + '</span></button>';
+    });
+    if (state.search.query.trim()) html += '<span class="badge badge-accent" style="margin-left:4px">搜索中</span>';
+    html += '<button class="crumb-copy" type="button" id="copyPathBtn" title="复制当前路径" aria-label="复制当前路径">' + icon('link') + '</button>';
+    el.innerHTML = html;
+    return;
+  }
+  const user = state.admin.user; const deleted = state.admin.view === 'deleted';
+  let html = '';
+  if (user === '') {
+    html += '<button class="crumb crumb-root' + (!deleted ? ' current' : '') + '" type="button" data-crumb-admin="all">' + icon('shield') + '<span>全部用户</span></button>';
+  } else {
+    const trail = deleted ? [] : folderTrail(state.admin.folderId, state.folders.filter(function (f) { return !f.deleted_at; }));
+    html += '<button class="crumb crumb-root" type="button" data-crumb-admin="all">' + icon('shield') + '<span>管理后台</span></button><span class="crumb-sep" aria-hidden="true">' + icon('chevronRight') + '</span>';
+    html += '<button class="crumb' + (!deleted && !state.admin.folderId ? ' current' : '') + '" type="button" data-crumb-admin="user" title="' + esc(ownerLabel(user)) + '"><span>' + esc(ownerLabel(user)) + '</span></button>';
+    if (!deleted) {
+      trail.forEach(function (f, idx) {
+        html += '<span class="crumb-sep" aria-hidden="true">' + icon('chevronRight') + '</span><button class="crumb' + (idx === trail.length - 1 ? ' current' : '') + '" type="button" data-crumb-admin="folder" data-id="' + esc(f.id) + '" title="' + esc(f.name) + '"><span>' + esc(f.name) + '</span></button>';
+      });
+    }
+  }
+  if (deleted) html += '<span class="crumb-sep" aria-hidden="true">' + icon('chevronRight') + '</span><span class="crumb-deleted">' + icon('trash') + '已删除项目</span>';
+  if (state.search.query.trim()) html += '<span class="badge badge-accent" style="margin-left:4px">搜索中</span>';
+  html += '<button class="crumb-copy" type="button" id="copyPathBtn" title="复制当前路径" aria-label="复制当前路径">' + icon('link') + '</button>';
+  el.innerHTML = html;
+}
+function copyPathText() {
+  if (state.mode === 'personal') {
+    const p = folderPath(state.folderId, personalFolders());
+    return '我的云盘' + (p ? ' / ' + p : '');
+  }
+  const user = state.admin.user;
+  const parts = ['管理后台'];
+  if (user === '') parts.push('全部用户'); else {
+    parts.push(ownerLabel(user) + '（' + uidText(profileById(user)) + '）');
+    if (state.admin.view === 'deleted') parts.push('已删除项目');
+    else { const p = folderPath(state.admin.folderId, state.folders.filter(function (f) { return !f.deleted_at; })); if (p) parts.push(p); }
+  }
+  if (state.admin.view === 'deleted' && user === '') parts.push('已删除项目');
+  return parts.join(' / ');
+}
+function renderSearchArea() {
+  const input = byId('searchInput'); const opts = byId('searchOpts'); const form = byId('searchForm');
+  if (!input || !opts) return;
+  const deletedAdmin = state.mode === 'admin' && state.admin.view === 'deleted';
+  input.disabled = deletedAdmin;
+  input.placeholder = deletedAdmin ? '已删除视图不支持搜索' : (state.mode === 'admin' ? '搜索用户文件与文件夹…' : '搜索当前文件夹…');
+  if (deletedAdmin) { opts.hidden = true; opts.innerHTML = ''; return; }
+  const q = state.search.query.trim();
+  if (!q) {
+    opts.hidden = true; opts.innerHTML = '';
+    if (input.value && input.value.trim() === '') input.value = '';
+    return;
+  }
+  opts.hidden = false;
+  let scopeText = '';
+  if (state.mode === 'personal') {
+    if (state.search.global) scopeText = '整个我的云盘（全盘搜索）';
+    else if (state.search.subfolders) scopeText = '当前文件夹及所有子文件夹';
+    else scopeText = '仅当前文件夹';
+  } else {
+    if (state.admin.user === '') scopeText = '全部用户（扁平列表）';
+    else if (state.search.global) scopeText = ownerLabel(state.admin.user) + ' 的整个云盘';
+    else if (state.search.subfolders) scopeText = '当前文件夹及子文件夹';
+    else scopeText = '仅当前文件夹';
+  }
+  opts.innerHTML = '<label class="chk-line' + (state.search.global ? ' disabled' : '') + '"><input type="checkbox" id="searchSub" ' + (state.search.subfolders || state.search.global ? 'checked' : '') + (state.search.global ? ' disabled' : '') + '>搜索子文件夹</label>'
+    + '<label class="chk-line"><input type="checkbox" id="searchGlobal" ' + (state.search.global ? 'checked' : '') + '>全盘搜索</label>'
+    + '<span class="search-scope">范围：' + esc(scopeText) + ' · 找到 ' + esc(state.viewItems.length) + ' 项</span>'
+    + '<button type="button" class="link-btn search-clear" id="searchClearBtn">退出搜索</button>';
+}
+function renderNavButtons() {
+  const back = byId('btnBack'); const up = byId('btnUp'); const refresh = byId('btnRefresh');
+  const searching = !!state.search.query.trim();
+  if (back) {
+    const canBack = searching || (state.mode === 'personal' ? state.history.length > 0 : state.adminHistory.length > 0);
+    back.classList.toggle('is-disabled', !canBack);
+    back.setAttribute('aria-disabled', canBack ? 'false' : 'true');
+    back.title = searching ? '退出搜索' : (canBack ? '返回上一个位置' : '没有可返回的位置');
+  }
+  if (up) {
+    let canUp = false;
+    if (searching) canUp = true;
+    else if (state.mode === 'personal') canUp = !!state.folderId;
+    else canUp = state.admin.view === 'active' && !!state.admin.folderId;
+    up.classList.toggle('is-disabled', !canUp);
+    up.setAttribute('aria-disabled', canUp ? 'false' : 'true');
+    up.title = searching ? '退出搜索' : (canUp ? '上一级' : '已在最上层');
+  }
+  if (refresh) { refresh.classList.toggle('is-disabled', state.dataLoading); refresh.setAttribute('aria-disabled', state.dataLoading ? 'true' : 'false'); refresh.title = state.dataLoading ? '正在刷新…' : '刷新'; }
+}
+
+/* ------------------------------ render: sheet / list ------------------------------ */
+function sortArrow(key) {
+  if (state.sort.key !== key) return '↕';
+  return state.sort.dir === 'asc' ? '↑' : '↓';
+}
+function sortBtn(key, label) {
+  const active = state.sort.key === key;
+  return '<button type="button" class="sort-btn' + (active ? ' active' : '') + '" data-sort="' + key + '" title="按' + label + '排序">' + label + '<span class="sort-arrow">' + sortArrow(key) + '</span></button>';
+}
+function itemBadges(item) {
+  const out = [];
+  if (state.mode !== 'admin') return '';
+  const d = item.data || {};
+  if (d.hidden) out.push('<span class="badge badge-warn">管理员隐藏</span>');
+  if (d.owner_hidden_at) out.push('<span class="badge badge-warn">用户隐藏</span>');
+  if (d.deleted_at) {
+    out.push('<span class="badge badge-danger">已删除</span>');
+    const scope = d.recycle_scope || 'user';
+    out.push('<span class="badge">' + (scope === 'user' ? '用户回收站' : '管理员回收站') + '</span>');
+    if (d.purge_state) out.push('<span class="badge badge-danger">清理中</span>');
+  }
+  return out.join('');
+}
+function actBtn(act, label, ic, secondary) {
+  return '<button type="button" class="icon-btn' + (secondary ? ' act-secondary' : '') + '" data-act="' + act + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + icon(ic) + '</button>';
+}
+function rowActionsHtml(item) {
+  if (state.mode === 'admin') {
+    if (state.admin.view === 'deleted') return actBtn('restore', '恢复', 'restore');
+    const btns = [];
+    if (item.kind === 'file') btns.push(actBtn('download', '下载', 'download'));
+    btns.push(actBtn('delete', '删除', 'trash'));
+    return btns.join('');
+  }
+  const btns = [];
+  if (item.kind === 'file') btns.push(actBtn('download', '下载', 'download'));
+  btns.push(actBtn('share', '分享', 'share', item.kind === 'file'));
+  btns.push(actBtn('rename', '重命名', 'pencil'));
+  btns.push(actBtn('delete', '删除', 'trash'));
+  return btns.join('');
+}
+function rowHtml(item) {
+  const checked = state.selection.has(item.key);
+  const isFolder = item.kind === 'folder';
+  const openable = isFolder && (state.mode === 'personal' || state.admin.view === 'active');
+  const year = new Date(item.time || 0).getFullYear();
+  const nowYear = new Date().getFullYear();
+  const timeText = isNaN(year) ? '—' : (year === nowYear ? fmtWhen(item.time) : (String(year) + '-' + fmtWhen(item.time)));
+  const nameInner = openable
+    ? '<button type="button" class="item-link" data-open="1" title="进入文件夹「' + esc(item.name) + '」">' + esc(item.name) + '</button>'
+    : '<span class="item-name">' + esc(item.name) + '</span>';
+  const iconCls = isFolder ? 'folder' : ('cat-' + fileCat(item.name));
+  const badges = itemBadges(item);
+  const sub = item.sub ? '<div class="item-sub">' + item.sub + '</div>' : '';
+  const typeText = isFolder ? '文件夹' : typeLabel(item.name);
+  const sizeText = isFolder ? '—' : fmtBytes(item.size);
+  const mobileMeta = (isFolder ? '文件夹' : typeText + ' · ' + fmtBytes(item.size)) + ' · ' + timeText;
+  return '<div class="row' + (checked ? ' selected' : '') + (isFolder ? ' is-folder' : ' is-file') + (item.sub ? ' has-sub' : '') + '" role="row" tabindex="0" data-key="' + esc(item.key) + '" data-kind="' + esc(item.kind) + '" data-id="' + esc(item.id) + '" aria-selected="' + (checked ? 'true' : 'false') + '">'
+    + '<div class="cell c-check" role="cell"><input type="checkbox" class="chk row-check" data-check="' + esc(item.key) + '" aria-label="勾选 ' + esc(item.name) + '"' + (checked ? ' checked' : '') + '></div>'
+    + '<div class="cell c-name" role="cell"><span class="ficon ' + iconCls + '" aria-hidden="true">' + icon(isFolder ? 'folder' : 'file') + '</span><div class="name-wrap"><div class="name-line">' + nameInner + badges + '</div>' + sub + '<div class="item-meta-mobile">' + esc(mobileMeta) + '</div></div></div>'
+    + '<div class="cell c-type" role="cell"><span>' + esc(typeText) + '</span></div>'
+    + '<div class="cell c-size" role="cell"><span' + (isFolder ? '' : ' title="' + esc(String(Number(item.size) || 0)) + ' 字节"') + '>' + esc(sizeText) + '</span></div>'
+    + '<div class="cell c-time" role="cell"><span title="' + esc(fmtFull(item.time)) + '">' + esc(timeText) + '</span></div>'
+    + '<div class="cell c-actions" role="cell">' + rowActionsHtml(item) + '</div>'
+    + '</div>';
+}
+function sheetHeadHtml(listing) {
+  const isAdmin = state.mode === 'admin';
+  const count = listing.items.length;
+  const fCount = listing.items.filter(function (i) { return i.kind === 'folder'; }).length;
+  const lCount = count - fCount;
+  return '<div class="sheet-head"><div class="sheet-head-left"><span class="eyebrow">' + (isAdmin ? 'ADMIN FILES' : (listing.isSearch ? 'SEARCH RESULTS' : 'FILE LIST')) + '</span><h2 class="sheet-title">' + esc(listing.title) + '</h2></div>'
+    + '<div class="sheet-head-right"><span class="sheet-count">' + (listing.isSearch ? '找到 ' : '共 ') + count + ' 项 · ' + fCount + ' 文件夹 / ' + lCount + ' 文件</span><span class="sheet-tip">点击列标题排序 · Shift 连选 / Ctrl 加选</span></div></div>';
+}
+function tableHtml(listing) {
+  const items = listing.items;
+  const keys = items.map(function (i) { return i.key; });
+  const selectedN = keys.filter(function (k) { return state.selection.has(k); }).length;
+  const allSel = keys.length > 0 && selectedN === keys.length;
+  const someSel = selectedN > 0 && selectedN < keys.length;
+  const ariaName = state.sort.key === 'name' ? (state.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+  const ariaSize = state.sort.key === 'size' ? (state.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+  const ariaTime = state.sort.key === 'time' ? (state.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+  return '<div class="sheet-body"><div class="file-table" role="table" aria-label="' + esc(listing.title) + '">'
+    + '<div class="thead" role="row">'
+    + '<div class="cell c-check" role="columnheader"><input type="checkbox" class="chk" id="selectAll" aria-label="全选当前列表"' + (allSel ? ' checked' : '') + (someSel ? ' data-indeterminate="1"' : '') + '></div>'
+    + '<div class="cell c-name" role="columnheader" aria-sort="' + ariaName + '">' + sortBtn('name', '名称') + '</div>'
+    + '<div class="cell c-type" role="columnheader">类型</div>'
+    + '<div class="cell c-size" role="columnheader" aria-sort="' + ariaSize + '">' + sortBtn('size', '大小') + '</div>'
+    + '<div class="cell c-time" role="columnheader" aria-sort="' + ariaTime + '">' + sortBtn('time', '修改时间') + '</div>'
+    + '<div class="cell c-actions" role="columnheader">操作</div>'
+    + '</div><div class="tbody" role="rowgroup">' + items.map(rowHtml).join('') + '</div></div></div>';
+}
+function emptyHtml(listing) {
+  const e = listing.empty || { kind: 'root', title: '这里还没有内容', text: '换个位置看看，或刷新重试。' };
+  const isSearch = e.kind === 'search';
+  const art = isSearch ? 'search' : (e.kind === 'admin-deleted' ? 'trash' : (state.mode === 'admin' ? 'shield' : 'folder'));
+  let actions = '';
+  if (e.action === 'new-folder' && state.mode === 'personal') actions = '<button type="button" class="btn btn-primary" data-empty-action="new-folder">' + icon('folderPlus') + '新建文件夹</button>';
+  else if (e.action === 'clear-search') actions = '<button type="button" class="btn btn-primary" data-empty-action="clear-search">退出搜索</button>';
+  return '<div class="sheet-body"><div class="state-block"><span class="state-art' + (isSearch ? '' : ' accent') + '" aria-hidden="true">' + icon(art) + '</span><h3 class="state-title">' + esc(e.title) + '</h3><p class="state-text">' + esc(e.text) + '</p>' + (actions ? '<div class="state-actions">' + actions + '</div>' : '') + '</div></div>';
+}
+function errorHtml(message) {
+  return '<div class="sheet-body"><div class="state-block"><span class="state-art" style="color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,transparent)" aria-hidden="true">' + icon('alert') + '</span><h3 class="state-title">文件列表加载失败</h3><p class="state-text">' + esc(message || '请检查网络后重试。') + '</p><div class="state-actions"><button type="button" class="btn btn-primary" data-empty-action="retry">' + icon('refresh') + '重新加载</button></div></div></div>';
+}
+function skeletonHtml() {
+  let rows = '';
+  for (let i = 0; i < 6; i += 1) rows += '<div class="skel-row"><span class="skel sq"></span><span class="skel w60"></span><span class="skel w40"></span><span class="skel"></span><span class="skel w80"></span></div>';
+  return '<div class="sheet-head"><div class="sheet-head-left"><span class="eyebrow">FILE LIST</span><h2 class="sheet-title">正在读取云盘…</h2></div><div class="sheet-head-right"><span class="sheet-count">请稍候</span></div></div><div class="sheet-body"><div class="skeleton" aria-hidden="true">' + rows + '</div></div>';
+}
+function renderList() {
+  const sheet = byId('sheet'); if (!sheet) return;
+  if (!state.loaded && state.dataLoading && !state.dataError) {
+    state.viewItems = []; state.listing = null; sheet.innerHTML = skeletonHtml(); renderStatusbar(); renderCmdbar(); renderNavButtons();
+    return;
+  }
+  if (!state.loaded && state.dataError) {
+    state.viewItems = []; state.listing = null; sheet.innerHTML = errorHtml(state.dataError); renderStatusbar(); renderCmdbar(); renderNavButtons();
+    return;
+  }
+  const listing = currentListing();
+  const valid = new Set(listing.items.map(function (i) { return i.key; }));
+  state.selection.forEach(function (k) { if (!valid.has(k)) state.selection.delete(k); });
+  if (state.anchorKey && !valid.has(state.anchorKey)) state.anchorKey = null;
+  state.viewItems = listing.items; state.listing = listing;
+  sheet.innerHTML = sheetHeadHtml(listing) + (listing.items.length ? tableHtml(listing) : emptyHtml(listing));
+  const allBox = byId('selectAll');
+  if (allBox && allBox.dataset.indeterminate === '1') allBox.indeterminate = true;
+  renderSearchArea();
+  syncSelectionUI();
+  finishSheetScroll();
+}
+function finishSheetScroll() { /* reserved */ }
+
+/* ------------------------------ selection ------------------------------ */
+function syncSelectionUI() {
+  const rows = document.querySelectorAll('#sheet .row[data-key]');
+  rows.forEach(function (el) {
+    const on = state.selection.has(el.dataset.key);
+    el.classList.toggle('selected', on);
+    el.setAttribute('aria-selected', on ? 'true' : 'false');
+    const cb = el.querySelector('.row-check');
+    if (cb) cb.checked = on;
+  });
+  const allBox = byId('selectAll');
+  if (allBox) {
+    const keys = (state.viewItems || []).map(function (i) { return i.key; });
+    const n = keys.filter(function (k) { return state.selection.has(k); }).length;
+    allBox.checked = keys.length > 0 && n === keys.length;
+    allBox.indeterminate = n > 0 && n < keys.length;
+  }
+  renderCmdbar(); renderStatusbar(); renderNavButtons();
+}
+function selectAll(checked) {
+  (state.viewItems || []).forEach(function (i) { if (checked) state.selection.add(i.key); else state.selection.delete(i.key); });
+  state.anchorKey = (state.viewItems && state.viewItems.length) ? (checked ? state.viewItems[0].key : null) : null;
+  syncSelectionUI();
+}
+function toggleKey(key, on) { if (on) state.selection.add(key); else state.selection.delete(key); state.anchorKey = key; syncSelectionUI(); }
+function handleRowSelect(key, ev) {
+  const keys = (state.viewItems || []).map(function (i) { return i.key; });
+  if (keys.indexOf(key) < 0) return;
+  if (ev.shiftKey && state.anchorKey && keys.indexOf(state.anchorKey) >= 0) {
+    const a = keys.indexOf(state.anchorKey); const b = keys.indexOf(key);
+    const range = keys.slice(Math.min(a, b), Math.max(a, b) + 1);
+    state.selection = new Set(range);
+    syncSelectionUI(); return;
+  }
+  if (ev.ctrlKey || ev.metaKey) {
+    if (state.selection.has(key)) state.selection.delete(key); else state.selection.add(key);
+    state.anchorKey = key; syncSelectionUI(); return;
+  }
+  state.selection = new Set([key]); state.anchorKey = key; syncSelectionUI();
+}
+
+/* ------------------------------ render: cmdbar / hint / statusbar ------------------------------ */
+function renderCmdbar() {
+  const bar = byId('cmdbar'); if (!bar) return;
+  bar.querySelectorAll('[data-cmd]').forEach(function (btn) {
+    const cmd = btn.dataset.cmd;
+    if (cmd === 'help') return;
+    const meta = cmdMeta(cmd);
+    btn.hidden = !!meta.hidden;
+    btn.classList.toggle('is-disabled', !!meta.disabled);
+    btn.setAttribute('aria-disabled', meta.disabled ? 'true' : 'false');
+    btn.dataset.reason = meta.disabled ? meta.reason : '';
+    btn.title = meta.disabled ? meta.reason : (btn.dataset.title || '');
+    const lbl = btn.querySelector('.cmd-label');
+    if (lbl && meta.label) lbl.textContent = meta.label;
+  });
+  renderCmdHint();
+}
+function renderCmdHint() {
+  const el = byId('cmdHint'); if (!el) return;
+  if (!state.loaded) { el.innerHTML = ''; return; }
+  const sel = selCounts(); const searching = !!state.search.query.trim();
+  let text = '';
+  if (state.mode === 'personal') {
+    if (searching) text = '搜索结果可跨目录勾选并批量操作；退出搜索后回到当前文件夹。';
+    else if (sel.folders.length) text = '移动与下载只作用于所选文件，文件夹会自动跳过；删除文件夹会连同其中所有内容一起进入回收站。';
+    else text = '勾选文件与文件夹后可批量操作；文件夹支持重命名、分享、删除，移动/复制仅限文件。';
+  } else if (state.admin.view === 'deleted') {
+    text = '已删除视图：勾选文件或文件夹后点「恢复」可回到原位置；文件夹恢复会连同同一批次删除的内容一起恢复。';
+  } else {
+    text = '管理员模式：移动/复制目标为当前管理员的云盘；删除他人项目进入管理员回收站，用户自己的回收站不受影响。';
+  }
+  el.innerHTML = icon('info') + '<span>' + esc(text) + '</span>';
+}
+function renderStatusbar() {
+  const el = byId('statusbar'); if (!el) return;
+  const items = state.viewItems || [];
+  const files = items.filter(function (i) { return i.kind === 'file'; });
+  const folders = items.length - files.length;
+  const bytes = files.reduce(function (sum, i) { return sum + (Number(i.size) || 0); }, 0);
+  const sel = items.filter(function (i) { return state.selection.has(i.key); });
+  const sf = sel.filter(function (i) { return i.kind === 'file'; }).length;
+  const sd = sel.length - sf;
+  const prefix = state.search.query.trim() ? '找到' : '共';
+  let left = '';
+  if (!state.loaded && state.dataLoading) left = '正在读取云盘数据…';
+  else if (!state.loaded && state.dataError) left = '读取失败，请重试';
+  else left = prefix + ' <b>' + items.length + '</b> 项 <span class="status-dot"></span> <b>' + folders + '</b> 个文件夹 <span class="status-dot"></span> <b>' + files.length + '</b> 个文件 <span class="status-dot"></span> 共 <b>' + esc(fmtBytes(bytes)) + '</b>';
+  const right = sel.length
+    ? '<span class="status-sel">已选 ' + sel.length + ' 项（' + sf + ' 文件 / ' + sd + ' 文件夹）</span><button type="button" class="status-clear" data-clear-sel>清空选择</button>'
+    : '<span class="status-sel none">未选择项目</span>';
+  el.innerHTML = '<span class="status-left">' + left + '</span><span class="status-right">' + right + '</span>';
+}
+
+/* ------------------------------ render all / location ------------------------------ */
+function renderAll() {
+  renderUserChip(); renderModeSwitch(); renderAdminBar(); renderTree(); renderBreadcrumb(); renderNavButtons(); renderSearchArea(); renderList(); renderCmdbar(); renderStatusbar();
+}
+function normalizeLocation() {
+  if (state.mode === 'personal') {
+    const fs = personalFolders();
+    if (state.folderId && !fs.some(function (f) { return f.id === state.folderId; })) state.folderId = null;
+    if (!state.loaded || state.folderId) expandForFolder(state.folderId, state.expanded, fs);
+  } else {
+    if (state.admin.user && !profileById(state.admin.user)) state.admin.user = '';
+    if (state.admin.view === 'deleted') state.admin.folderId = null;
+    else if (state.admin.folderId) {
+      const owner = state.admin.user;
+      if (owner === '') state.admin.folderId = null;
+      else {
+        const fs = state.folders.filter(function (f) { return !f.deleted_at && f.owner_id === owner; });
+        if (!fs.some(function (f) { return f.id === state.admin.folderId; })) state.admin.folderId = null;
+        else expandForFolder(state.admin.folderId, state.adminExpanded, fs);
+      }
+    }
+    if (state.admin.user) expandForFolder(state.admin.folderId, state.adminExpanded, state.folders.filter(function (f) { return !f.deleted_at && f.owner_id === state.admin.user; }));
+    if (state.admin.view !== 'active') { state.search.query = ''; const inp = byId('searchInput'); if (inp) inp.value = ''; }
+  }
+  if (state.loaded) {
+    const keys = new Set(currentListing().items.map(function (i) { return i.key; }));
+    state.selection.forEach(function (k) { if (!keys.has(k)) state.selection.delete(k); });
+    if (state.anchorKey && !keys.has(state.anchorKey)) state.anchorKey = null;
+  }
+}
+async function loadData() {
+  if (state.dataLoading) return;
+  state.dataLoading = true;
+  if (!state.loaded) renderAll();
+  try {
+    let files; let folders; let profiles = [];
+    if (state.mode === 'admin') {
+      const res = await Promise.all([
+        restGet('/rest/v1/cloud_files?select=*&order=created_at.desc&limit=5000'),
+        restGet('/rest/v1/folders?select=*&order=created_at.desc&limit=5000'),
+        restGet('/rest/v1/profiles?select=*&order=uid.asc&limit=1000')
+      ]);
+      files = res[0] || []; folders = res[1] || []; profiles = res[2] || [];
+    } else {
+      const uid = encodeURIComponent(state.userId);
+      const res = await Promise.all([
+        restGet('/rest/v1/cloud_files?select=*&owner_id=eq.' + uid + '&deleted_at=is.null&owner_hidden_at=is.null&hidden=eq.false&order=created_at.desc&limit=5000'),
+        restGet('/rest/v1/folders?select=*&owner_id=eq.' + uid + '&deleted_at=is.null&order=created_at.desc&limit=5000')
+      ]);
+      files = res[0] || []; folders = res[1] || []; profiles = state.profile ? [state.profile] : [];
+    }
+    state.files = files; state.folders = folders; state.profiles = profiles;
+    state.loaded = true; state.dataError = ''; state.dataLoading = false;
+    normalizeLocation();
+    renderAll();
+  } catch (e) {
+    state.dataLoading = false;
+    if (e && e.authExpired) return;
+    if (state.loaded) { renderAll(); toast('刷新失败：' + friendlyError(e), 'error'); }
+    else { state.dataError = friendlyError(e); renderAll(); }
+  }
+}
+function exitSearchSilent() {
+  state.search.query = '';
+  const inp = byId('searchInput'); if (inp) inp.value = '';
+}
+function exitSearch() { exitSearchSilent(); renderAll(); }
+function goPersonal(folderId, opts) {
+  opts = opts || {};
+  if (state.mode !== 'personal') return;
+  const target = folderId || null;
+  if (!opts.noPush) {
+    if ((state.folderId || null) !== target) { state.history.push({ folderId: state.folderId || null }); if (state.history.length > 80) state.history.shift(); }
+  }
+  state.folderId = target;
+  state.selection.clear(); state.anchorKey = null;
+  exitSearchSilent();
+  expandForFolder(state.folderId, state.expanded, personalFolders());
+  closeDrawer();
+  renderAll();
+}
+function adminSnapshot() { return { user: state.admin.user, view: state.admin.view, folderId: state.admin.folderId || null }; }
+function goAdmin(snap, opts) {
+  opts = opts || {};
+  if (state.mode !== 'admin') return;
+  const target = {
+    user: snap.user !== undefined ? snap.user : state.admin.user,
+    view: snap.view || 'active',
+    folderId: snap.folderId || null
+  };
+  if (target.view !== 'active') target.folderId = null;
+  if (target.user === '') target.folderId = null;
+  const cur = adminSnapshot();
+  const changed = cur.user !== target.user || cur.view !== target.view || (cur.folderId || null) !== (target.folderId || null);
+  if (!changed && !opts.force && !state.search.query.trim()) { closeDrawer(); return; }
+  if (!opts.noPush && changed) { state.adminHistory.push(cur); if (state.adminHistory.length > 80) state.adminHistory.shift(); }
+  state.admin = target;
+  state.selection.clear(); state.anchorKey = null;
+  exitSearchSilent();
+  if (target.view === 'active' && target.user) expandForFolder(target.folderId, state.adminExpanded, state.folders.filter(function (f) { return !f.deleted_at && f.owner_id === target.user; }));
+  closeDrawer();
+  renderAll();
+}
+function goBack() {
+  if (state.search.query.trim()) { exitSearch(); return; }
+  if (state.mode === 'personal') {
+    if (!state.history.length) return;
+    const prev = state.history.pop();
+    goPersonal(prev.folderId, { noPush: true, force: true });
+  } else {
+    if (!state.adminHistory.length) return;
+    const prev = state.adminHistory.pop();
+    goAdmin(prev, { noPush: true, force: true });
+  }
+}
+function goUp() {
+  if (state.search.query.trim()) { exitSearch(); return; }
+  if (state.mode === 'personal') {
+    if (!state.folderId) return;
+    const f = personalFolders().find(function (x) { return x.id === state.folderId; });
+    goPersonal(f ? (f.parent_id || null) : null);
+  } else {
+    if (state.admin.view !== 'active' || !state.admin.folderId) return;
+    const f = state.folders.find(function (x) { return x.id === state.admin.folderId && !x.deleted_at; });
+    goAdmin({ user: state.admin.user, view: 'active', folderId: f ? (f.parent_id || null) : null });
+  }
+}
+async function refreshNow() {
+  if (state.dataLoading) return;
+  await loadData();
+  try { await loadDisplay(); } catch (e) {}
+  if (!state.authDead && !state.dataError) toast('已刷新', 'success');
+}
+function openFolderItem(item) {
+  if (!item || item.kind !== 'folder') return;
+  if (Date.now() - state.lastNavAt < 220) return;
+  state.lastNavAt = Date.now();
+  if (state.mode === 'personal') { goPersonal(item.id); return; }
+  if (state.admin.view !== 'active') return;
+  if (state.admin.user === '') {
+    if (!item.data.owner_id) return;
+    goAdmin({ user: item.data.owner_id, view: 'active', folderId: item.id });
+  } else goAdmin({ user: state.admin.user, view: 'active', folderId: item.id });
+}
+
+/* ------------------------------ modal framework ------------------------------ */
+function showModal(opts) {
+  opts = opts || {};
+  closeModal(true);
+  const layer = document.createElement('div');
+  layer.className = 'modal-layer';
+  const closable = opts.closable !== false;
+  layer.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="--mw:' + (Number(opts.width) || 540) + 'px">'
+    + '<div class="modal-head"><div><div class="modal-kicker">' + esc(opts.kicker || '文件管理') + '</div><h2 class="modal-title" id="modalTitle">' + esc(opts.title || '') + '</h2>' + (opts.sub ? '<p class="modal-sub">' + opts.sub + '</p>' : '') + '</div>'
+    + (closable ? '<button class="modal-x" type="button" data-modal-close aria-label="关闭弹窗">' + icon('x') + '</button>' : '') + '</div>'
+    + '<div class="modal-body">' + (opts.body || '') + '</div>'
+    + (opts.foot ? '<div class="modal-foot">' + opts.foot + '</div>' : '')
+    + '</div>';
+  byId('modalRoot').appendChild(layer);
+  if (!closable) { const x = layer.querySelector('.modal-x'); if (x) x.remove(); }
+  state.modal = { layer: layer, closable: closable, lastFocus: document.activeElement, onClose: opts.onClose || null };
+  layer.addEventListener('mousedown', function (e) { if (e.target === layer) closeModal(); });
+  layer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    const focusable = Array.from(layer.querySelectorAll('button:not([disabled]):not([hidden]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (el) { return el.offsetParent !== null; });
+    if (!focusable.length) return;
+    const first = focusable[0]; const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const auto = layer.querySelector('[data-autofocus]') || layer.querySelector('.modal-body input:not([type="checkbox"]):not([type="radio"]):not([disabled]), .modal-body select:not([disabled]), .modal-body textarea:not([disabled])') || layer.querySelector('.modal-foot .btn-primary, .modal-foot .btn-danger') || layer.querySelector('button');
+  if (auto) setTimeout(function () { try { auto.focus(); if (auto.select && auto.tagName === 'INPUT' && auto.type !== 'checkbox' && auto.type !== 'radio') auto.select(); } catch (e) {} }, 30);
+  return layer;
+}
+function closeModal(force) {
+  const m = state.modal; if (!m) return;
+  if (!force && !m.closable) return;
+  state.modal = null;
+  if (m.layer && m.layer.parentNode) m.layer.parentNode.removeChild(m.layer);
+  try { if (m.lastFocus && document.contains(m.lastFocus) && typeof m.lastFocus.focus === 'function') m.lastFocus.focus(); } catch (e) {}
+  if (typeof m.onClose === 'function') { try { m.onClose(); } catch (e) {} }
+}
+function confirmDialog(opts) {
+  const layer = showModal({
+    title: opts.title, sub: opts.sub || '', body: opts.body || '', width: opts.width || 540, kicker: opts.kicker || '请确认',
+    foot: '<button type="button" class="btn" data-modal-close data-autofocus>取消</button><button type="button" class="btn ' + (opts.danger ? 'btn-danger' : 'btn-primary') + '" id="confirmGo">' + esc(opts.confirmText || '确认') + '</button>'
+  });
+  const go = layer.querySelector('#confirmGo');
+  go.addEventListener('click', async function () {
+    if (go.dataset.busy === '1') return;
+    go.dataset.busy = '1'; go.disabled = true; const old = go.textContent; go.textContent = opts.busyText || '处理中…';
+    try { closeModal(true); await opts.onConfirm(); }
+    catch (e) { go.disabled = false; go.dataset.busy = ''; go.textContent = old; toast(friendlyError(e), 'error'); }
+  });
+  return layer;
+}
+
+/* ------------------------------ batch progress ------------------------------ */
+function batchBodyHtml(items, note) {
+  return '<div class="batch-top"><div class="batch-bar"><i id="batchBar"></i></div><span class="batch-count" id="batchCount">0 / ' + items.length + '</span></div>'
+    + '<div class="batch-list" id="batchList">' + items.map(function (t, i) {
+      return '<div class="batch-item" data-bi="' + i + '"><span class="bi-ico">' + icon('clock') + '</span><span class="bi-label">' + esc(t.label) + '</span><span class="bi-msg">等待中</span></div>';
+    }).join('') + '</div>'
+    + '<div class="batch-summary" id="batchSummary" hidden></div>'
+    + (note ? '<p class="hint">' + esc(note) + '</p>' : '');
+}
+function setBatchRow(row, status, msg) {
+  if (!row) return;
+  row.classList.remove('running', 'ok', 'fail');
+  if (status) row.classList.add(status);
+  const ico = row.querySelector('.bi-ico'); const m = row.querySelector('.bi-msg');
+  if (ico) ico.innerHTML = status === 'running' ? '<span class="spinner" aria-hidden="true"></span>' : status === 'ok' ? icon('check') : status === 'fail' ? icon('x') : icon('clock');
+  if (m) m.textContent = msg || (status === 'running' ? '处理中…' : status === 'ok' ? '完成' : status === 'fail' ? '失败' : '等待中');
+}
+async function runBatch(opts) {
+  const items = opts.items || [];
+  if (!items.length) { toast(opts.emptyText || '没有需要处理的项目', 'info'); return { ok: 0, fail: 0, failures: [] }; }
+  const layer = showModal({
+    title: opts.title || '正在处理', sub: opts.sub || '', width: 640, kicker: opts.kicker || '批量操作', closable: false,
+    body: batchBodyHtml(items, opts.note || ''),
+    foot: '<button type="button" class="btn btn-primary" id="batchDone" data-modal-close hidden>完成</button>'
+  });
+  const bar = layer.querySelector('#batchBar'); const countEl = layer.querySelector('#batchCount'); const summary = layer.querySelector('#batchSummary');
+  let ok = 0; let fail = 0; const failures = [];
+  for (let i = 0; i < items.length; i += 1) {
+    const row = layer.querySelector('[data-bi="' + i + '"]');
+    setBatchRow(row, 'running');
+    try { await opts.run(items[i], i); setBatchRow(row, 'ok'); ok += 1; }
+    catch (e) { const msg = friendlyError(e); setBatchRow(row, 'fail', msg); fail += 1; failures.push({ label: items[i].label, error: msg }); }
+    if (bar) bar.style.width = Math.round(((i + 1) / items.length) * 100) + '%';
+    if (countEl) countEl.textContent = (i + 1) + ' / ' + items.length;
+  }
+  if (state.modal && state.modal.layer === layer) state.modal.closable = true;
+  if (summary) {
+    summary.hidden = false;
+    summary.className = 'batch-summary ' + (fail === 0 ? 'ok' : 'fail');
+    summary.innerHTML = '<div>' + (fail === 0 ? '全部完成：成功 ' + ok + ' 项' : '处理完成：成功 ' + ok + ' 项，失败 ' + fail + ' 项') + '</div>'
+      + (failures.length ? '<ul class="fail-list">' + failures.map(function (f) { return '<li>' + esc(f.label) + '：' + esc(f.error) + '</li>'; }).join('') + '</ul>' : '');
+  }
+  const done = layer.querySelector('#batchDone');
+  if (done) { done.hidden = false; try { done.focus(); } catch (e) {} }
+  const x = layer.querySelector('.modal-x'); if (x) x.remove();
+  if (opts.after) { try { await opts.after(); } catch (e) { toast('刷新失败：' + friendlyError(e), 'error'); } }
+  if (fail === 0) toast(opts.okToast || ('已完成 ' + ok + ' 项'), 'success');
+  else toast(opts.failToast || ('完成 ' + ok + ' 项，失败 ' + fail + ' 项'), 'error');
+  return { ok: ok, fail: fail, failures: failures };
+}
+
+/* ------------------------------ new folder ------------------------------ */
+function validFolderName(name) {
+  if (!name) return '请输入文件夹名称。';
+  if (name.length > 80) return '文件夹名称不能超过 80 个字符。';
+  if (name === '.' || name === '..') return '文件夹名称不能是 . 或 ..。';
+  if (/[\\/:*?"<>|\u0000-\u001f]/.test(name)) return '文件夹名称不能包含 \\ / : * ? " < > | 等字符。';
+  return '';
+}
+function openNewFolder() {
+  if (state.mode !== 'personal') { toast('管理员模式不代建文件夹。', 'info'); return; }
+  if (state.search.query.trim()) { toast('搜索时不能新建文件夹，请先退出搜索。', 'info'); return; }
+  const parent = state.folderId || null;
+  const parentLabel = parent ? ('我的云盘 / ' + folderPath(parent, personalFolders())) : '我的云盘（根目录）';
+  const layer = showModal({
+    title: '新建文件夹', kicker: 'NEW FOLDER', width: 500,
+    sub: '将创建在：<strong>' + esc(parentLabel) + '</strong>',
+    body: '<form id="folderForm" novalidate><div class="field"><label for="folderName">文件夹名称</label><input class="input" id="folderName" type="text" maxlength="80" placeholder="例如：课程资料" autocomplete="off" required></div><p class="hint">可继续进入任意层级的文件夹，再次新建它的子文件夹。</p><p class="form-error" id="folderError" hidden></p></form>',
+    foot: '<button type="button" class="btn" data-modal-close>取消</button><button type="submit" form="folderForm" class="btn btn-primary" id="folderSubmit">创建</button>'
+  });
+  const form = layer.querySelector('#folderForm'); const input = layer.querySelector('#folderName'); const err = layer.querySelector('#folderError'); const btn = layer.querySelector('#folderSubmit');
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    const name = input.value.trim();
+    const bad = validFolderName(name);
+    if (bad) { err.textContent = bad; err.hidden = false; input.focus(); return; }
+    btn.disabled = true; btn.textContent = '创建中…';
+    try {
+      const created = await rpc('create_folder', { p_name: name, p_parent_id: parent });
+      closeModal(true);
+      toast('已创建文件夹：' + name, 'success');
+      if (created && created.id) {
+        state.selection = new Set(['d:' + created.id]); state.anchorKey = 'd:' + created.id;
+        expandForFolder(parent, state.expanded, personalFolders());
+        state.expanded.add(created.id);
+      }
+      await loadData();
+    } catch (e) {
+      const msg = /duplicate|unique/i.test(errorMessage(e)) ? '当前目录已存在同名文件夹，请换一个名称。' : friendlyError(e);
+      err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = '创建'; input.focus();
+    }
+  });
+}
+
+/* ------------------------------ rename ------------------------------ */
+function openRenameModal(item) {
+  if (!item) return;
+  if (state.mode === 'admin') { toast('管理员模式不提供跨用户重命名（后端无对应接口）。', 'info'); return; }
+  const isFolder = item.kind === 'folder';
+  const max = isFolder ? 80 : 255;
+  const layer = showModal({
+    title: isFolder ? '重命名文件夹' : '重命名文件', kicker: 'RENAME', width: 500,
+    sub: isFolder ? '文件夹改名后，其中的文件和子文件夹位置保持不变。' : '文件内容与所在位置保持不变。',
+    body: '<form id="renameForm" novalidate><div class="field"><label for="renameInput">' + (isFolder ? '文件夹名称' : '文件名') + '</label><input class="input" id="renameInput" type="text" maxlength="' + max + '" value="' + esc(item.name) + '" autocomplete="off" required></div><p class="form-error" id="renameError" hidden></p></form>',
+    foot: '<button type="button" class="btn" data-modal-close>取消</button><button type="submit" form="renameForm" class="btn btn-primary" id="renameSubmit">保存</button>'
+  });
+  const form = layer.querySelector('#renameForm'); const input = layer.querySelector('#renameInput'); const err = layer.querySelector('#renameError'); const btn = layer.querySelector('#renameSubmit');
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    const name = input.value.trim();
+    if (!name) { err.textContent = '请输入名称。'; err.hidden = false; input.focus(); return; }
+    if (name === item.name) { closeModal(true); toast('名称未更改', 'info'); return; }
+    if (isFolder) { const bad = validFolderName(name); if (bad) { err.textContent = bad; err.hidden = false; input.focus(); return; } }
+    else if (name.length > 255) { err.textContent = '文件名不能超过 255 个字符。'; err.hidden = false; input.focus(); return; }
+    btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      if (isFolder) await rpc('rename_folder', { p_folder_id: item.id, p_new_name: name });
+      else await rpc('rename_file', { p_file_id: item.id, p_new_name: name });
+      closeModal(true);
+      toast((isFolder ? '文件夹已重命名：' : '已重命名：') + name, 'success');
+      state.selection.clear(); state.anchorKey = null;
+      await loadData();
+    } catch (e) {
+      const msg = /duplicate|unique/i.test(errorMessage(e)) ? (isFolder ? '已存在同名文件夹，请换一个名称。' : '已存在同名文件，请换一个名称。') : friendlyError(e);
+      err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = '保存'; input.focus();
+    }
+  });
+}
+
+/* ------------------------------ delete ------------------------------ */
+function deleteTaskList(items) {
+  const folderItems = items.filter(function (i) { return i.kind === 'folder'; });
+  const fileItems = items.filter(function (i) { return i.kind === 'file'; });
+  const folders = scopeActiveFolders();
+  const folderMap = new Map(folders.map(function (f) { return [f.id, f]; }));
+  const selectedFolderIds = new Set(folderItems.map(function (i) { return i.id; }));
+  function hasSelectedAncestorFolder(folderId) {
+    let cur = folderId; const seen = new Set();
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      const f = folderMap.get(cur); if (!f) break;
+      const p = f.parent_id || null;
+      if (p && selectedFolderIds.has(p)) return true;
+      cur = p;
+    }
+    return false;
+  }
+  const tasks = [];
+  fileItems.forEach(function (i) {
+    const fid = i.data.folder_id || null;
+    if (fid && (selectedFolderIds.has(fid) || hasSelectedAncestorFolder(fid))) return;
+    tasks.push({ label: '文件 · ' + i.name, kind: 'file', item: i });
+  });
+  folderItems.forEach(function (i) {
+    if (hasSelectedAncestorFolder(i.id)) return;
+    tasks.push({ label: '文件夹 · ' + i.name + '（递归删除）', kind: 'folder', item: i });
+  });
+  return tasks;
+}
+function deleteSummary(items) {
+  const folders = items.filter(function (i) { return i.kind === 'folder'; });
+  const files = items.filter(function (i) { return i.kind === 'file'; });
+  const af = scopeActiveFolders(); const afiles = scopeActiveFiles();
+  const folderIds = new Set(folders.map(function (i) { return i.id; }));
+  const sub = new Set(folderIds);
+  folders.forEach(function (f) { folderDescendants(f.id, af).forEach(function (id) { sub.add(id); }); });
+  const selectedFileIds = new Set(files.map(function (i) { return i.id; }));
+  let nFiles = 0;
+  afiles.forEach(function (f) {
+    if ((f.folder_id && sub.has(f.folder_id)) || selectedFileIds.has(f.id)) nFiles += 1;
+  });
+  return { topFolders: folders.length, topFiles: files.length, allFolders: sub.size, allFiles: nFiles };
+}
+function confirmListHtml(items) {
+  const chips = items.slice(0, 8).map(function (i) { return '<span class="confirm-chip">' + icon(i.kind === 'folder' ? 'folder' : 'file') + esc(i.name) + '</span>'; }).join('');
+  return '<div class="confirm-list">' + chips + (items.length > 8 ? '<span class="confirm-chip">… 另 ' + (items.length - 8) + ' 项</span>' : '') + '</div>';
+}
+function openDeleteFlow(items) {
+  const list = (items && items.length ? items : selectedItems()).slice();
+  if (!list.length) { toast('请先勾选要删除的文件或文件夹。', 'info'); return; }
+  const isAdmin = state.mode === 'admin';
+  if (isAdmin && state.admin.view === 'deleted') { toast('已删除视图中不能再次删除，请使用「恢复」。', 'info'); return; }
+  const sum = deleteSummary(list);
+  const body = '<div class="confirm-stats">'
+    + '<div class="confirm-row"><span>所选项目</span><b>' + list.length + ' 项（' + sum.topFiles + ' 文件 / ' + sum.topFolders + ' 文件夹）</b></div>'
+    + '<div class="confirm-row"><span>连同子文件夹</span><b>' + sum.allFiles + ' 个文件、' + sum.allFolders + ' 个文件夹</b></div>'
+    + '</div>' + confirmListHtml(list)
+    + (isAdmin
+      ? '<p class="confirm-note warn">删除后项目会进入回收站，可在本页「已删除」视图恢复。管理员删除他人的项目会进入管理员回收站，<strong>不会出现在用户自己的回收站</strong>；仅超管 / 副超管可恢复这类项目。文件夹删除是递归的。</p>'
+      : '<p class="confirm-note warn">删除后，所选文件和文件夹会进入你的<strong>回收站并保留 30 天</strong>，期间可到 <a href="recycle.html" target="_blank" rel="noopener">回收站</a> 恢复。删除文件夹会连同其中所有子文件夹和文件一起移入回收站。</p>');
+  confirmDialog({
+    title: list.length === 1 ? ('删除' + (list[0].kind === 'folder' ? '文件夹' : '文件')) : '删除所选项目',
+    kicker: 'DELETE', body: body, confirmText: '删除所选', busyText: '准备中…', danger: true, width: 560,
+    onConfirm: async function () {
+      const tasks = deleteTaskList(list);
+      const folderMap = new Map(scopeActiveFolders().map(function (f) { return [f.id, f]; }));
+      await runBatch({
+        title: '正在删除', kicker: 'DELETE', sub: '正在把所选项目移入回收站…', items: tasks, note: '文件夹会连同其中的全部子文件夹与文件一起删除；每一项都会单独反馈结果。',
+        run: async function (task) {
+          if (task.kind === 'folder') await rpc('delete_folder', { p_folder_id: task.item.id });
+          else await rpc('delete_file', { p_file_id: task.item.id });
+        },
+        after: async function () { state.selection.clear(); state.anchorKey = null; await loadData(); },
+        okToast: isAdmin ? ('已删除 ' + tasks.length + ' 项，可在「已删除」视图恢复') : ('已删除 ' + tasks.length + ' 项，可在回收站恢复'),
+        failToast: '部分项目删除失败，请查看处理结果'
+      });
+    }
+  });
+}
+
+/* ------------------------------ target picker (move / copy) ------------------------------ */
+function targetRowsHtml(folders, defaultFolderId, currentMarkerId, isAdmin) {
+  const ids = new Set(folders.map(function (f) { return f.id; }));
+  const children = new Map();
+  folders.forEach(function (f) { const p = f.parent_id && ids.has(f.parent_id) ? f.parent_id : null; if (!children.has(p)) children.set(p, []); children.get(p).push(f); });
+  children.forEach(function (list) { list.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN', { numeric: true }); }); });
+  const rootSelected = !defaultFolderId;
+  let html = '<label class="pick-row' + (rootSelected ? ' on' : '') + '" style="--depth:0"><input type="radio" name="pickTarget" value="' + ROOT + '"' + (rootSelected ? ' checked' : '') + '>' + icon('folder', 'sm') + '<span class="pick-name">' + (isAdmin ? '我的云盘（根目录）' : '我的云盘（根目录）') + '</span>' + (currentMarkerId === null ? '<span class="pick-tag">当前目录</span>' : '') + '</label>';
+  function walk(parent, depth) {
+    (children.get(parent) || []).forEach(function (f) {
+      const sel = defaultFolderId === f.id;
+      html += '<label class="pick-row' + (sel ? ' on' : '') + '" style="--depth:' + depth + '"><input type="radio" name="pickTarget" value="' + esc(f.id) + '"' + (sel ? ' checked' : '') + '>' + icon('folder', 'sm') + '<span class="pick-name">' + esc(f.name) + '</span>' + (currentMarkerId === f.id ? '<span class="pick-tag">当前目录</span>' : '') + '</label>';
+      walk(f.id, depth + 1);
+    });
+  }
+  walk(null, 1);
+  return html;
+}
+function openTargetPicker(kind) {
+  if (state.mode === 'admin' && state.admin.view !== 'active') { toast('已删除视图不支持移动或复制。', 'info'); return; }
+  if (state.mode === 'personal' && kind === 'copy') { toast(cmdMeta('copy').reason, 'info'); return; }
+  const sel = selCounts();
+  if (!sel.files.length) { toast(cmdMeta(kind).reason, 'info'); return; }
+  const isAdmin = state.mode === 'admin';
+  const targetFolders = isAdmin ? myDriveFolders() : personalFolders();
+  const currentMarker = isAdmin ? (state.admin.user === state.userId ? (state.admin.folderId || null) : null) : (state.folderId || null);
+  const defaultTarget = isAdmin ? (state.admin.user === state.userId ? (state.admin.folderId || null) : null) : (state.folderId || null);
+  const skippedFolders = sel.folders.length;
+  const title = isAdmin ? (kind === 'move' ? '移动到我的云盘' : '复制到我的云盘') : (kind === 'move' ? '移动文件' : '复制文件');
+  const sub = isAdmin
+    ? (kind === 'move' ? '将把所选文件移入当前管理员的云盘目录，文件归属会变更为当前管理员账号。' : '将在当前管理员的云盘目录创建所选文件的副本，原文件保持不变。')
+    : '请选择目标文件夹。' + (kind === 'move' ? '仅移动所选文件；文件夹不会移动。' : '');
+  const body = '<div class="info-box"><strong>' + sel.files.length + ' 个文件</strong>将被' + (kind === 'move' ? '移动' : '复制') + (skippedFolders ? '；另有 <strong>' + skippedFolders + ' 个文件夹</strong>不支持' + (kind === 'move' ? '移动' : '复制') + '，会自动跳过。' : '。') + '</div>'
+    + '<div class="pick-tree" role="radiogroup" aria-label="目标文件夹">' + targetRowsHtml(targetFolders, defaultTarget, currentMarker, isAdmin) + '</div>'
+    + '<p class="form-error" id="pickError" hidden></p>'
+    + '<p class="hint">' + (isAdmin ? '目标为当前管理员的云盘目录（根目录或已有文件夹）。' : '目标只能是你的云盘目录；如需新目录，可先关掉弹窗用「新建文件夹」创建。') + '</p>';
+  const layer = showModal({
+    title: title, kicker: kind === 'move' ? 'MOVE' : 'COPY', width: 560, sub: sub, body: body,
+    foot: '<button type="button" class="btn" data-modal-close data-autofocus>取消</button><button type="button" class="btn btn-primary" id="pickConfirm">' + (kind === 'move' ? '移动到此处' : '复制到此处') + '</button>'
+  });
+  const tree = layer.querySelector('.pick-tree');
+  tree.addEventListener('change', function (e) {
+    if (!e.target.matches('input[name="pickTarget"]')) return;
+    tree.querySelectorAll('.pick-row').forEach(function (r) { r.classList.toggle('on', r.querySelector('input').checked); });
+  });
+  layer.querySelector('#pickConfirm').addEventListener('click', async function () {
+    const err = layer.querySelector('#pickError'); err.hidden = true;
+    const picked = tree.querySelector('input[name="pickTarget"]:checked');
+    if (!picked) { err.textContent = '请先选择一个目标文件夹。'; err.hidden = false; return; }
+    const raw = picked.value;
+    const target = raw === ROOT ? null : raw;
+    const targetLabel = raw === ROOT ? '我的云盘（根目录）' : folderPath(target, targetFolders);
+    closeModal(true);
+    let tasks = sel.files.map(function (f) { return { label: '文件 · ' + f.name, file: f }; });
+    let skipped = 0;
+    if (!isAdmin && kind === 'move') {
+      const movable = tasks.filter(function (t) { return (t.file.data.folder_id || null) !== (target || null); });
+      skipped = tasks.length - movable.length;
+      tasks = movable;
+    }
+    if (!tasks.length) { toast('所选文件已在目标文件夹中，无需移动。', 'info'); return; }
+    await runBatch({
+      title: kind === 'move' ? '正在移动' : '正在复制', kicker: kind === 'move' ? 'MOVE' : 'COPY',
+      sub: (isAdmin ? '目标：我的云盘 / ' : '目标：我的云盘 / ') + esc(targetLabel || '根目录'),
+      items: tasks, note: skipped ? ('已自动跳过 ' + skipped + ' 个原本就在目标目录中的文件。') : (skippedFolders ? ('已跳过 ' + skippedFolders + ' 个文件夹。') : ''),
+      run: async function (task) {
+        if (isAdmin) {
+          if (kind === 'move') await rpc('admin_move_file', { p_file_id: task.file.id, p_folder_id: target || null });
+          else await rpc('admin_copy_file', { p_file_id: task.file.id, p_folder_id: target || null });
+        } else {
+          await rpc('move_file', { p_file_id: task.file.id, p_folder_id: target || null });
+        }
+      },
+      after: async function () { state.selection.clear(); state.anchorKey = null; await loadData(); },
+      okToast: (kind === 'move' ? '已移动 ' : '已复制 ') + tasks.length + ' 个文件' + (skippedFolders ? '，跳过 ' + skippedFolders + ' 个文件夹' : ''),
+      failToast: '部分文件' + (kind === 'move' ? '移动' : '复制') + '失败，请查看处理结果'
+    });
+  });
+}
+
+/* ------------------------------ share ------------------------------ */
+function openShareFlow(itemsOverride) {
+  if (state.mode !== 'personal') { toast('管理员模式不提供分享操作。', 'info'); return; }
+  const files = selectedShareFiles(itemsOverride || null);
+  if (!files.length) { toast(cmdMeta('share').reason, 'info'); return; }
+  const multi = files.length > 1;
+  const total = files.reduce(function (sum, f) { return sum + (Number(f.size) || 0); }, 0);
+  const names = files.slice(0, 5).map(function (f) { return '「' + f.name + '」'; }).join('、') + (files.length > 5 ? ' 等 ' + files.length + ' 个文件' : '');
+  const defaultCode = multi ? randomShareCode() : '';
+  const body = '<form id="shareForm" novalidate>'
+    + '<div class="info-box">将分享 <strong>' + files.length + ' 个文件</strong>（共 ' + esc(fmtBytes(total)) + '）：' + esc(names) + '</div>'
+    + '<div class="field"><label for="shareCode">提取码' + (multi ? '（多文件必填，多个文件共用一个提取码）' : '（留空则无需提取码）') + '</label>'
+    + '<div class="btn-row"><input class="input" id="shareCode" type="text" maxlength="12" autocomplete="off" placeholder="4-12 位字母或数字" value="' + esc(defaultCode) + '"><button class="btn btn-sm" type="button" id="shareCodeRandom">随机生成</button><button class="btn btn-sm" type="button" id="shareCodeClear">清空</button></div></div>'
+    + '<div class="field"><label for="shareExpiry">有效期</label><select class="input" id="shareExpiry"><option value="">永久有效</option><option value="10">10 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">1 小时</option><option value="1440">1 天</option><option value="525600">1 年</option></select></div>'
+    + '<p class="hint">分享链接保存后，提取码只会在这里显示一次，请单独告诉对方。</p><p class="form-error" id="shareError" hidden></p></form>';
+  const layer = showModal({
+    title: multi ? '分享 ' + files.length + ' 个文件' : '分享文件', kicker: 'SHARE', width: 570, sub: '为所选文件生成一个分享链接；选中文件夹时会自动打包其中的文件。',
+    body: body, foot: '<button type="button" class="btn" data-modal-close>取消</button><button type="submit" form="shareForm" class="btn btn-primary" id="shareSubmit">生成链接</button>'
+  });
+  layer.querySelector('#shareCodeRandom').addEventListener('click', function () { layer.querySelector('#shareCode').value = randomShareCode(); });
+  layer.querySelector('#shareCodeClear').addEventListener('click', function () { const i = layer.querySelector('#shareCode'); i.value = ''; i.focus(); });
+  layer.querySelector('#shareForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    const err = layer.querySelector('#shareError'); err.hidden = true;
+    const code = layer.querySelector('#shareCode').value.trim();
+    const expiryVal = layer.querySelector('#shareExpiry').value;
+    const expires = expiryVal ? Number(expiryVal) : null;
+    if (multi && !code) { err.textContent = '多个文件分享必须设置提取码。'; err.hidden = false; layer.querySelector('#shareCode').focus(); return; }
+    if (code && !/^[A-Za-z0-9]{4,12}$/.test(code)) { err.textContent = '提取码需为 4-12 位字母或数字。'; err.hidden = false; layer.querySelector('#shareCode').focus(); return; }
+    const btn = layer.querySelector('#shareSubmit'); btn.disabled = true; btn.textContent = '生成中…';
+    try {
+      const created = await rpc('create_share_v2', { p_file_ids: files.map(function (f) { return f.id; }), p_code: code || null, p_expires_minutes: expires, p_slug: null });
+      const key = created && (created.key || created.slug || created.token) || '';
+      const link = SHARE_ORIGIN.replace(/\/+$/, '') + '/' + encodeURIComponent(key);
+      const message = '我用小飞棍网盘给你分享了' + (multi ? '多个文件' : '一个文件') + '，点击链接即可查看。\n' + link + (code ? '\n提取码：' + code : '');
+      const result = '<div class="info-box">分享已生成，共 <strong>' + files.length + ' 个文件</strong>。提取码只显示这一次，请单独告诉对方。</div>'
+        + '<div class="share-link">' + esc(link) + '</div>'
+        + (code ? '<div class="share-code">' + esc(code) + '</div><p class="hint">提取码</p>' : '<p class="hint">这个分享没有提取码，对方打开链接即可下载。</p>')
+        + '<p class="hint">' + (created && created.expires_at ? '有效期至 ' + esc(fmtFull(created.expires_at)) : '永久有效') + '</p>'
+        + '<div class="share-message" id="shareMessage">' + esc(message) + '</div>'
+        + '<div class="btn-row" style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" id="copyShareMessage">复制分享文案</button><button class="btn btn-sm" type="button" id="copyShareLink">复制链接</button>' + (code ? '<button class="btn btn-sm" type="button" id="copyShareCode">复制提取码</button>' : '') + '</div>';
+      closeModal(true);
+      const resLayer = showModal({
+        title: '分享已生成', kicker: 'SHARE READY', width: 570, body: result,
+        foot: '<button class="btn" type="button" data-modal-close>完成</button>'
+      });
+      resLayer.querySelector('#copyShareMessage').addEventListener('click', function () { copyText(message, '分享文案已复制'); });
+      resLayer.querySelector('#copyShareLink').addEventListener('click', function () { copyText(link, '链接已复制'); });
+      const copyCodeBtn = resLayer.querySelector('#copyShareCode'); if (copyCodeBtn) copyCodeBtn.addEventListener('click', function () { copyText(code, '提取码已复制'); });
+    } catch (e) {
+      err.textContent = friendlyError(e); err.hidden = false; btn.disabled = false; btn.textContent = '生成链接';
+    }
+  });
+}
+
+/* ------------------------------ download ------------------------------ */
+function safeDownloadName(name) { return String(name || '文件').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').slice(0, 240) || '文件'; }
+async function downloadFlow(itemsOverride) {
+  const pool = (itemsOverride && itemsOverride.length) ? itemsOverride : selectedItems();
+  const files = pool.filter(function (i) { return i.kind === 'file'; });
+  const skippedFolders = pool.filter(function (i) { return i.kind === 'folder'; }).length;
+  if (!files.length) { toast(cmdMeta('download').reason, 'info'); return; }
+  const tasks = files.map(function (i) { return { label: '文件 · ' + i.name, file: i }; });
+  await runBatch({
+    title: '下载所选文件', kicker: 'DOWNLOAD', sub: '逐个读取文件分片并保存到本机。' + (skippedFolders ? '已自动跳过 ' + skippedFolders + ' 个文件夹。' : ''),
+    items: tasks,
+    note: '多文件会逐个触发浏览器下载，浏览器可能询问是否允许下载多个文件；分片位于其他存储节点的文件会明确报错，请回主站下载。',
+    run: async function (task, idx) {
+      const file = task.file;
+      const meta = await rpc('download_file', { p_file_id: file.id });
+      const parts = meta && Array.isArray(meta.parts) ? meta.parts : [];
+      if (!parts.length) throw new Error('文件记录损坏（没有分片信息）');
+      const chunks = [];
+      for (let p = 0; p < parts.length; p += 1) {
+        const part = parts[p];
+        if (part.s !== undefined && part.s !== null && Number(part.s) !== 2) throw new Error('该文件的分片位于其他存储节点（s=' + part.s + '），文件管理页仅接入 DB2，请回主站下载。');
+        const url = publicObjectUrl(part.p);
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('分片下载失败（HTTP ' + res.status + '）');
+        chunks.push(await res.blob());
+      }
+      const blob = new Blob(chunks, { type: meta.mime || 'application/octet-stream' });
+      saveBlob(blob, safeDownloadName(meta.name || file.name));
+      await sleep(280 + (idx || 0) * 20);
+    },
+    okToast: '已触发下载 ' + files.length + ' 个文件' + (skippedFolders ? '（跳过 ' + skippedFolders + ' 个文件夹）' : ''),
+    failToast: '部分文件下载失败，请查看处理结果'
+  });
+}
+
+/* ------------------------------ admin hide / restore ------------------------------ */
+function openHideFlow() {
+  if (state.mode !== 'admin') return;
+  const sel = selCounts();
+  if (!sel.files.length) { toast(cmdMeta('hide').reason, 'info'); return; }
+  const allHidden = sel.files.every(function (i) { return !!i.data.hidden; });
+  const targetHidden = !allHidden;
+  const body = '<div class="confirm-stats"><div class="confirm-row"><span>将处理文件</span><b>' + sel.files.length + ' 个</b></div><div class="confirm-row"><span>操作</span><b>' + (targetHidden ? '隐藏（用户端不再显示，管理员仍可见）' : '取消隐藏（文件重新对用户可见）') + '</b></div>' + (sel.folders.length ? '<div class="confirm-row"><span>自动跳过</span><b>' + sel.folders.length + ' 个文件夹（不支持隐藏）</b></div>' : '') + '</div>'
+    + confirmListHtml(sel.files.slice(0, 8))
+    + '<p class="confirm-note">隐藏只影响用户端展示，不会删除文件；可在本页或主站管理后台再次取消隐藏。</p>';
+  confirmDialog({
+    title: targetHidden ? '隐藏所选文件' : '取消隐藏所选文件', kicker: 'HIDE', body: body, confirmText: targetHidden ? '确认隐藏' : '确认取消隐藏', width: 540,
+    onConfirm: async function () {
+      const tasks = sel.files.map(function (i) { return { label: '文件 · ' + i.name, item: i }; });
+      await runBatch({
+        title: targetHidden ? '正在隐藏' : '正在取消隐藏', kicker: 'HIDE', items: tasks, note: '仅处理所选文件；文件夹会自动跳过。',
+        run: async function (task) { await rpc('admin_set_hidden', { p_file_id: task.item.id, p_hidden: targetHidden }); },
+        after: async function () { state.selection.clear(); state.anchorKey = null; await loadData(); },
+        okToast: targetHidden ? ('已隐藏 ' + tasks.length + ' 个文件') : ('已取消隐藏 ' + tasks.length + ' 个文件'),
+        failToast: '部分文件操作失败，请查看处理结果'
+      });
+    }
+  });
+}
+function openRestoreFlow(itemsOverride) {
+  if (state.mode !== 'admin') return;
+  const list = (itemsOverride && itemsOverride.length) ? itemsOverride.slice() : selectedItems().slice();
+  if (!list.length) { toast(cmdMeta('restore').reason, 'info'); return; }
+  if (state.admin.view !== 'deleted') { toast('请先切换到「已删除」视图再恢复项目。', 'info'); return; }
+  const folders = list.filter(function (i) { return i.kind === 'folder'; });
+  const files = list.filter(function (i) { return i.kind === 'file'; });
+  const body = '<div class="confirm-stats"><div class="confirm-row"><span>所选项目</span><b>' + list.length + ' 项（' + files.length + ' 文件 / ' + folders.length + ' 文件夹）</b></div><div class="confirm-row"><span>恢复位置</span><b>各项目删除前的原位置</b></div></div>'
+    + confirmListHtml(list)
+    + '<p class="confirm-note">恢复后项目会回到原位置（原文件夹若已不存在会自动重建）。管理员删除他人项目进入管理员回收站，仅超管 / 副超管可恢复；普通管理员恢复时会看到失败原因。</p>';
+  confirmDialog({
+    title: '恢复所选项目', kicker: 'RESTORE', body: body, confirmText: '确认恢复', width: 560,
+    onConfirm: async function () {
+      const tasks = [];
+      folders.forEach(function (i) { tasks.push({ label: '文件夹 · ' + i.name + '（连同同批次内容）', kind: 'folder', item: i }); });
+      files.forEach(function (i) { tasks.push({ label: '文件 · ' + i.name, kind: 'file', item: i }); });
+      await runBatch({
+        title: '正在恢复', kicker: 'RESTORE', sub: '先恢复文件夹（递归还原同批次内容），再恢复文件。', items: tasks, note: '已是正常状态的项目会被安全跳过；失败项会显示具体原因。',
+        run: async function (task) {
+          if (task.kind === 'folder') {
+            const res = await rpc('recycle_admin_restore', { p_file_ids: [], p_folder_ids: [task.item.id] });
+            if (res && res.folders_restored === 0 && res.files_restored === 0) throw new Error('没有可恢复的内容（可能已被恢复或已进入清理队列）');
+          } else {
+            await rpc('admin_restore_file', { p_file_id: task.item.id });
+          }
+        },
+        after: async function () { state.selection.clear(); state.anchorKey = null; await loadData(); },
+        okToast: '已恢复 ' + tasks.length + ' 项',
+        failToast: '部分项目恢复失败，请查看处理结果'
+      });
+    }
+  });
+}
+
+/* ------------------------------ help / admin verify ------------------------------ */
+function openHelp() {
+  const body = '<div class="help-section"><h3>像资源管理器一样管理</h3><p>左侧目录树可展开任意层级，点击文件夹名进入；顶部面包屑可回到任意上层。列表中的<strong>文件和文件夹都可以勾选</strong>：点击勾选框，或点击行（<span class="kbd">Shift</span> 连选、<span class="kbd">Ctrl</span>/<span class="kbd">⌘</span> 加选），表头复选框可全选当前列表。进入文件夹后，同样可以继续勾选里面的子文件夹和文件。</p></div>'
+    + '<div class="help-section"><h3>新建文件夹</h3><p>在任意层级点击「新建文件夹」，会在<strong>当前所在文件夹内</strong>创建子文件夹；创建后自动刷新目录树和列表并选中新文件夹。名称规则与 Windows 类似：1–80 个字符，不能含 <code>\\ / : * ? " &lt; &gt; |</code>，同一目录下不能重名。</p></div>'
+    + '<div class="help-section"><h3>操作对照</h3><table class="matrix"><thead><tr><th>操作</th><th>文件</th><th>文件夹</th></tr></thead><tbody>'
+    + '<tr><td>新建子文件夹</td><td class="cross">—</td><td class="tick">支持（任意层级）</td></tr>'
+    + '<tr><td>勾选 / 批量选择</td><td class="tick">支持</td><td class="tick">支持（可混选）</td></tr>'
+    + '<tr><td>重命名</td><td class="tick">支持</td><td class="tick">支持</td></tr>'
+    + '<tr><td>删除（进回收站）</td><td class="tick">支持（30 天）</td><td class="tick">支持（递归删除，30 天）</td></tr>'
+    + '<tr><td>移动</td><td class="tick">支持（批量）</td><td class="cross">不支持</td></tr>'
+    + '<tr><td>复制</td><td class="cross">个人模式未开放</td><td class="cross">未开放</td></tr>'
+    + '<tr><td>下载</td><td class="tick">支持（逐个）</td><td class="cross">不参与</td></tr>'
+    + '<tr><td>分享</td><td class="tick">支持</td><td class="tick">打包其中文件分享</td></tr>'
+    + '</tbody></table><p>说明：后端目前没有用户端的「复制文件」RPC（只有管理员用的 <code>admin_copy_file</code>），也没有用户端「移动文件夹」RPC，因此个人模式如实禁用这两项并在点击时说明原因，不会做假操作。移动/下载所选项目时，若混选了文件夹会自动跳过并提示。</p></div>'
+    + '<div class="help-section"><h3>搜索与排序</h3><p>搜索框输入关键词即开始搜索；可勾选「搜索子文件夹」或「全盘搜索」。点击「名称 / 大小 / 修改时间」表头切换排序，再点一次切换升降序。搜索结果可跨目录勾选并批量操作；退出搜索回到当前文件夹。</p></div>'
+    + '<div class="help-section"><h3>管理员模式（?tab=admin）</h3><p>仅管理员 / 副超管 / 超管可见；超级管理员需先在主站完成二次验证。支持：按用户或全部用户查看文件与文件夹（跨用户扁平列表，可点文件夹进入该用户目录）、勾选后批量删除、隐藏在「已删除」中恢复、移动到当前管理员云盘、复制到当前管理员云盘、下载文件。管理员不提供跨用户重命名与代建文件夹（后端无此接口）。</p></div>'
+    + '<div class="help-section"><h3>键盘与其它</h3><ul><li><span class="kbd">Esc</span>：关闭弹窗 / 清空选择 / 退出搜索</li><li><span class="kbd">Ctrl</span>+<span class="kbd">A</span>：全选当前列表（不在输入框时）</li><li><span class="kbd">Delete</span>：删除所选项目；<span class="kbd">F2</span>：重命名唯一选中项</li><li>面包屑右侧的链接图标可复制当前路径；右上角显示你的 UID。</li></ul></div>';
+  showModal({ title: '文件管理使用说明', kicker: 'HELP', width: 660, body: body, foot: '<button type="button" class="btn btn-primary" data-modal-close data-autofocus>知道了</button>' });
+}
+function openAdminVerifyModal() {
+  const body = '<div class="info-box"><strong>超管需要二次验证。</strong> 与其他后台页面一致，超级管理员进入「文件管理后台」前，需要先在主站完成双重验证。</div>'
+    + '<ol style="margin:10px 0 0;padding-left:20px;color:var(--ink-2);font-size:var(--fs-sm);line-height:1.9"><li>打开主站并保持超管登录；</li><li>进入管理后台并完成超管的双重验证；</li><li>在同一标签页从主站导航进入「文件管理 · 管理后台」，或重新打开 <code>explorer.html?tab=admin</code>。</li></ol>'
+    + '<p class="hint">二次验证记录保存在当前标签页的会话中（8 小时内有效），不会在页面之间永久共享。</p>';
+  showModal({ title: '需要超管二次验证', kicker: 'ADMIN VERIFY', width: 540, body: body, foot: '<button type="button" class="btn" data-modal-close data-autofocus>取消</button><a class="btn btn-primary" href="index.html">去主站验证</a>' });
+}
+
+/* ------------------------------ row action dispatcher ------------------------------ */
+async function handleRowAction(act, item) {
+  if (!item) return;
+  if (act === 'download') {
+    if (item.kind !== 'file') { toast('文件夹不参与下载。', 'info'); return; }
+    await downloadFlow([item]);
+  } else if (act === 'share') {
+    if (item.kind === 'folder') {
+      const list = selectedShareFiles([item]);
+      if (!list.length) { toast('这个文件夹里还没有可分享的文件。', 'error'); return; }
+    }
+    openShareFlow([item]);
+  } else if (act === 'rename') {
+    openRenameModal(item);
+  } else if (act === 'delete') {
+    openDeleteFlow([item]);
+  } else if (act === 'restore') {
+    openRestoreFlow([item]);
+  }
+}
+function handleCmd(cmd) {
+  if (cmd === 'help') { openHelp(); return; }
+  const meta = cmdMeta(cmd);
+  if (meta.disabled) { toast(meta.reason || '当前不可用', 'info'); return; }
+  if (cmd === 'new-folder') { openNewFolder(); return; }
+  if (cmd === 'download') { downloadFlow(); return; }
+  if (cmd === 'move') { openTargetPicker('move'); return; }
+  if (cmd === 'copy') { openTargetPicker('copy'); return; }
+  if (cmd === 'share') { openShareFlow(); return; }
+  if (cmd === 'rename') { const sel = selCounts(); if (sel.items.length === 1) openRenameModal(sel.items[0]); return; }
+  if (cmd === 'delete') { openDeleteFlow(); return; }
+  if (cmd === 'hide') { openHideFlow(); return; }
+  if (cmd === 'restore') { openRestoreFlow(); return; }
+}
+
+/* ------------------------------ drawer ------------------------------ */
+function openDrawer() {
+  const ex = byId('explorer'); const bd = byId('treeBackdrop'); if (!ex) return;
+  state.drawerOpen = true; ex.classList.add('tree-open'); if (bd) bd.hidden = false;
+}
+function closeDrawer() {
+  const ex = byId('explorer'); const bd = byId('treeBackdrop'); if (!ex) return;
+  state.drawerOpen = false; ex.classList.remove('tree-open'); if (bd) bd.hidden = true;
+}
+
+/* ------------------------------ event wiring ------------------------------ */
+function findItemByKey(key) { return (state.viewItems || []).find(function (i) { return i.key === key; }) || null; }
+function fromElEl(el) {
+  const row = el && el.closest ? el.closest('.row[data-key]') : null;
+  if (!row) return null;
+  return findItemByKey(row.dataset.key);
+}
+function bindStaticEvents() {
+  /* sheet: click / change / dblclick */
+  const sheet = byId('sheet');
+  sheet.addEventListener('click', function (e) {
+    const t = e.target;
+    const sortEl = t.closest('[data-sort]');
+    if (sortEl) {
+      const key = sortEl.dataset.sort;
+      if (state.sort.key === key) state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
+      else { state.sort.key = key; state.sort.dir = 'asc'; }
+      state.anchorKey = null;
+      renderList(); return;
+    }
+    const emptyAct = t.closest('[data-empty-action]');
+    if (emptyAct) {
+      const a = emptyAct.dataset.emptyAction;
+      if (a === 'new-folder') openNewFolder();
+      else if (a === 'clear-search') exitSearch();
+      else if (a === 'retry') { state.loaded = false; state.dataError = ''; loadData(); }
+      return;
+    }
+    const openEl = t.closest('[data-open]');
+    if (openEl) { const item = fromElEl(openEl); if (item) openFolderItem(item); return; }
+    const actEl = t.closest('[data-act]');
+    if (actEl) { e.preventDefault(); e.stopPropagation(); const item = fromElEl(actEl); if (item) handleRowAction(actEl.dataset.act, item); return; }
+    if (t.closest('button, a, input, select, textarea, label')) return;
+    const row = t.closest('.row[data-key]');
+    if (row) { handleRowSelect(row.dataset.key, e); return; }
+    if (t === sheet || t.classList.contains('file-table') || t.classList.contains('tbody') || t.classList.contains('sheet-body')) {
+      if (state.selection.size) { state.selection.clear(); state.anchorKey = null; syncSelectionUI(); }
+    }
+  });
+  sheet.addEventListener('change', function (e) {
+    const t = e.target;
+    if (t.id === 'selectAll') { selectAll(t.checked); return; }
+    if (t.matches('.row-check')) { toggleKey(t.dataset.check, t.checked); return; }
+  });
+  sheet.addEventListener('dblclick', function (e) {
+    const t = e.target;
+    if (t.closest('button, a, input, select, textarea, label')) return;
+    const row = t.closest('.row[data-key]');
+    if (!row) return;
+    const item = findItemByKey(row.dataset.key);
+    if (item && item.kind === 'folder' && (state.mode === 'personal' || state.admin.view === 'active')) openFolderItem(item);
+  });
+  sheet.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest ? e.target.closest('.row[data-key]') : null;
+    if (!row || e.target !== row) return;
+    e.preventDefault();
+    handleRowSelect(row.dataset.key, e);
+  });
+
+  /* breadcrumb */
+  byId('breadcrumb').addEventListener('click', function (e) {
+    const copy = e.target.closest('#copyPathBtn');
+    if (copy) { copyText(copyPathText(), '当前路径已复制'); return; }
+    const c = e.target.closest('[data-crumb-personal]');
+    if (c) { if (state.mode === 'personal') goPersonal(c.dataset.crumbPersonal || null); return; }
+    const a = e.target.closest('[data-crumb-admin]');
+    if (a && state.mode === 'admin') {
+      const kind = a.dataset.crumbAdmin;
+      if (kind === 'all') goAdmin({ user: '', view: 'active', folderId: null });
+      else if (kind === 'user') goAdmin({ user: state.admin.user, view: 'active', folderId: null });
+      else if (kind === 'folder') goAdmin({ user: state.admin.user, view: 'active', folderId: a.dataset.id || null });
+    }
+  });
+
+  /* nav buttons */
+  byId('btnBack').addEventListener('click', function () { if (this.getAttribute('aria-disabled') === 'true') return; goBack(); });
+  byId('btnUp').addEventListener('click', function () { if (this.getAttribute('aria-disabled') === 'true') return; goUp(); });
+  byId('btnRefresh').addEventListener('click', function () { if (this.getAttribute('aria-disabled') === 'true') return; refreshNow(); });
+  byId('btnTreeMobile').addEventListener('click', function () { if (state.drawerOpen) closeDrawer(); else openDrawer(); });
+  byId('treeCloseBtn').addEventListener('click', closeDrawer);
+  byId('treeBackdrop').addEventListener('click', closeDrawer);
+  byId('treeNewFolder').addEventListener('click', function () { closeDrawer(); openNewFolder(); });
+
+  /* search */
+  const searchInput = byId('searchInput');
+  searchInput.addEventListener('input', function () {
+    if (state.mode === 'admin' && state.admin.view === 'deleted') { searchInput.value = ''; return; }
+    const val = searchInput.value;
+    clearTimeout(state.searchTimer);
+    state.searchTimer = setTimeout(function () {
+      const next = val.trim();
+      if (next === state.search.query) return;
+      const prevEmpty = !state.search.query;
+      state.search.query = next;
+      if (prevEmpty && next) { state.selection.clear(); state.anchorKey = null; }
+      renderAll();
+    }, 220);
+  });
+  byId('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state.mode === 'admin' && state.admin.view === 'deleted') return;
+    clearTimeout(state.searchTimer);
+    const next = searchInput.value.trim();
+    const prevEmpty = !state.search.query;
+    state.search.query = next;
+    if (prevEmpty && next) { state.selection.clear(); state.anchorKey = null; }
+    renderAll();
+    searchInput.focus();
+  });
+  byId('searchOpts').addEventListener('change', function (e) {
+    const t = e.target;
+    if (t.id === 'searchSub') { state.search.subfolders = t.checked; renderAll(); }
+    else if (t.id === 'searchGlobal') {
+      state.search.global = t.checked;
+      if (state.search.global) state.search.subfolders = true;
+      renderAll();
+    }
+  });
+  byId('searchOpts').addEventListener('click', function (e) {
+    if (e.target.closest('#searchClearBtn')) exitSearch();
+  });
+
+  /* cmdbar */
+  byId('cmdbar').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-cmd]'); if (!btn) return;
+    handleCmd(btn.dataset.cmd);
+  });
+
+  /* statusbar clear */
+  byId('statusbar').addEventListener('click', function (e) {
+    if (e.target.closest('[data-clear-sel]')) { state.selection.clear(); state.anchorKey = null; syncSelectionUI(); }
+  });
+
+  /* tree */
+  byId('treeRoot').addEventListener('click', function (e) {
+    const toggle = e.target.closest('[data-tree-toggle]');
+    if (toggle) {
+      e.preventDefault(); e.stopPropagation();
+      const key = toggle.dataset.treeToggle;
+      if (state.mode === 'personal') {
+        if (state.expanded.has(key)) state.expanded.delete(key); else state.expanded.add(key);
+      } else {
+        if (state.adminExpanded.has(key)) state.adminExpanded.delete(key); else state.adminExpanded.add(key);
+      }
+      renderTree(); return;
+    }
+    const open = e.target.closest('[data-tree-open]');
+    if (!open) return;
+    e.preventDefault();
+    const key = open.dataset.treeOpen;
+    if (state.mode === 'personal') {
+      goPersonal(key === ROOT ? null : key);
+    } else {
+      if (state.admin.view === 'deleted') { closeDrawer(); return; }
+      if (state.admin.user === '') {
+        if (key === ROOT) { closeDrawer(); return; }
+        closeDrawer(); return;
+      }
+      goAdmin({ user: state.admin.user, view: 'active', folderId: key === ROOT ? null : key });
+    }
+  });
+
+  /* admin bar */
+  byId('adminBar').addEventListener('change', function (e) {
+    if (e.target.id === 'adminUserSel') {
+      goAdmin({ user: e.target.value || '', view: 'active', folderId: null });
+    }
+  });
+  byId('adminBar').addEventListener('click', function (e) {
+    const v = e.target.closest('[data-admin-view]');
+    if (!v) return;
+    const view = v.dataset.adminView === 'deleted' ? 'deleted' : 'active';
+    if (state.admin.view === view && (view === 'deleted' || state.admin.user === '' || state.admin.folderId === null)) return;
+    goAdmin({ user: state.admin.user, view: view, folderId: view === 'active' ? (state.admin.user ? state.admin.folderId || null : null) : null });
+  });
+
+  /* mode switch */
+  byId('modeSwitch').addEventListener('click', function (e) {
+    const a = e.target.closest('[data-mode-link]');
+    if (!a) return;
+    if (a.dataset.modeLink === 'admin' && isStaffAdmin() && !adminAllowed()) {
+      e.preventDefault();
+      openAdminVerifyModal();
+    }
+  });
+
+  /* modal close (delegated) */
+  document.addEventListener('click', function (e) {
+    const c = e.target.closest ? e.target.closest('[data-modal-close]') : null;
+    if (c && state.modal && state.modal.layer && state.modal.layer.contains(c)) closeModal();
+  });
+
+  /* keyboard */
+  document.addEventListener('keydown', function (e) {
+    const typing = e.target && e.target.matches && e.target.matches('input, textarea, select, [contenteditable="true"]');
+    if (e.key === 'Escape') {
+      if (state.modal) { closeModal(); return; }
+      if (state.drawerOpen) { closeDrawer(); return; }
+      if (typing) { if (e.target.id === 'searchInput') { exitSearch(); e.target.blur(); } return; }
+      if (state.selection.size) { state.selection.clear(); state.anchorKey = null; syncSelectionUI(); return; }
+      if (state.search.query.trim()) { exitSearch(); return; }
+      return;
+    }
+    if (state.modal || typing) return;
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); if ((state.viewItems || []).length) selectAll(true); return; }
+    if (e.key === 'Delete' && state.selection.size) { e.preventDefault(); openDeleteFlow(); return; }
+    if (e.key === 'F2' && state.selection.size === 1) { e.preventDefault(); const sel = selCounts(); if (sel.items.length === 1) openRenameModal(sel.items[0]); return; }
+  });
+
+  /* close drawer on resize to desktop */
+  try {
+    window.addEventListener('resize', function () { if (window.innerWidth > 900 && state.drawerOpen) closeDrawer(); });
+  } catch (e) {}
+}
+
+/* ------------------------------ auth screens / init ------------------------------ */
+function showAuth(message) {
+  const boot = byId('boot'); const app = byId('app'); const auth = byId('authScreen');
+  if (boot) boot.hidden = true; if (app) app.hidden = true; if (auth) auth.hidden = false;
+  const m = byId('authMessage'); if (m) m.textContent = message || '登录后即可像 Windows 资源管理器一样管理你的文件与文件夹。';
+  closeDrawer();
+  closeModal(true);
+}
+function showAppShell() {
+  const boot = byId('boot'); const app = byId('app'); const auth = byId('authScreen');
+  if (boot) boot.hidden = true; if (auth) auth.hidden = true; if (app) app.hidden = false;
+}
+async function init() {
+  try { applyDisplay(readDisplayCache()); } catch (e) {}
+  bindStaticEvents();
+  const sess = await readStoredSession();
+  if (!sess || !sess.access_token) { showAuth(); return; }
+  state.token = sess.access_token;
+  state.refreshToken = sess.refresh_token || null;
+  state.expiresAt = Number(sess.expires_at) || 0;
+  state.userId = sess.user_id || null;
+  state.email = sess.email || null;
+  try {
+    if (!state.expiresAt || Date.now() > state.expiresAt - 60000) {
+      const ok = await refreshSession();
+      if (!ok) { showAuth('登录已过期，请重新登录。'); return; }
+    }
+    const profile = await fetchMe();
+    if (!profile) { showAuth('未找到账号资料，请重新登录。'); return; }
+    state.profile = profile;
+    const wantAdmin = wantsAdminUrl();
+    if (wantAdmin && adminAllowed()) state.mode = 'admin';
+    else {
+      state.mode = 'personal';
+      if (wantAdmin) {
+        state.pendingNotice = isStaffAdmin() ? '超级管理员需先在主站完成二次验证，当前显示你的个人文件；点击「管理后台」可查看说明。' : '当前账号没有管理员权限，已显示你的个人文件。';
+        try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])tab=admin(&|$)/, function (m, a, b) { return b ? (a === '?' ? '?' : a) : (a === '?' ? '' : ''); }).replace(/[?&]$/, '')); } catch (e) {}
+      }
+    }
+    /* optional deep-link params */
+    try {
+      const params = new URLSearchParams(location.search);
+      if (state.mode === 'personal') {
+        const f = params.get('folder'); if (f) state.folderId = f;
+      } else {
+        const u = params.get('user'); if (u) state.admin.user = u;
+        const v = params.get('view'); if (v === 'deleted') { state.admin.view = 'deleted'; state.admin.folderId = null; }
+        const f = params.get('folder'); if (f && state.admin.view === 'active') state.admin.folderId = f;
+      }
+    } catch (e) {}
+    showAppShell();
+    await loadDisplay();
+    await loadData();
+    if (state.pendingNotice && !state.noticeShown) { state.noticeShown = true; toast(state.pendingNotice, 'info'); }
+  } catch (e) {
+    if (e && e.authExpired) return;
+    showAuth('无法打开文件管理：' + friendlyError(e));
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
