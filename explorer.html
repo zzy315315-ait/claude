@@ -133,6 +133,10 @@ a { color: inherit; }
 .tree-row.active .tree-twist:hover { background: rgba(255, 255, 255, .14); }
 .tree-row.active .ficon { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .2); color: #f6c98a; }
 .tree-row.active .tree-count { color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .tree-row.active { background: var(--accent); color: #fff; }
+html[data-theme="dark"] .tree-row.active .tree-label, html[data-theme="dark"] .tree-row.active .tree-twist { color: #fff; }
+html[data-theme="dark"] .tree-row.active .tree-count { color: #fff; background: rgba(0, 0, 0, .2); }
+html[data-theme="dark"] .tree-row.active .ficon { color: #fff; background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .28); }
 .tree-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tree-count { flex: 0 0 auto; font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); background: var(--paper); border-radius: 999px; padding: 1px 6px; min-width: 22px; text-align: center; }
 .tree-children { margin-left: 13px; padding-left: 6px; border-left: 1px dashed var(--line-2); }
@@ -256,6 +260,7 @@ html[data-theme="dark"] .breadcrumb { box-shadow: none; }
 .item-meta-mobile { display: none; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.5; overflow-wrap: anywhere; margin-top: 1px; }
 .row .c-type { font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 54px; }
 .row .c-size { justify-content: flex-end; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+.row .c-size, .thead .c-size { padding-right: 12px; }
 .row .c-time { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
 .row .c-actions { justify-content: flex-end; gap: 1px; }
 .icon-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink-3); border-radius: 8px; padding: 0; flex: 0 0 auto; }
@@ -1165,7 +1170,10 @@ function renderTree() {
     if (kicker) kicker.textContent = 'ADMIN DIRECTORY';
     if (title) title.textContent = '用户目录';
     if (state.admin.view === 'deleted') {
-      root.innerHTML = '<div class="tree-node"><div class="tree-row active"><span class="tree-twist leaf"></span><span class="tree-label" style="cursor:default">' + icon('trash') + '<span class="tree-name">已删除项目</span><span class="tree-count">' + esc(state.files.filter(function (f) { return f.deleted_at; }).length + state.folders.filter(function (f) { return f.deleted_at; }).length) + '</span></span></div></div>'
+      const delUser = state.admin.user;
+      const delCount = state.files.filter(function (f) { return f.deleted_at && (delUser === '' || f.owner_id === delUser); }).length
+        + state.folders.filter(function (f) { return f.deleted_at && (delUser === '' || f.owner_id === delUser); }).length;
+      root.innerHTML = '<div class="tree-node"><div class="tree-row active"><span class="tree-twist leaf"></span><span class="tree-label" style="cursor:default">' + icon('trash') + '<span class="tree-name">已删除项目</span><span class="tree-count">' + esc(delCount) + '</span></span></div></div>'
         + '<p class="tree-note">已删除视图为扁平列表：包含所选用户（或全部用户）的已删除文件与文件夹，可在右侧勾选后恢复。</p>';
       return;
     }
@@ -1245,9 +1253,10 @@ function renderBreadcrumb() {
   const el = byId('breadcrumb'); if (!el) return;
   if (state.mode === 'personal') {
     const folders = personalFolders();
-    const trail = folderTrail(state.folderId, folders);
     if (state.folderId && !folders.some(function (f) { return f.id === state.folderId; })) state.folderId = null;
-    let html = '<button class="crumb crumb-root current" type="button" data-crumb-personal="" aria-current="page">' + icon('home') + '<span>我的云盘</span></button>';
+    const trail = folderTrail(state.folderId, folders);
+    const rootCurrent = trail.length === 0;
+    let html = '<button class="crumb crumb-root' + (rootCurrent ? ' current' : '') + '" type="button" data-crumb-personal=""' + (rootCurrent ? ' aria-current="page"' : '') + '>' + icon('home') + '<span>我的云盘</span></button>';
     trail.forEach(function (f, idx) {
       html += '<span class="crumb-sep" aria-hidden="true">' + icon('chevronRight') + '</span><button class="crumb' + (idx === trail.length - 1 ? ' current' : '') + '" type="button" data-crumb-personal="' + esc(f.id) + '"' + (idx === trail.length - 1 ? ' aria-current="page"' : '') + ' title="' + esc(f.name) + '"><span>' + esc(f.name) + '</span></button>';
     });
@@ -2133,7 +2142,7 @@ async function downloadFlow(itemsOverride) {
       const chunks = [];
       for (let p = 0; p < parts.length; p += 1) {
         const part = parts[p];
-        if (part.s !== undefined && part.s !== null && Number(part.s) !== 2) throw new Error('该文件的分片位于其他存储节点（s=' + part.s + '），文件管理页仅接入 DB2，请回主站下载。');
+        if (part.s !== undefined && part.s !== null && Number(part.s) !== 2) throw new Error('该文件的分片位于其他存储节点（s=' + part.s + '，DB2 之外）；本页按约束只接入 DB2，请回主站文件管理下载。');
         const url = publicObjectUrl(part.p);
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) throw new Error('分片下载失败（HTTP ' + res.status + '）');
@@ -2529,7 +2538,7 @@ async function init() {
       state.mode = 'personal';
       if (wantAdmin) {
         state.pendingNotice = isStaffAdmin() ? '超级管理员需先在主站完成二次验证，当前显示你的个人文件；点击「管理后台」可查看说明。' : '当前账号没有管理员权限，已显示你的个人文件。';
-        try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])tab=admin(&|$)/, function (m, a, b) { return b ? (a === '?' ? '?' : a) : (a === '?' ? '' : ''); }).replace(/[?&]$/, '')); } catch (e) {}
+        try { const u = new URL(location.href); u.searchParams.delete('tab'); history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
       }
     }
     /* optional deep-link params */
@@ -2544,8 +2553,9 @@ async function init() {
       }
     } catch (e) {}
     showAppShell();
-    await loadDisplay();
+    const displayPromise = loadDisplay().catch(function () {});
     await loadData();
+    await displayPromise;
     if (state.pendingNotice && !state.noticeShown) { state.noticeShown = true; toast(state.pendingNotice, 'info'); }
   } catch (e) {
     if (e && e.authExpired) return;
