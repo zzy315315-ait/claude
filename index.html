@@ -265,20 +265,6 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .input { min-width: 0; }
 .filter-row .input { flex: 1 1 180px; max-width: 280px; }
 .muted { color: var(--ink-3); font-size: 12px; line-height: 1.6; }
-.upload-tray { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 380px; max-width: calc(100% - 36px); border: 1px solid var(--ink); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
-.tray-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 700; }
-.tray-body { max-height: 260px; overflow-y: auto; padding: 4px 14px; }
-.tray-empty { padding: 12px 0; color: var(--ink-3); font-size: 12px; }
-.task { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.task:last-child { border-bottom: 0; }
-.task-name { font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
-.task-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 3px; color: var(--ink-3); font-size: 11px; font-family: var(--font-mono); line-height: 1.5; }
-.task-bar { height: 4px; margin-top: 6px; border-radius: 2px; background: var(--paper-2); overflow: hidden; }
-.task-bar i { display: block; height: 100%; background: var(--accent); }
-.task.done .task-bar i { background: var(--leaf); }
-.task.error .task-bar i { background: var(--danger); }
-.task-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.task-actions .link-btn { padding: 2px 4px; font-size: 11px; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: var(--scrim); overflow-y: auto; }
 .modal { display: flex; flex-direction: column; width: min(480px, 100%); max-height: calc(100vh - 36px); border: 1px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
 .modal-head { padding: 18px 20px 0; }
@@ -343,7 +329,6 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   .toolbar-spacer { flex-basis: 100%; height: 0; }
   .chat-panel { height: 64vh; min-height: 360px; }
   .msg { max-width: 96%; }
-  .upload-tray { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; }
   .upload-card-head { flex-wrap: wrap; gap: 4px; }
   .toasts { top: 64px; right: 12px; left: 12px; width: auto; max-width: none; }
   .modal-backdrop { padding: 10px; }
@@ -360,7 +345,6 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 html { -webkit-tap-highlight-color: transparent; }
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .topbar { padding-top: calc(14px + env(safe-area-inset-top)); }
-.upload-tray { right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); }
 .toasts { top: calc(74px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); }
 .field input, .field select, .field textarea, .input, .select, .chat-input { font-size: 16px; }
 .upload-target { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
@@ -370,14 +354,11 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .msg-file-meta { color: var(--ink-3); font-size: 11px; font-family: var(--font-mono); }
 .chat-panel { height: calc(100dvh - 310px); }
 .sidebar { min-height: calc(100dvh - 80px); }
-.chat-thread, .tray-body, .modal-body { -webkit-overflow-scrolling: touch; }
+.chat-thread, .modal-body { -webkit-overflow-scrolling: touch; }
 .modal { max-height: calc(100dvh - 36px); }
 .modal-backdrop { padding: calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); }
-.task.canceled .task-bar i { background: var(--line-2); }
-.task.canceled .task-meta { color: var(--ink-3); }
 @media (max-width: 640px) {
   .topbar { padding-top: calc(11px + env(safe-area-inset-top)); }
-  .upload-tray { left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); }
   .toasts { top: calc(64px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); }
   .modal-backdrop { padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); }
   .upload-target .select { max-width: 150px; }
@@ -425,7 +406,6 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .mobile-bar button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 8px 2px; border-radius: 6px; white-space: nowrap; }
   .mobile-bar button:active { background: var(--paper-2); color: var(--ink); }
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
-  .upload-tray { bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-color-scheme: dark) {
   :root { --paper: #141310; --paper-2: #1f1d18; --surface: #1a1814; --surface-2: #24211b; --ink: #f2eee4; --ink-2: #c9c1b3; --ink-3: #9d9586; --line: #3b362d; --line-2: #554e40; --accent: #e36a3d; --accent-2: #f08a62; --leaf: #6fb08c; --warn: #d8a25e; --danger: #ff8175; --scrim: rgba(0, 0, 0, 0.72); --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
@@ -444,6 +424,64 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .share-key { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .share-record-meta { margin-top: 4px; color: var(--ink-2); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .share-record-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+</style>
+<style>
+.toast-link { margin-left: 8px; padding: 2px 4px; border: 0; border-radius: 4px; background: transparent; color: #ffd166; font-size: 13px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; }
+.toast-link:hover { color: #fff1c2; }
+.transfer-btn.has-active { border-color: var(--accent); color: var(--accent-2); }
+.xfer-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--paper); font-family: var(--font-mono); font-size: 10px; font-weight: 700; line-height: 1; }
+.xfer-backdrop { position: fixed; inset: 0; z-index: 85; display: flex; align-items: center; justify-content: center; padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); background: var(--scrim); overflow: hidden; }
+.xfer-panel { display: flex; flex-direction: column; width: min(960px, 100%); max-height: calc(100dvh - 32px); border: 1px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.xfer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; flex: 0 0 auto; }
+.xfer-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1.15; }
+.xfer-sub { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.xfer-tabs { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--line); flex: 0 0 auto; }
+.xfer-tab { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 700; }
+.xfer-tab:hover { color: var(--ink); }
+.xfer-tab.active { border-bottom-color: var(--accent); color: var(--ink); }
+.xfer-tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink-2); font-family: var(--font-mono); font-size: 10px; font-weight: 600; line-height: 1; }
+.xfer-tab.active .xfer-tab-count { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+.xfer-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 20px 20px; -webkit-overflow-scrolling: touch; }
+.xfer-section { padding-top: 14px; }
+.xfer-section + .xfer-section { margin-top: 8px; border-top: 1px solid var(--line); }
+.xfer-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.xfer-section-title { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800; }
+.xfer-count { margin-left: 6px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+.xfer-list { display: flex; flex-direction: column; gap: 10px; }
+.xfer-item { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.xfer-item.uploading, .xfer-item.downloading { border-color: var(--accent); }
+.xfer-item.done { border-color: var(--leaf); }
+.xfer-item.error { border-color: var(--danger); }
+.xfer-item-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 12px; }
+.xfer-item-name { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 200px; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.xfer-name-text { min-width: 0; overflow-wrap: anywhere; }
+.xfer-kind { flex: 0 0 auto; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--surface); color: var(--ink-2); font-family: var(--font-mono); font-size: 10px; font-weight: 500; line-height: 1.7; }
+.xfer-item-state { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.xfer-pct { color: var(--accent-2); font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.xfer-track { height: 7px; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-2); overflow: hidden; }
+.xfer-track i { display: block; height: 100%; background: var(--accent); transition: width 0.15s ease; }
+.xfer-item.done .xfer-track i { background: var(--leaf); }
+.xfer-item.error .xfer-track i { background: var(--danger); }
+.xfer-item.paused .xfer-track i, .xfer-item.canceled .xfer-track i { background: var(--line-2); }
+.xfer-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; color: var(--ink-2); font-family: var(--font-mono); font-size: 11px; line-height: 1.6; }
+.xfer-meta span { min-width: 0; overflow-wrap: anywhere; }
+.xfer-meta .xfer-strong { color: var(--ink); font-weight: 600; }
+.xfer-error { margin-top: 6px; color: var(--danger); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.xfer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.xfer-actions .btn { padding: 6px 10px; font-size: 12px; }
+.xfer-note { color: var(--ink-3); font-size: 11px; line-height: 1.5; }
+.xfer-empty { padding: 18px 12px; border: 1px dashed var(--line-2); border-radius: 8px; color: var(--ink-3); font-size: 13px; line-height: 1.6; text-align: center; }
+@media (max-width: 640px) {
+  .xfer-backdrop { align-items: stretch; padding: calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); }
+  .xfer-panel { width: 100%; max-height: 100%; height: 100%; border-radius: 10px; }
+  .xfer-head { padding: 14px 14px 10px; }
+  .xfer-title { font-size: 22px; }
+  .xfer-tabs { padding: 0 14px; }
+  .xfer-body { padding: 4px 14px 16px; }
+  .xfer-item { padding: 10px 12px; }
+  .xfer-actions .btn { padding: 8px 11px; font-size: 13px; }
+  .xfer-meta { gap: 2px 12px; }
+}
 </style>
 </head>
 <body>
@@ -598,9 +636,9 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <nav class="mobile-bar" id="mobileBar" aria-label="手机底部导航"></nav>
+<div id="transferRoot" class="xfer-backdrop" hidden></div>
 <div id="modalRoot"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<div id="uploadTray" class="upload-tray" hidden></div>
 <input id="filePicker" type="file" multiple hidden>
 <script>
 'use strict';
@@ -636,7 +674,7 @@ const ACTION_LABELS = {
 const state = {
   token: null, refreshToken: null, expiresAt: 0, userId: null, profile: null,
   view: 'pool', folderId: null, files: [], folders: [], profiles: [], friendships: [], friendList: [], incoming: [], outgoing: [],
-  selected: new Set(), tasks: [], uploading: false, downloadSet: new Set(), usage: null, usageReady: false,
+  selected: new Set(), tasks: [], uploading: false, downloads: [], downloading: false, transferOpen: false, transferTab: 'upload', downloadSet: new Set(), usage: null, usageReady: false,
   chatRoom: 'public', chatMessages: [], chatTimer: null, socialTimer: null, chatLoading: false,
   adminTab: 'overview', adminData: null, logFilter: { action: '', q: '' }, pickDest: 'pool', loggingOut: false,
   refreshPromise: null, booted: false, email: null, uploadFolderId: null, superadminVerified: false, brandClicks: []
@@ -735,15 +773,24 @@ function publicObjectUrl(serverId, path) {
   const srv = SERVER_MAP[serverId];
   return srv.url.replace(/\/+$/, '') + '/storage/v1/object/public/' + encodeURIComponent(CONFIG.bucket) + '/' + encodePath(path);
 }
-function toast(message, kind) {
+function toast(message, kind, action) {
   const node = document.createElement('div');
   node.className = 'toast ' + (kind || 'info');
   node.setAttribute('role', kind === 'error' ? 'alert' : 'status');
   node.textContent = message;
+  if (action && action.label) {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'toast-link';
+    link.textContent = action.label;
+    link.setAttribute('data-action', action.action || 'open-transfer');
+    if (action.tab) link.setAttribute('data-tab', action.tab);
+    node.appendChild(link);
+  }
   const root = byId('toasts');
   root.appendChild(node);
   while (root.children.length > 4) root.removeChild(root.firstElementChild);
-  setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, kind === 'error' ? 5200 : 3300);
+  setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, action ? 6500 : (kind === 'error' ? 5200 : 3300));
 }
 function errorMessage(err) {
   if (!err) return '操作失败';
@@ -1020,15 +1067,17 @@ function showApp() {
 function renderTopActions() {
   const root = byId('topActions');
   if (!root) return;
+  const transferBtn = '<button class="btn btn-sm transfer-btn" type="button" id="topTransferBtn" data-action="open-transfer">传输<span class="xfer-badge" id="topTransferBadge" hidden></span></button>';
   if (state.profile) {
-    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
+    root.innerHTML = transferBtn + '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
       + '<button class="btn btn-sm" type="button" data-action="open-password">设置</button>'
       + '<button class="btn btn-sm" type="button" data-action="logout">退出登录</button>';
   } else {
-    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
+    root.innerHTML = transferBtn + '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
       + '<button class="btn btn-sm" type="button" data-action="open-login">登录</button>'
       + '<button class="btn btn-primary btn-sm" type="button" data-action="open-register">注册</button>';
   }
+  updateTransferBadge();
 }
 function renderMobileBar() {
   const root = byId('mobileBar');
@@ -1231,11 +1280,17 @@ function renderCurrentTable() {
 }
 function openModal(html) {
   byId('modalRoot').innerHTML = html;
-  document.body.style.overflow = 'hidden';
+  syncBodyOverflow();
 }
 function closeModal() {
   byId('modalRoot').innerHTML = '';
-  document.body.style.overflow = '';
+  syncBodyOverflow();
+}
+function syncBodyOverflow() {
+  const modal = byId('modalRoot');
+  const transfer = byId('transferRoot');
+  const open = !!((modal && modal.innerHTML) || (transfer && !transfer.hidden));
+  document.body.style.overflow = open ? 'hidden' : '';
 }
 function modalShell(title, sub, body, foot) {
   return '<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">'
@@ -1351,7 +1406,6 @@ function openSuperLogin() {
       closeModal();
       toast(welcomeText(profile), 'success');
       await enterApp();
-      open2FAVerifyModal();
     } catch (e) {
       clearAuth(); fail();
     }
@@ -1387,7 +1441,6 @@ function openOTPLoginModal() {
       closeModal();
       toast(welcomeText(profile), 'success');
       await enterApp();
-      if (profile.role === 'superadmin') open2FAVerifyModal();
     } catch (e) {
       err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '登录';
     }
@@ -2252,48 +2305,105 @@ async function handleFiles(fileList, dest, folderId) {
     targetFolder = folderId || null;
   }
   let rejected = 0;
+  let added = 0;
   files.forEach(function (file) {
     if (!file || file.size === 0) { rejected += 1; return; }
     const task = {
       id: makeId(), file: file, name: file.name || '未命名文件', size: file.size,
       dest: targetDest, folderId: targetFolder,
-      status: 'waiting', progress: 0, uploaded: 0, error: '', note: '', parts: [], serverId: null, xhr: null, canceled: false
+      status: 'waiting', progress: 0, uploaded: 0, error: '', note: '', parts: [], uploadId: null, uploadPlan: null,
+      serverId: null, xhr: null, canceled: false, paused: false, speed: 0, eta: 0, sampleAt: 0, sampleBytes: 0,
+      currentPart: 0, createdAt: Date.now(), finishedAt: 0
     };
     state.tasks.push(task);
+    added += 1;
   });
   if (rejected) toast('有 ' + rejected + ' 个空文件无法上传', 'error');
-  renderUploadTray();
-  processUploadQueue();
+  if (added) {
+    notifyTransferChange();
+    toast('上传已开始', 'info', { label: '点击查看', action: 'open-transfer', tab: 'upload' });
+    processUploadQueue();
+  }
 }
-function activeUploads() {
-  return state.tasks.some(function (t) { return t.status === 'waiting' || t.status === 'uploading'; });
+function uploadActiveStatus(status) { return status === 'waiting' || status === 'uploading' || status === 'paused'; }
+function downloadActiveStatus(status) { return status === 'waiting' || status === 'downloading' || status === 'paused'; }
+function activeUploads() { return state.tasks.some(function (t) { return uploadActiveStatus(t.status); }); }
+function activeDownloads() { return state.downloads.some(function (t) { return downloadActiveStatus(t.status); }); }
+function activeTransferCount() {
+  const uploads = state.tasks.filter(function (t) { return uploadActiveStatus(t.status); }).length;
+  const downloads = state.downloads.filter(function (t) { return downloadActiveStatus(t.status); }).length;
+  return uploads + downloads;
 }
-function renderUploadTray() {
-  const tray = byId('uploadTray');
-  if (!tray) return;
-  if (!state.tasks.length) { tray.hidden = true; tray.innerHTML = ''; return; }
-  tray.hidden = false;
-  const hasDone = state.tasks.some(function (t) { return t.status === 'done' || t.status === 'canceled'; });
-  let html = '<div class="tray-head"><span>上传任务' + (activeUploads() ? ' · 上传中' : '') + '</span>'
-    + (hasDone ? '<button class="link-btn" type="button" data-action="clear-done">清空已完成</button>' : '') + '</div><div class="tray-body">';
-  state.tasks.forEach(function (task) {
-    const pct = task.status === 'done' ? 100 : Math.min(100, Math.max(0, task.size ? (task.uploaded / task.size) * 100 : 0));
-    let status = '等待中';
-    if (task.status === 'uploading') status = task.note || '上传中';
-    if (task.status === 'done') status = '上传完成';
-    if (task.status === 'error') status = '上传失败';
-    if (task.status === 'canceled') status = '已取消';
-    const canCancel = !!state.profile && (task.status === 'waiting' || task.status === 'uploading');
-    html += '<div class="task ' + task.status + '">'
-      + '<div class="task-name">' + esc(task.name) + '</div>'
-      + '<div class="task-meta"><span>' + esc(status) + '</span><span>' + esc(fmtBytes(task.uploaded)) + ' / ' + esc(fmtBytes(task.size)) + '</span></div>'
-      + '<div class="task-bar" aria-hidden="true"><i style="width:' + pct.toFixed(2) + '%"></i></div>'
-      + (task.status === 'error' ? '<div class="task-meta"><span>' + esc(task.error || '上传失败') + '</span></div>' : '')
-      + ((task.status === 'error' || canCancel) ? '<div class="task-actions">' + (task.status === 'error' ? '<button class="link-btn" type="button" data-action="retry-upload" data-id="' + esc(task.id) + '">重试</button>' : '') + (canCancel ? '<button class="link-btn" type="button" data-action="cancel-upload" data-id="' + esc(task.id) + '">取消上传</button>' : '') + '</div>' : '')
-      + '</div>';
+function updateTransferBadge() {
+  const count = activeTransferCount();
+  const badge = byId('topTransferBadge');
+  if (badge) { badge.textContent = count ? String(count) : ''; badge.hidden = !count; }
+  const btn = byId('topTransferBtn');
+  if (btn) btn.classList.toggle('has-active', count > 0);
+}
+function notifyTransferChange() {
+  updateTransferBadge();
+  if (state.transferOpen) renderTransferPanel();
+}
+function fmtEta(seconds) {
+  if (!isFinite(seconds) || seconds <= 0) return '—';
+  if (seconds < 1) return '不到 1 秒';
+  if (seconds < 60) return Math.ceil(seconds) + ' 秒';
+  if (seconds < 3600) { const mins = Math.floor(seconds / 60); const secs = Math.ceil(seconds % 60); return mins + ' 分' + (secs ? ' ' + secs + ' 秒' : ''); }
+  const hours = Math.floor(seconds / 3600);
+  const rest = Math.round((seconds % 3600) / 60);
+  return hours + ' 小时' + (rest ? ' ' + rest + ' 分' : '');
+}
+function reportTransferSpeed(task, loaded) {
+  const now = Date.now();
+  if (!task.sampleAt) { task.sampleAt = now; task.sampleBytes = loaded; return; }
+  const dt = now - task.sampleAt;
+  if (dt < 400) return;
+  const instant = Math.max(0, (loaded - task.sampleBytes) / (dt / 1000));
+  task.speed = task.speed ? task.speed * 0.6 + instant * 0.4 : instant;
+  task.sampleAt = now;
+  task.sampleBytes = loaded;
+  const remaining = Math.max(0, (Number(task.size) || 0) - loaded);
+  task.eta = task.speed > 0 ? Math.ceil(remaining / task.speed) : 0;
+}
+function uploadCompletedBytes(task) {
+  return (task.parts || []).reduce(function (sum, part) { return sum + (Number(part.n) || 0); }, 0);
+}
+async function prepareUploadTask(task) {
+  const usage = await loadUsage();
+  if (!usage || !usage.ready) throw new Error('无法读取存储容量，请稍后重试');
+  const freeByServer = {};
+  let totalFree = 0;
+  CONFIG.servers.forEach(function (srv) {
+    const free = Number((usage.freeByServer || {})[srv.id]) || 0;
+    freeByServer[srv.id] = free;
+    totalFree += free;
   });
-  html += '</div>';
-  tray.innerHTML = html;
+  if (task.size > totalFree) throw new Error('空间不足，当前剩余 ' + fmtBytes(totalFree));
+  if (task.dest === 'personal' && !state.profile) throw new Error('请先登录');
+  if (state.profile && !isStaff() && state.profile.quota_bytes != null) {
+    const ownedUsed = myFiles().reduce(function (sum, f) { return sum + (Number(f.size) || 0); }, 0);
+    if (ownedUsed + task.size > Number(state.profile.quota_bytes)) throw new Error('云空间不足（上限 ' + fmtBytes(Number(state.profile.quota_bytes)) + '）');
+  }
+  const id = task.uploadId || makeId();
+  const count = Math.max(1, Math.ceil(task.size / CONFIG.partSize));
+  const plan = [];
+  for (let i = 0; i < count; i += 1) {
+    const start = i * CONFIG.partSize;
+    const end = Math.min(task.size, start + CONFIG.partSize);
+    const length = end - start;
+    let serverId = null;
+    CONFIG.servers.forEach(function (srv) {
+      const free = freeByServer[srv.id] || 0;
+      if (free >= length && (serverId === null || free > (freeByServer[serverId] || 0))) serverId = srv.id;
+    });
+    if (serverId === null) throw new Error('空间不足，无法继续上传');
+    freeByServer[serverId] -= length;
+    plan.push({ index: i, serverId: serverId, start: start, end: end, path: partPath(id, i), n: length });
+  }
+  task.uploadId = id;
+  task.uploadPlan = plan;
+  if (!Array.isArray(task.parts)) task.parts = [];
 }
 async function processUploadQueue() {
   if (state.uploading) return;
@@ -2319,6 +2429,7 @@ function uploadPart(task, serverId, path, blob, onProgress) {
     xhr.timeout = 0;
     xhr.upload.onprogress = function (event) { if (event.lengthComputable && onProgress) onProgress(event.loaded); };
     xhr.onload = function () {
+      if (task.xhr === xhr) task.xhr = null;
       let body = null;
       try { body = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch (err) {}
       const duplicate = body && (String(body.statusCode) === '409' || /already exists|duplicate/i.test(JSON.stringify(body)));
@@ -2329,156 +2440,703 @@ function uploadPart(task, serverId, path, blob, onProgress) {
         reject(err);
       }
     };
-    xhr.onerror = function () { const err = new Error('网络异常'); err.network = true; reject(err); };
-    xhr.ontimeout = function () { const err = new Error('网络超时'); err.network = true; reject(err); };
-    xhr.onabort = function () { const err = new Error('已取消'); err.canceled = true; reject(err); };
-    try { xhr.send(blob); } catch (err) { reject(err); }
+    xhr.onerror = function () { if (task.xhr === xhr) task.xhr = null; const err = new Error('网络异常'); err.network = true; reject(err); };
+    xhr.ontimeout = function () { if (task.xhr === xhr) task.xhr = null; const err = new Error('网络超时'); err.network = true; reject(err); };
+    xhr.onabort = function () { if (task.xhr === xhr) task.xhr = null; const err = new Error('已取消'); err.canceled = true; reject(err); };
+    try { xhr.send(blob); } catch (err) { if (task.xhr === xhr) task.xhr = null; reject(err); }
   });
 }
 async function uploadPartWithRetry(task, serverId, path, blob, onProgress) {
   let attempts = 0;
   while (true) {
+    if (task.canceled) { const ce = new Error('已取消'); ce.canceled = true; throw ce; }
+    if (task.paused) { const pe = new Error('已暂停'); pe.canceled = true; pe.paused = true; throw pe; }
     attempts += 1;
     try {
       task.note = '';
       await uploadPart(task, serverId, path, blob, onProgress);
       return;
     } catch (err) {
-      if (task.canceled || (err && err.canceled)) throw err;
+      if (task.canceled) throw err;
+      if (task.paused) { const pe = new Error('已暂停'); pe.canceled = true; pe.paused = true; throw pe; }
+      if (err && err.canceled) throw err;
       const status = err && err.status;
       if (status && status !== 408 && status !== 425 && status !== 429 && status < 500) throw err;
-      if (attempts > 2) { task.note = '网络波动，继续重试'; renderUploadTray(); }
+      if (attempts > 2) { task.note = '网络波动，继续重试'; updateTransferProgressView('upload', task); }
       await sleep(Math.min(6000, 800 + attempts * 500));
     }
   }
 }
 async function uploadOne(task) {
+  if (task.canceled) return;
   task.status = 'uploading';
+  task.paused = false;
   task.note = '';
   task.error = '';
-  task.progress = 0;
-  task.uploaded = 0;
-  renderUploadTray();
+  task.speed = 0;
+  task.eta = 0;
+  task.sampleAt = 0;
+  task.sampleBytes = uploadCompletedBytes(task);
+  task.uploaded = task.sampleBytes;
+  task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
+  task.currentPart = (task.parts || []).length;
+  notifyTransferChange();
   try {
-    const usage = await loadUsage();
-    if (!usage || !usage.ready) throw new Error('无法读取存储容量，请稍后重试');
-    const freeByServer = {};
-    let totalFree = 0;
-    CONFIG.servers.forEach(function (srv) {
-      const free = Number((usage.freeByServer || {})[srv.id]) || 0;
-      freeByServer[srv.id] = free;
-      totalFree += free;
-    });
-    if (task.size > totalFree) throw new Error('空间不足，当前剩余 ' + fmtBytes(totalFree));
-    if (task.dest === 'personal' && !state.profile) throw new Error('请先登录');
-    if (state.profile && !isStaff() && state.profile.quota_bytes != null) {
-      const ownedUsed = myFiles().reduce(function (sum, f) { return sum + (Number(f.size) || 0); }, 0);
-      if (ownedUsed + task.size > Number(state.profile.quota_bytes)) throw new Error('云空间不足（上限 ' + fmtBytes(Number(state.profile.quota_bytes)) + '）');
-    }
-    const id = makeId();
-    const count = Math.max(1, Math.ceil(task.size / CONFIG.partSize));
-    const plan = [];
-    for (let i = 0; i < count; i += 1) {
-      const start = i * CONFIG.partSize;
-      const end = Math.min(task.size, start + CONFIG.partSize);
-      const length = end - start;
-      let serverId = null;
-      CONFIG.servers.forEach(function (srv) {
-        const free = freeByServer[srv.id] || 0;
-        if (free >= length && (serverId === null || free > (freeByServer[serverId] || 0))) serverId = srv.id;
-      });
-      if (serverId === null) throw new Error('空间不足，无法继续上传');
-      freeByServer[serverId] -= length;
-      plan.push({ index: i, serverId: serverId, start: start, end: end, path: partPath(id, i), n: length });
-    }
-    let uploadedBefore = 0;
-    const parts = [];
-    for (let i = 0; i < plan.length; i += 1) {
+    if (!task.uploadPlan) await prepareUploadTask(task);
+    if (task.canceled) { const ce = new Error('已取消'); ce.canceled = true; throw ce; }
+    if (task.paused) { const pe = new Error('已暂停'); pe.canceled = true; pe.paused = true; throw pe; }
+    task.status = 'uploading';
+    const plan = task.uploadPlan;
+    let uploadedBefore = uploadCompletedBytes(task);
+    task.uploaded = uploadedBefore;
+    task.progress = task.size ? (uploadedBefore / task.size) * 100 : 0;
+    task.sampleAt = Date.now();
+    task.sampleBytes = uploadedBefore;
+    notifyTransferChange();
+    for (let i = task.parts.length; i < plan.length; i += 1) {
+      if (task.canceled) { const ce = new Error('已取消'); ce.canceled = true; throw ce; }
+      if (task.paused) { const pe = new Error('已暂停'); pe.canceled = true; pe.paused = true; throw pe; }
       const part = plan[i];
+      task.currentPart = i + 1;
       const blob = task.file.slice(part.start, part.end);
-      const serverId = part.serverId;
-      await uploadPartWithRetry(task, serverId, part.path, blob, function (loaded) {
-        task.uploaded = Math.min(task.size, uploadedBefore + loaded);
+      await uploadPartWithRetry(task, part.serverId, part.path, blob, function (loaded) {
+        const total = Math.min(task.size, uploadedBefore + loaded);
+        task.uploaded = total;
         task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
-        renderUploadTray();
+        reportTransferSpeed(task, total);
+        updateTransferProgressView('upload', task);
       });
       uploadedBefore += part.n;
       task.uploaded = uploadedBefore;
       task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
-      parts.push({ s: serverId, p: part.path, n: part.n });
-      renderUploadTray();
+      task.currentPart = i + 1;
+      task.parts.push({ s: part.serverId, p: part.path, n: part.n });
+      updateTransferProgressView('upload', task);
       if (task.canceled) { const ce = new Error('已取消'); ce.canceled = true; throw ce; }
+      if (task.paused) { const pe = new Error('已暂停'); pe.canceled = true; pe.paused = true; throw pe; }
     }
     if (task.canceled) { const ce = new Error('已取消'); ce.canceled = true; throw ce; }
+    if (task.paused) { const pe = new Error('已暂停'); pe.canceled = true; pe.paused = true; throw pe; }
     const dest = task.dest === 'personal' && state.profile ? 'personal' : 'pool';
-    const reg = await rpc('register_upload', {
-      p_id: id,
+    task.note = '正在登记文件…';
+    updateTransferProgressView('upload', task);
+    await rpc('register_upload', {
+      p_id: task.uploadId,
       p_name: task.name,
       p_size: task.size,
       p_mime: task.file.type || 'application/octet-stream',
-      p_parts: parts,
+      p_parts: task.parts,
       p_dest: dest,
       p_folder_id: dest === 'personal' ? task.folderId : null
     }, !state.profile);
+    task.canceled = false;
+    task.paused = false;
     task.status = 'done';
     task.uploaded = task.size;
     task.progress = 100;
     task.note = '';
-    renderUploadTray();
+    task.error = '';
+    task.currentPart = plan.length;
+    task.speed = 0;
+    task.eta = 0;
+    task.finishedAt = Date.now();
+    task.xhr = null;
+    notifyTransferChange();
     toast('上传完成：' + task.name, 'success');
     if (state.profile) {
       await loadCore();
       if (state.view === 'pool' || state.view === 'mine') renderCurrentTable();
     }
   } catch (err) {
-    if (task.canceled || (err && err.canceled)) {
+    task.xhr = null;
+    task.speed = 0;
+    task.eta = 0;
+    task.sampleAt = 0;
+    if (task.canceled) {
       task.status = 'canceled';
       task.error = '';
       task.note = '';
-      task.xhr = null;
-      renderUploadTray();
+      task.finishedAt = Date.now();
+      notifyTransferChange();
       return;
     }
+    if (task.paused || (err && err.paused)) {
+      if (task.status === 'waiting') { task.paused = false; return; }
+      task.status = 'paused';
+      task.error = '';
+      task.note = '';
+      if (task.uploadPlan) {
+        task.uploaded = uploadCompletedBytes(task);
+        task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
+        task.currentPart = (task.parts || []).length;
+      }
+      notifyTransferChange();
+      return;
+    }
+    if (task.status === 'waiting') return;
     task.status = 'error';
     task.error = errorMessage(err);
-    task.xhr = null;
-    renderUploadTray();
+    task.note = '';
+    task.finishedAt = Date.now();
+    if (task.uploadPlan) {
+      task.uploaded = uploadCompletedBytes(task);
+      task.progress = task.size ? (task.uploaded / task.size) * 100 : 0;
+      task.currentPart = (task.parts || []).length;
+    }
+    notifyTransferChange();
     toast('上传失败：' + task.name + '（' + task.error + '）', 'error');
   }
 }
-async function downloadFileById(fileId, silent) {
-  if (state.downloadSet.has(fileId)) return false;
-  state.downloadSet.add(fileId);
-  try {
-    const file = await rpc('download_file', { p_file_id: fileId });
-    if (!file || !Array.isArray(file.parts) || !file.parts.length) throw new Error('文件记录损坏');
-    if (!silent) toast('正在下载：' + file.name, 'info');
-    const chunks = [];
-    for (let i = 0; i < file.parts.length; i += 1) {
-      const part = file.parts[i];
-      const res = await fetch(publicObjectUrl(part.s, part.p), { cache: 'no-store' });
-      if (!res.ok) throw new Error('第 ' + (i + 1) + '/' + file.parts.length + ' 个分片下载失败（HTTP ' + res.status + '）');
-      chunks.push(await res.blob());
-    }
-    const blob = new Blob(chunks, { type: file.mime || 'application/octet-stream' });
-    if (Number(blob.size) !== Number(file.size)) throw new Error('合并后的文件大小与记录不一致');
-    saveBlob(blob, file.name);
-    toast('下载已开始：' + file.name, 'success');
-    return true;
-  } catch (err) {
-    toast('下载失败：' + errorMessage(err), 'error');
+function findActiveDownload(fileId, chatMessageId) {
+  return state.downloads.find(function (t) {
+    if (!downloadActiveStatus(t.status)) return false;
+    if (chatMessageId !== null && chatMessageId !== undefined) return String(t.chatMessageId) === String(chatMessageId);
+    return t.fileId === fileId;
+  }) || null;
+}
+function enqueueDownload(info, silent) {
+  const existing = findActiveDownload(info.fileId, info.chatMessageId);
+  if (existing) {
+    if (!silent) { toast('该文件已在下载列表中', 'info'); openTransfer('download'); }
     return false;
-  } finally { state.downloadSet.delete(fileId); }
+  }
+  const task = {
+    id: makeId(), fileId: info.fileId || null, chatMessageId: info.chatMessageId || null,
+    name: info.name || '文件', size: Number(info.size) || 0,
+    status: 'waiting', progress: 0, downloaded: 0, error: '', note: '', speed: 0, eta: 0,
+    parts: null, mime: '', partIndex: 0, chunks: [], controller: null, metaLoaded: false,
+    paused: false, canceled: false, sampleAt: 0, sampleBytes: 0, createdAt: Date.now(), finishedAt: 0
+  };
+  state.downloads.push(task);
+  notifyTransferChange();
+  if (!silent) toast('下载已开始', 'info', { label: '点击查看', action: 'open-transfer', tab: 'download' });
+  processDownloadQueue();
+  return true;
+}
+async function downloadFileById(fileId, silent) {
+  const known = findFile(fileId);
+  return enqueueDownload({ fileId: fileId, chatMessageId: null, name: known ? known.name : '文件', size: known ? known.size : 0 }, !!silent);
+}
+async function downloadChatFile(messageId) {
+  let known = null;
+  (state.chatMessages || []).forEach(function (m) { if (String(m.id) === String(messageId) && m.file) known = m.file; });
+  return enqueueDownload({ fileId: null, chatMessageId: messageId, name: known ? known.name : '聊天文件', size: known ? known.size : 0 }, false);
+}
+async function processDownloadQueue() {
+  if (state.downloading) return;
+  state.downloading = true;
+  try {
+    while (true) {
+      const task = state.downloads.find(function (t) { return t.status === 'waiting'; });
+      if (!task) break;
+      await runDownloadTask(task);
+    }
+  } finally { state.downloading = false; }
+}
+function downloadChunksBytes(task) {
+  return (task.chunks || []).reduce(function (sum, chunk) { return sum + (chunk && chunk.size ? chunk.size : 0); }, 0);
+}
+function transferAbortError(paused) {
+  const err = new Error(paused ? '已暂停' : '已取消');
+  err.transferAborted = true;
+  err.paused = !!paused;
+  return err;
+}
+async function fetchDownloadMeta(task) {
+  let file;
+  if (task.chatMessageId !== null && task.chatMessageId !== undefined) file = await rpc('download_chat_file', { p_message_id: Number(task.chatMessageId) });
+  else file = await rpc('download_file', { p_file_id: task.fileId });
+  if (!file || !Array.isArray(file.parts) || !file.parts.length) throw new Error('文件记录损坏');
+  task.name = file.name || task.name || '文件';
+  task.size = Number(file.size) || 0;
+  task.mime = file.mime || 'application/octet-stream';
+  task.parts = file.parts;
+  task.metaLoaded = true;
+}
+async function runDownloadTask(task) {
+  if (task.canceled) return;
+  task.status = 'downloading';
+  task.error = '';
+  task.note = '';
+  task.speed = 0;
+  task.eta = 0;
+  task.sampleAt = 0;
+  task.sampleBytes = downloadChunksBytes(task);
+  task.downloaded = task.sampleBytes;
+  task.progress = task.size ? (task.downloaded / task.size) * 100 : 0;
+  task.partIndex = (task.chunks || []).length;
+  notifyTransferChange();
+  try {
+    if (!task.metaLoaded) {
+      task.note = '正在读取文件信息…';
+      updateTransferProgressView('download', task);
+      await fetchDownloadMeta(task);
+      if (task.canceled) throw transferAbortError(false);
+      if (task.paused) throw transferAbortError(true);
+      task.status = 'downloading';
+      task.note = '';
+      notifyTransferChange();
+    }
+    if (task.canceled) throw transferAbortError(false);
+    if (task.paused) throw transferAbortError(true);
+    const controller = new AbortController();
+    task.controller = controller;
+    let base = downloadChunksBytes(task);
+    task.downloaded = base;
+    task.progress = task.size ? Math.min(100, (base / task.size) * 100) : 0;
+    task.sampleAt = Date.now();
+    task.sampleBytes = base;
+    for (let i = task.chunks.length; i < task.parts.length; i += 1) {
+      if (task.canceled) throw transferAbortError(false);
+      if (task.paused) throw transferAbortError(true);
+      const part = task.parts[i];
+      task.partIndex = i + 1;
+      const res = await fetch(publicObjectUrl(part.s, part.p), { cache: 'no-store', signal: controller.signal });
+      if (!res.ok) throw new Error('第 ' + (i + 1) + '/' + task.parts.length + ' 个分片下载失败（HTTP ' + res.status + '）');
+      const pieceChunks = [];
+      let partLoaded = 0;
+      if (res.body && typeof res.body.getReader === 'function') {
+        const reader = res.body.getReader();
+        while (true) {
+          const step = await reader.read();
+          if (step.done) break;
+          if (step.value && step.value.byteLength) {
+            pieceChunks.push(step.value);
+            partLoaded += step.value.byteLength;
+            task.downloaded = base + partLoaded;
+            task.progress = task.size ? Math.min(100, (task.downloaded / task.size) * 100) : 0;
+            reportTransferSpeed(task, base + partLoaded);
+            updateTransferProgressView('download', task);
+          }
+          if (task.canceled) { try { await reader.cancel(); } catch (e) {} throw transferAbortError(false); }
+          if (task.paused) { try { await reader.cancel(); } catch (e) {} throw transferAbortError(true); }
+        }
+      } else {
+        const blob = await res.blob();
+        pieceChunks.push(blob);
+        partLoaded = blob.size;
+        task.downloaded = base + partLoaded;
+        task.progress = task.size ? Math.min(100, (task.downloaded / task.size) * 100) : 0;
+        reportTransferSpeed(task, base + partLoaded);
+        updateTransferProgressView('download', task);
+      }
+      if (task.canceled) throw transferAbortError(false);
+      if (task.paused) throw transferAbortError(true);
+      const pieceBlob = pieceChunks.length === 1 && pieceChunks[0] instanceof Blob ? pieceChunks[0] : new Blob(pieceChunks, { type: 'application/octet-stream' });
+      task.chunks.push(pieceBlob);
+      base += pieceBlob.size;
+      task.downloaded = base;
+      task.progress = task.size ? Math.min(100, (base / task.size) * 100) : 0;
+      updateTransferProgressView('download', task);
+      if (task.canceled) throw transferAbortError(false);
+      if (task.paused) throw transferAbortError(true);
+    }
+    const blob = new Blob(task.chunks, { type: task.mime || 'application/octet-stream' });
+    if (Number(blob.size) !== Number(task.size)) {
+      task.chunks = [];
+      task.downloaded = 0;
+      task.progress = 0;
+      throw new Error('合并后的文件大小与记录不一致');
+    }
+    saveBlob(blob, task.name);
+    task.chunks = [];
+    task.controller = null;
+    task.canceled = false;
+    task.paused = false;
+    task.status = 'done';
+    task.downloaded = task.size;
+    task.progress = 100;
+    task.partIndex = task.parts.length;
+    task.speed = 0;
+    task.eta = 0;
+    task.note = '';
+    task.error = '';
+    task.finishedAt = Date.now();
+    notifyTransferChange();
+    toast('下载完成，已交给浏览器保存：' + task.name, 'success');
+  } catch (err) {
+    task.controller = null;
+    task.speed = 0;
+    task.eta = 0;
+    task.sampleAt = 0;
+    const doneBytes = downloadChunksBytes(task);
+    if (task.canceled) {
+      task.chunks = [];
+      task.downloaded = 0;
+      task.progress = 0;
+      task.status = 'canceled';
+      task.error = '';
+      task.note = '';
+      task.finishedAt = Date.now();
+      notifyTransferChange();
+      return;
+    }
+    if (task.paused || (err && err.paused)) {
+      if (task.status === 'waiting') { task.paused = false; return; }
+      task.status = 'paused';
+      task.error = '';
+      task.note = '';
+      task.downloaded = doneBytes;
+      task.progress = task.size ? Math.min(100, (doneBytes / task.size) * 100) : 0;
+      task.partIndex = task.chunks.length;
+      notifyTransferChange();
+      return;
+    }
+    if (task.status === 'waiting') return;
+    task.status = 'error';
+    task.error = errorMessage(err);
+    task.note = '';
+    task.downloaded = doneBytes;
+    task.progress = task.size ? Math.min(100, (doneBytes / task.size) * 100) : 0;
+    task.partIndex = task.chunks.length;
+    task.finishedAt = Date.now();
+    notifyTransferChange();
+    toast('下载失败：' + task.name + '（' + task.error + '）', 'error');
+  }
 }
 async function batchDownload() {
   const files = currentSelectableFiles().filter(function (f) { return state.selected.has(f.id); });
   if (!files.length) { toast('先勾选要下载的文件', 'info'); return; }
-  toast('开始下载已选的 ' + files.length + ' 个文件', 'info');
+  toast('开始下载已选的 ' + files.length + ' 个文件', 'info', { label: '点击查看', action: 'open-transfer', tab: 'download' });
   for (let i = 0; i < files.length; i += 1) {
-    const ok = await downloadFileById(files[i].id, true);
-    if (!ok) break;
-    if (i < files.length - 1) await sleep(350);
+    await downloadFileById(files[i].id, true);
+    if (i < files.length - 1) await sleep(120);
   }
+}
+function uploadPct(task) {
+  if (task.status === 'done') return 100;
+  return task.size ? Math.min(100, Math.max(0, ((Number(task.uploaded) || 0) / task.size) * 100)) : 0;
+}
+function downloadPct(task) {
+  if (task.status === 'done') return 100;
+  return task.size ? Math.min(100, Math.max(0, ((Number(task.downloaded) || 0) / task.size) * 100)) : 0;
+}
+function uploadStatusText(task) {
+  if (task.status === 'waiting') return '等待中';
+  if (task.status === 'uploading') return task.note || '上传中';
+  if (task.status === 'paused') return '已暂停';
+  if (task.status === 'done') return '上传完成';
+  if (task.status === 'error') return '上传失败';
+  if (task.status === 'canceled') return '已取消';
+  return '';
+}
+function downloadStatusText(task) {
+  if (task.status === 'waiting') return '等待中';
+  if (task.status === 'downloading') return task.note || '下载中';
+  if (task.status === 'paused') return '已暂停';
+  if (task.status === 'done') return '下载完成';
+  if (task.status === 'error') return '下载失败';
+  if (task.status === 'canceled') return '已取消';
+  return '';
+}
+function uploadPartText(task) {
+  if (!task.uploadPlan) return '分片 —';
+  const total = task.uploadPlan.length;
+  const done = (task.parts || []).length;
+  if (task.status === 'done') return '共 ' + total + ' 片';
+  if (task.status === 'uploading') return '分片 ' + Math.min(total, done + 1) + '/' + total;
+  return '分片 ' + done + '/' + total;
+}
+function downloadPartText(task) {
+  if (!task.parts || !task.parts.length) return '分片 —';
+  const total = task.parts.length;
+  const done = (task.chunks || []).length;
+  if (task.status === 'done') return '共 ' + total + ' 片';
+  if (task.status === 'downloading') return '分片 ' + Math.min(total, done + 1) + '/' + total;
+  return '分片 ' + done + '/' + total;
+}
+function transferSpeedText(task) {
+  const active = task.status === 'uploading' || task.status === 'downloading';
+  return active && task.speed > 0 ? fmtBytes(task.speed) + '/s' : '—';
+}
+function transferEtaText(task) {
+  const active = task.status === 'uploading' || task.status === 'downloading';
+  return active && task.speed > 0 ? fmtEta(task.eta) : '—';
+}
+function transferSizeText(kind, task) {
+  if (kind === 'upload') return '已上传 ' + fmtBytes(task.uploaded) + ' / ' + fmtBytes(task.size);
+  if (!task.size) return '已下载 ' + fmtBytes(task.downloaded) + ' / 大小读取中';
+  return '已下载 ' + fmtBytes(task.downloaded) + ' / ' + fmtBytes(task.size);
+}
+function uploadItemHtml(task) {
+  const pct = uploadPct(task);
+  const login = !!state.profile;
+  const id = esc(task.id);
+  let actions = '';
+  if (task.status === 'waiting' || task.status === 'uploading') {
+    if (login) actions += '<button class="btn btn-sm" type="button" data-action="pause-upload" data-id="' + id + '">暂停</button><button class="btn btn-sm btn-danger" type="button" data-action="cancel-upload" data-id="' + id + '">取消上传</button>';
+    else actions += '<span class="xfer-note">登录后可暂停或取消上传</span>';
+  } else if (task.status === 'paused') {
+    if (login) actions += '<button class="btn btn-sm btn-primary" type="button" data-action="resume-upload" data-id="' + id + '">继续</button><button class="btn btn-sm btn-danger" type="button" data-action="cancel-upload" data-id="' + id + '">取消上传</button>';
+    else actions += '<span class="xfer-note">登录后可继续或取消上传</span>';
+  } else if (task.status === 'error') {
+    actions += '<button class="btn btn-sm btn-primary" type="button" data-action="retry-upload" data-id="' + id + '">重试</button><button class="btn btn-sm" type="button" data-action="remove-upload" data-id="' + id + '">删除</button>';
+  } else {
+    actions += '<button class="btn btn-sm" type="button" data-action="remove-upload" data-id="' + id + '">删除</button>';
+  }
+  return '<article class="xfer-item ' + esc(task.status) + '" data-xfer-item="upload:' + id + '" data-transfer-status="' + esc(task.status) + '">'
+    + '<div class="xfer-item-head"><div class="xfer-item-name"><span class="xfer-kind">上传</span><span class="xfer-name-text">' + esc(task.name) + '</span></div>'
+    + '<div class="xfer-item-state"><span data-xfer-status>' + esc(uploadStatusText(task)) + '</span><span class="xfer-pct" data-xfer-pct>' + Math.round(pct) + '%</span></div></div>'
+    + '<div class="xfer-track" data-xfer-track role="progressbar" aria-label="上传进度：' + esc(task.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i data-xfer-bar style="width:' + pct.toFixed(2) + '%"></i></div>'
+    + '<div class="xfer-meta"><span data-xfer-size class="xfer-strong">' + esc(transferSizeText('upload', task)) + '</span><span data-xfer-part>' + esc(uploadPartText(task)) + '</span><span data-xfer-speed>速度 ' + esc(transferSpeedText(task)) + '</span><span data-xfer-eta>预计剩余 ' + esc(transferEtaText(task)) + '</span>'
+    + (task.finishedAt ? '<span>结束于 ' + esc(fmtWhen(task.finishedAt)) + '</span>' : '')
+    + '</div>'
+    + (task.status === 'error' && task.error ? '<div class="xfer-error">' + esc(task.error) + '</div>' : '')
+    + '<div class="xfer-actions">' + actions + '</div></article>';
+}
+function downloadItemHtml(task) {
+  const pct = downloadPct(task);
+  const id = esc(task.id);
+  let actions = '';
+  if (task.status === 'waiting' || task.status === 'downloading') {
+    actions += '<button class="btn btn-sm" type="button" data-action="pause-download" data-id="' + id + '">暂停</button><button class="btn btn-sm btn-danger" type="button" data-action="cancel-download" data-id="' + id + '">取消</button>';
+  } else if (task.status === 'paused') {
+    actions += '<button class="btn btn-sm btn-primary" type="button" data-action="resume-download" data-id="' + id + '">继续</button><button class="btn btn-sm btn-danger" type="button" data-action="cancel-download" data-id="' + id + '">取消</button>';
+  } else if (task.status === 'error') {
+    actions += '<button class="btn btn-sm btn-primary" type="button" data-action="retry-download" data-id="' + id + '">重试</button><button class="btn btn-sm" type="button" data-action="remove-download" data-id="' + id + '">删除</button>';
+  } else {
+    actions += '<button class="btn btn-sm" type="button" data-action="remove-download" data-id="' + id + '">删除</button>';
+  }
+  return '<article class="xfer-item ' + esc(task.status) + '" data-xfer-item="download:' + id + '" data-transfer-status="' + esc(task.status) + '">'
+    + '<div class="xfer-item-head"><div class="xfer-item-name"><span class="xfer-kind">' + (task.chatMessageId !== null && task.chatMessageId !== undefined ? '聊天' : '下载') + '</span><span class="xfer-name-text">' + esc(task.name) + '</span></div>'
+    + '<div class="xfer-item-state"><span data-xfer-status>' + esc(downloadStatusText(task)) + '</span><span class="xfer-pct" data-xfer-pct>' + Math.round(pct) + '%</span></div></div>'
+    + '<div class="xfer-track" data-xfer-track role="progressbar" aria-label="下载进度：' + esc(task.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i data-xfer-bar style="width:' + pct.toFixed(2) + '%"></i></div>'
+    + '<div class="xfer-meta"><span data-xfer-size class="xfer-strong">' + esc(transferSizeText('download', task)) + '</span><span data-xfer-part>' + esc(downloadPartText(task)) + '</span><span data-xfer-speed>速度 ' + esc(transferSpeedText(task)) + '</span><span data-xfer-eta>预计剩余 ' + esc(transferEtaText(task)) + '</span>'
+    + (task.finishedAt ? '<span>结束于 ' + esc(fmtWhen(task.finishedAt)) + '</span>' : '')
+    + '</div>'
+    + (task.status === 'error' && task.error ? '<div class="xfer-error">' + esc(task.error) + '</div>' : '')
+    + '<div class="xfer-actions">' + actions + '</div></article>';
+}
+function transferSectionHtml(key, title, count, listHtml, emptyText, extra) {
+  return '<section class="xfer-section" data-xfer-section="' + key + '">'
+    + '<div class="xfer-section-head"><h3 class="xfer-section-title">' + title + '<span class="xfer-count">' + count + '</span></h3>' + (extra || '') + '</div>'
+    + (listHtml ? '<div class="xfer-list">' + listHtml + '</div>' : '<div class="xfer-empty">' + emptyText + '</div>')
+    + '</section>';
+}
+function sortedFinished(list) {
+  return list.slice().sort(function (a, b) { return (b.finishedAt || 0) - (a.finishedAt || 0); });
+}
+function renderUploadTabHtml() {
+  const activeList = state.tasks.filter(function (t) { return uploadActiveStatus(t.status); });
+  const finishedList = sortedFinished(state.tasks.filter(function (t) { return !uploadActiveStatus(t.status); }));
+  return transferSectionHtml('active', '进行中', activeList.length, activeList.map(uploadItemHtml).join(''), '当前没有进行中的上传任务。')
+    + transferSectionHtml('done', '已完成', finishedList.length, finishedList.map(uploadItemHtml).join(''), '还没有已完成的上传任务。', finishedList.length ? '<button class="btn btn-sm" type="button" data-action="clear-done">清空已完成</button>' : '');
+}
+function renderDownloadTabHtml() {
+  const activeList = state.downloads.filter(function (t) { return downloadActiveStatus(t.status); });
+  const finishedList = sortedFinished(state.downloads.filter(function (t) { return !downloadActiveStatus(t.status); }));
+  return transferSectionHtml('active', '进行中', activeList.length, activeList.map(downloadItemHtml).join(''), '当前没有进行中的下载任务。')
+    + transferSectionHtml('done', '已完成', finishedList.length, finishedList.map(downloadItemHtml).join(''), '还没有已完成的下载任务。', finishedList.length ? '<button class="btn btn-sm" type="button" data-action="clear-download-done">清空已完成</button>' : '');
+}
+function setTransferField(item, name, text) {
+  const node = item.querySelector('[data-xfer-' + name + ']');
+  if (node) node.textContent = text;
+}
+function updateTransferProgressView(kind, task) {
+  updateTransferBadge();
+  const root = byId('transferRoot');
+  if (!state.transferOpen || !root || root.hidden) return;
+  const item = root.querySelector('[data-xfer-item="' + kind + ':' + task.id + '"]');
+  if (!item) return;
+  const pct = kind === 'upload' ? uploadPct(task) : downloadPct(task);
+  const status = kind === 'upload' ? uploadStatusText(task) : downloadStatusText(task);
+  item.className = 'xfer-item ' + task.status;
+  item.setAttribute('data-transfer-status', task.status);
+  setTransferField(item, 'status', status);
+  setTransferField(item, 'pct', Math.round(pct) + '%');
+  setTransferField(item, 'size', transferSizeText(kind, task));
+  setTransferField(item, 'part', kind === 'upload' ? uploadPartText(task) : downloadPartText(task));
+  setTransferField(item, 'speed', '速度 ' + transferSpeedText(task));
+  setTransferField(item, 'eta', '预计剩余 ' + transferEtaText(task));
+  const bar = item.querySelector('[data-xfer-bar]');
+  if (bar) bar.style.width = pct.toFixed(2) + '%';
+  const track = item.querySelector('[data-xfer-track]');
+  if (track) track.setAttribute('aria-valuenow', String(Math.round(pct)));
+}
+function renderTransferPanel() {
+  const root = byId('transferRoot');
+  if (!root) return;
+  if (!state.transferOpen) { root.hidden = true; syncBodyOverflow(); return; }
+  const oldBody = byId('transferBody');
+  const scrollTop = oldBody ? oldBody.scrollTop : 0;
+  const tab = state.transferTab === 'download' ? 'download' : 'upload';
+  const uploadCount = state.tasks.filter(function (t) { return uploadActiveStatus(t.status); }).length;
+  const downloadCount = state.downloads.filter(function (t) { return downloadActiveStatus(t.status); }).length;
+  root.hidden = false;
+  root.innerHTML = '<div class="xfer-panel" role="dialog" aria-modal="true" aria-label="传输列表">'
+    + '<div class="xfer-head"><div><h2 class="xfer-title">传输列表</h2><p class="xfer-sub">上传与下载分开查看；任务进行中请勿关闭窗口。</p></div><button class="btn btn-sm" type="button" data-action="close-transfer">关闭</button></div>'
+    + '<div class="xfer-tabs" role="tablist" aria-label="传输类型">'
+    + '<button class="xfer-tab' + (tab === 'upload' ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'upload' ? 'true' : 'false') + '" data-action="transfer-tab" data-tab="upload">上传<span class="xfer-tab-count">' + uploadCount + '</span></button>'
+    + '<button class="xfer-tab' + (tab === 'download' ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'download' ? 'true' : 'false') + '" data-action="transfer-tab" data-tab="download">下载<span class="xfer-tab-count">' + downloadCount + '</span></button>'
+    + '</div>'
+    + '<div class="xfer-body" id="transferBody" role="tabpanel">' + (tab === 'upload' ? renderUploadTabHtml() : renderDownloadTabHtml()) + '</div>'
+    + '</div>';
+  const newBody = byId('transferBody');
+  if (newBody) newBody.scrollTop = scrollTop;
+  syncBodyOverflow();
+  updateTransferBadge();
+}
+function openTransfer(tab) {
+  if (tab === 'upload' || tab === 'download') state.transferTab = tab;
+  state.transferOpen = true;
+  renderTransferPanel();
+  const body = byId('transferBody');
+  if (body) body.scrollTop = 0;
+}
+function closeTransfer() {
+  state.transferOpen = false;
+  const root = byId('transferRoot');
+  if (root) { root.hidden = true; root.innerHTML = ''; }
+  syncBodyOverflow();
+  updateTransferBadge();
+}
+function findUploadTask(id) { return state.tasks.find(function (t) { return t.id === id; }) || null; }
+function findDownloadTask(id) { return state.downloads.find(function (t) { return t.id === id; }) || null; }
+function pauseUploadTask(id) {
+  const task = findUploadTask(id);
+  if (!task || !state.profile) return;
+  if (task.status === 'waiting') {
+    task.paused = true;
+    task.status = 'paused';
+    task.note = '';
+    notifyTransferChange();
+    toast('已暂停上传：' + task.name, 'info');
+    return;
+  }
+  if (task.status !== 'uploading') return;
+  task.paused = true;
+  task.status = 'paused';
+  task.note = '';
+  if (task.xhr) { try { task.xhr.abort(); } catch (e) {} }
+  notifyTransferChange();
+  toast('已暂停上传：' + task.name, 'info');
+}
+function resumeUploadTask(id) {
+  const task = findUploadTask(id);
+  if (!task || task.status !== 'paused' || task.canceled || !state.profile) return;
+  task.paused = false;
+  task.status = 'waiting';
+  task.error = '';
+  task.note = '';
+  notifyTransferChange();
+  toast('继续上传：' + task.name, 'info');
+  processUploadQueue();
+}
+function cancelUploadTask(id) {
+  const task = findUploadTask(id);
+  if (!task || !state.profile) return;
+  if (task.status !== 'waiting' && task.status !== 'uploading' && task.status !== 'paused') return;
+  task.canceled = true;
+  task.paused = false;
+  task.status = 'canceled';
+  task.error = '';
+  task.note = '';
+  task.speed = 0;
+  task.eta = 0;
+  task.finishedAt = Date.now();
+  if (task.xhr) { try { task.xhr.abort(); } catch (e) {} }
+  notifyTransferChange();
+  toast('已取消上传：' + task.name, 'info');
+}
+function retryUploadTask(id) {
+  const task = findUploadTask(id);
+  if (!task || task.status !== 'error') return;
+  task.status = 'waiting';
+  task.error = '';
+  task.note = '';
+  task.canceled = false;
+  task.paused = false;
+  task.speed = 0;
+  task.eta = 0;
+  task.sampleAt = 0;
+  task.finishedAt = 0;
+  notifyTransferChange();
+  toast('重试上传：' + task.name, 'info');
+  processUploadQueue();
+}
+function removeUploadTask(id) {
+  const task = findUploadTask(id);
+  if (!task || uploadActiveStatus(task.status)) return;
+  state.tasks = state.tasks.filter(function (t) { return t.id !== id; });
+  notifyTransferChange();
+  toast('已删除上传任务：' + task.name, 'info');
+}
+function clearFinishedUploads() {
+  const removed = state.tasks.filter(function (t) { return !uploadActiveStatus(t.status); }).length;
+  if (!removed) return;
+  state.tasks = state.tasks.filter(function (t) { return uploadActiveStatus(t.status); });
+  notifyTransferChange();
+  toast('已清空 ' + removed + ' 个已完成的上传任务', 'info');
+}
+function pauseDownloadTask(id) {
+  const task = findDownloadTask(id);
+  if (!task || (task.status !== 'waiting' && task.status !== 'downloading')) return;
+  task.paused = true;
+  task.status = 'paused';
+  task.note = '';
+  if (task.controller) { try { task.controller.abort(); } catch (e) {} }
+  notifyTransferChange();
+  toast('已暂停下载：' + task.name, 'info');
+}
+function resumeDownloadTask(id) {
+  const task = findDownloadTask(id);
+  if (!task || task.status !== 'paused' || task.canceled) return;
+  task.paused = false;
+  task.status = 'waiting';
+  task.error = '';
+  task.note = '';
+  notifyTransferChange();
+  toast('继续下载：' + task.name, 'info');
+  processDownloadQueue();
+}
+function cancelDownloadTask(id) {
+  const task = findDownloadTask(id);
+  if (!task || !downloadActiveStatus(task.status)) return;
+  task.canceled = true;
+  task.paused = false;
+  task.status = 'canceled';
+  task.error = '';
+  task.note = '';
+  task.speed = 0;
+  task.eta = 0;
+  task.finishedAt = Date.now();
+  task.chunks = [];
+  task.downloaded = 0;
+  task.progress = 0;
+  task.partIndex = 0;
+  if (task.controller) { try { task.controller.abort(); } catch (e) {} }
+  notifyTransferChange();
+  toast('已取消下载：' + task.name, 'info');
+}
+function retryDownloadTask(id) {
+  const task = findDownloadTask(id);
+  if (!task || task.status !== 'error') return;
+  task.status = 'waiting';
+  task.error = '';
+  task.note = '';
+  task.canceled = false;
+  task.paused = false;
+  task.speed = 0;
+  task.eta = 0;
+  task.sampleAt = 0;
+  task.finishedAt = 0;
+  notifyTransferChange();
+  toast('重试下载：' + task.name, 'info');
+  processDownloadQueue();
+}
+function removeDownloadTask(id) {
+  const task = findDownloadTask(id);
+  if (!task || downloadActiveStatus(task.status)) return;
+  state.downloads = state.downloads.filter(function (t) { return t.id !== id; });
+  notifyTransferChange();
+  toast('已删除下载任务：' + task.name, 'info');
+}
+function clearFinishedDownloads() {
+  const removed = state.downloads.filter(function (t) { return !downloadActiveStatus(t.status); }).length;
+  if (!removed) return;
+  state.downloads = state.downloads.filter(function (t) { return downloadActiveStatus(t.status); });
+  notifyTransferChange();
+  toast('已清空 ' + removed + ' 个已完成的下载任务', 'info');
 }
 function openPasswordModal() {
   if (!state.profile) return;
@@ -2605,7 +3263,7 @@ function openAdminVip(id, name) {
 }
 async function onBeforeUnload(event) {
   if (state.loggingOut) return;
-  if (state.profile || activeUploads()) {
+  if (state.profile || activeUploads() || activeDownloads()) {
     event.preventDefault();
     event.returnValue = '';
     return '';
@@ -2632,6 +3290,15 @@ function findFolder(folderId) {
 }
 async function handleAction(action, el) {
   if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'open-transfer') { openTransfer(el.dataset.tab || 'upload'); return; }
+  if (action === 'close-transfer') { closeTransfer(); return; }
+  if (action === 'transfer-tab') {
+    state.transferTab = el.dataset.tab === 'download' ? 'download' : 'upload';
+    renderTransferPanel();
+    const body = byId('transferBody');
+    if (body) body.scrollTop = 0;
+    return;
+  }
   if (action === 'open-login') { openLogin(); return; }
   if (action === 'open-register') { openRegister(); return; }
   if (action === 'home') {
@@ -2696,25 +3363,18 @@ async function handleAction(action, el) {
     return;
   }
   if (action === 'chat-download') { await downloadChatFile(el.dataset.id); return; }
-  if (action === 'clear-done') { state.tasks = state.tasks.filter(function (t) { return t.status !== 'done' && t.status !== 'canceled'; }); renderUploadTray(); return; }
-  if (action === 'cancel-upload') {
-    const task = state.tasks.find(function (t) { return t.id === el.dataset.id; });
-    if (!task || !state.profile) return;
-    if (task.status === 'waiting') { task.status = 'canceled'; task.error = ''; task.note = ''; renderUploadTray(); return; }
-    if (task.status === 'uploading') {
-      task.canceled = true;
-      task.status = 'canceled';
-      task.note = '';
-      if (task.xhr) { try { task.xhr.abort(); } catch (e) {} }
-      renderUploadTray();
-    }
-    return;
-  }
-  if (action === 'retry-upload') {
-    const task = state.tasks.find(function (t) { return t.id === el.dataset.id; });
-    if (task && task.status === 'error') { task.status = 'waiting'; task.error = ''; task.uploaded = 0; task.note = ''; renderUploadTray(); processUploadQueue(); }
-    return;
-  }
+  if (action === 'pause-upload') { pauseUploadTask(el.dataset.id); return; }
+  if (action === 'resume-upload') { resumeUploadTask(el.dataset.id); return; }
+  if (action === 'cancel-upload') { cancelUploadTask(el.dataset.id); return; }
+  if (action === 'retry-upload') { retryUploadTask(el.dataset.id); return; }
+  if (action === 'remove-upload') { removeUploadTask(el.dataset.id); return; }
+  if (action === 'clear-done') { clearFinishedUploads(); return; }
+  if (action === 'pause-download') { pauseDownloadTask(el.dataset.id); return; }
+  if (action === 'resume-download') { resumeDownloadTask(el.dataset.id); return; }
+  if (action === 'cancel-download') { cancelDownloadTask(el.dataset.id); return; }
+  if (action === 'retry-download') { retryDownloadTask(el.dataset.id); return; }
+  if (action === 'remove-download') { removeDownloadTask(el.dataset.id); return; }
+  if (action === 'clear-download-done') { clearFinishedDownloads(); return; }
   if (action === 'friend-add') { await rpc('send_friend_request', { p_target: el.dataset.id }); toast('好友申请已发送', 'success'); await loadSocial(); renderNav(); renderFriends(); return; }
   if (action === 'friend-accept') { await rpc('respond_friend_request', { p_friendship_id: el.dataset.id, p_accept: true }); toast('已通过好友申请', 'success'); await loadSocial(); renderNav(); renderFriends(); if (state.view === 'messages') { renderChannels(); } return; }
   if (action === 'friend-reject') { await rpc('respond_friend_request', { p_friendship_id: el.dataset.id, p_accept: false }); toast('已拒绝好友申请', 'info'); await loadSocial(); renderNav(); renderFriends(); return; }
@@ -2851,6 +3511,7 @@ function onChange(event) {
 }
 function onKey(event) {
   if (event.key === 'Escape') {
+    if (state.transferOpen) { closeTransfer(); return; }
     if (byId('modalRoot').innerHTML) closeModal();
   }
 }
