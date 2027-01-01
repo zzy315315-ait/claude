@@ -598,7 +598,11 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 const CONFIG = {
   servers: [
     { id: 1, url: 'https://ekfntkpjqzmkibdimtru.supabase.co', key: 'sb_publishable_Z3wpxD9ZRbXm9-gPPQOGZg_KKhr_yIs', capacity: 1024 * 1024 * 1024 },
-    { id: 2, url: 'https://fceicwfgfbrltibexjkm.supabase.co', key: 'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu', capacity: 1024 * 1024 * 1024 }
+    { id: 2, url: 'https://fceicwfgfbrltibexjkm.supabase.co', key: 'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu', capacity: 1024 * 1024 * 1024 },
+    { id: 3, url: 'https://jegvjzzqgagslyjvsamk.supabase.co', key: 'sb_publishable_gQozU5abMramuq6RsyIMhQ_F2aIm0VZ', capacity: 1024 * 1024 * 1024 },
+    { id: 4, url: 'https://gybbigwkguxbodtcmrum.supabase.co', key: 'sb_publishable_jz09zmrqj4H2jO35rXHtDA_RWHF09ix', capacity: 1024 * 1024 * 1024 },
+    { id: 5, url: 'https://tnjnbxqmnjkarbgwuamb.supabase.co', key: 'sb_publishable_2DrK_jiBWdP8REINqxRGRA_MF1qRmZx', capacity: 1024 * 1024 * 1024 },
+    { id: 6, url: 'https://qrduwnknzvlgofdffgpz.supabase.co', key: 'sb_publishable_A2Eflr3PmFWbHWlAR2mqrw_L0PkmINj', capacity: 1024 * 1024 * 1024 }
   ],
   primaryId: 2,
   bucket: 'public-uploads',
@@ -910,27 +914,40 @@ async function consumeAuthHash() {
 }
 async function loadUsage() {
   try {
-    const call = function (srv) {
+    const results = await Promise.all(CONFIG.servers.map(function (srv) {
       return fetch(srv.url.replace(/\/+$/, '') + '/rest/v1/rpc/cloud_usage', {
         method: 'POST',
         headers: { apikey: srv.key, Authorization: 'Bearer ' + srv.key, 'Content-Type': 'application/json' },
         body: '{}'
-      }).then(function (r) { return r.ok ? r.json() : null; });
-    };
-    const [u1, u2] = await Promise.all([call(SERVER_MAP[1]), call(SERVER_MAP[2])]);
-    if (!u1 || !u2) throw new Error('无法读取容量');
-    const used1 = (Number(u1.drive) || 0) + (Number(u1.other) || 0);
-    const used2 = (Number(u2.drive) || 0) + (Number(u2.other) || 0);
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }));
+    const usedByServer = {};
+    const freeByServer = {};
+    let used = 0;
+    let okCount = 0;
+    CONFIG.servers.forEach(function (srv, index) {
+      const u = results[index];
+      if (!u) { usedByServer[srv.id] = 0; freeByServer[srv.id] = 0; return; }
+      const serverUsed = (Number(u.drive) || 0) + (Number(u.other) || 0);
+      usedByServer[srv.id] = serverUsed;
+      freeByServer[srv.id] = Math.max(0, srv.capacity - serverUsed);
+      used += serverUsed;
+      okCount += 1;
+    });
+    if (!okCount) throw new Error('无法读取容量');
     state.usage = {
-      used1: used1,
-      used2: used2,
-      free1: Math.max(0, SERVER_MAP[1].capacity - used1),
-      free2: Math.max(0, SERVER_MAP[2].capacity - used2),
-      used: used1 + used2,
-      ready: true
+      usedByServer: usedByServer,
+      freeByServer: freeByServer,
+      used: used,
+      used1: usedByServer[1] || 0,
+      used2: usedByServer[2] || 0,
+      free1: freeByServer[1] || 0,
+      free2: freeByServer[2] || 0,
+      ready: true,
+      serversReady: okCount
     };
   } catch (err) {
-    state.usage = { used1: 0, used2: 0, free1: 0, free2: 0, used: 0, ready: false };
+    state.usage = { usedByServer: {}, freeByServer: {}, used: 0, used1: 0, used2: 0, free1: 0, free2: 0, ready: false, serversReady: 0 };
   }
   state.usageReady = !!(state.usage && state.usage.ready);
   renderUsageBox();
@@ -2223,7 +2240,13 @@ async function uploadOne(task) {
   try {
     const usage = await loadUsage();
     if (!usage || !usage.ready) throw new Error('无法读取存储容量，请稍后重试');
-    const totalFree = usage.free1 + usage.free2;
+    const freeByServer = {};
+    let totalFree = 0;
+    CONFIG.servers.forEach(function (srv) {
+      const free = Number((usage.freeByServer || {})[srv.id]) || 0;
+      freeByServer[srv.id] = free;
+      totalFree += free;
+    });
     if (task.size > totalFree) throw new Error('空间不足，当前剩余 ' + fmtBytes(totalFree));
     if (task.dest === 'personal' && !state.profile) throw new Error('请先登录');
     if (state.profile && !isStaff() && state.profile.quota_bytes != null) {
@@ -2233,23 +2256,17 @@ async function uploadOne(task) {
     const id = makeId();
     const count = Math.max(1, Math.ceil(task.size / CONFIG.partSize));
     const plan = [];
-    let free1 = usage.free1;
-    let free2 = usage.free2;
     for (let i = 0; i < count; i += 1) {
       const start = i * CONFIG.partSize;
       const end = Math.min(task.size, start + CONFIG.partSize);
       const length = end - start;
-      let serverId;
-      if (free1 >= free2) {
-        if (free1 >= length) serverId = 1;
-        else if (free2 >= length) serverId = 2;
-        else throw new Error('空间不足，无法继续上传');
-      } else {
-        if (free2 >= length) serverId = 2;
-        else if (free1 >= length) serverId = 1;
-        else throw new Error('空间不足，无法继续上传');
-      }
-      if (serverId === 1) free1 -= length; else free2 -= length;
+      let serverId = null;
+      CONFIG.servers.forEach(function (srv) {
+        const free = freeByServer[srv.id] || 0;
+        if (free >= length && (serverId === null || free > (freeByServer[serverId] || 0))) serverId = srv.id;
+      });
+      if (serverId === null) throw new Error('空间不足，无法继续上传');
+      freeByServer[serverId] -= length;
       plan.push({ index: i, serverId: serverId, start: start, end: end, path: partPath(id, i), n: length });
     }
     let uploadedBefore = 0;
