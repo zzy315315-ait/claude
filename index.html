@@ -582,6 +582,7 @@ html[data-density="spacious"] .settings-body { gap: 18px; }
 .set-iconbtn svg { width: 17px; height: 17px; }
 .set-close-mobile { display: none; }
 .settings-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 14px; padding: 18px 26px 24px; }
+.settings-body > * { flex: 0 0 auto; }
 .settings-foot { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 11px 26px calc(11px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 .settings-foot-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .settings-foot-note { color: var(--ink-3); font-size: 11px; line-height: 1.55; }
@@ -4311,7 +4312,7 @@ function renderSecurityCategory() {
   html += setCard('shield', '安全偏好', '这些偏好会同步到你的账号，由登录与安全模块读取后生效。', prefBody, '');
   html += renderRecycleSection();
   html += renderVaultSection();
-  const devBody = setRow('当前设备', '本浏览器 · ' + esc(state.email || p.username || '') + ' · 当前会话', '<button class="set-btn sm" type="button" data-action="logout">退出当前登录</button>', { tag: 'live' }) + setRow('登录设备列表', '查看所有已登录设备并单独下线；需要后端会话设备管理能力。', '<span class="set-tag soon">即将上线</span>', { tag: 'soon' }) + setRow('退出所有设备', '一键让其他设备上的登录失效；当前仅支持退出本机。', '<button class="set-btn sm" type="button" disabled>退出所有设备（即将上线）</button>', { tag: 'soon' }) + setRow('账号被盗申诉', '发现异常登录或账号被盗时，可联系管理员冻结账号并核查日志。', '<span class="set-tag soon">入口即将上线</span>', { tag: 'soon' });
+  const devBody = setRow('当前设备', '本浏览器 · ' + esc(state.email || p.username || '') + ' · 当前会话', '<button class="set-btn sm" type="button" data-action="logout">退出当前登录</button>', { tag: 'live' }) + setRow('登录设备列表', '查看所有已登录设备并单独下线；需要后端会话设备管理能力。', '<span class="set-tag soon">即将上线</span>', { tag: 'soon' }) + setRow('退出所有设备', '一键让其他设备上的登录失效；当前仅支持退出本机。', '<button class="set-btn sm" type="button" disabled>退出所有设备（即将上线）</button>', { tag: 'soon' }) + setRow('账号被盗申诉', '发现异常登录或账号被盗时，可联系管理员冻结账号并核查日志。', '<span class="set-tag soon">入口即将上线</span>', { tag: 'soon' }) + setRow('注销账号', '账号注销需要身份核验与冷静期；入口即将上线，如需注销请联系管理员。', '<span class="set-tag soon">即将上线</span>', { tag: 'soon' });
   html += setCard('privacy', '登录设备与账号保护', '账号封禁状态会显示在页面顶部；设备管理入口将在后续版本开放。', devBody, '');
   return html;
 }
@@ -4462,7 +4463,7 @@ function renderDisplayCategory() {
   html += '<div class="set-preview"><div class="set-preview-head"><span>实时预览</span><span>字体 / 密度 / 主题随上方选择即时变化</span></div><div class="set-preview-row"><span class="set-preview-kind">PDF</span><span class="set-preview-name">示例文件 · 课程资料整理.pdf</span><span class="set-preview-meta">2.4 MB</span></div><div class="set-preview-row"><span class="set-preview-kind">DOC</span><span class="set-preview-name">小组作业说明.docx</span><span class="set-preview-meta">86 KB</span></div></div>';
   html += setCard('display', '外观与主题', '选择浅色、深色或跟随系统；深色模式开关与主题联动。', setSegRow('display.theme', '主题模式', '浅色 / 深色 / 跟随系统。', [['light', '浅色'], ['dark', '深色'], ['system', '跟随系统']], { tag: 'live' }) + setToggleRow('display.dark', '深色模式', '当前外观实际是否为深色；切换会同时更新主题模式。', { tag: 'live' }), '');
   html += setCard('logs', '字体与布局', '字体大小、列表密度与手机端布局。', setSegRow('display.font_size', '字体大小', '全局文字大小：小 / 中 / 大。', [['small', '小'], ['medium', '中'], ['large', '大']], { tag: 'live' }) + setSegRow('display.density', '列表密度', '文件与设置列表的行距：紧凑 / 舒适 / 宽松。', [['compact', '紧凑'], ['comfortable', '舒适'], ['spacious', '宽松']], { tag: 'live' }) + setSegRow('display.mobile_layout', '手机端布局偏好', 'auto = 跟随响应式；list = 列表；grid = 双列卡片（仅影响手机宽度下的文件列表）。', [['auto', '自动'], ['list', '列表'], ['grid', '双列卡片']], { tag: 'live' }) + setSegRow('display.language', '语言', '简体中文 / English；英文界面文案翻译尚未完成，当前切换会保存偏好并更新页面语言标记。', [['zh-CN', '简体中文'], ['en', 'English']], { tag: 'pref' }), '');
-  html += setCard('sparkle', '客户端功能', '以下为 Windows 客户端能力。客户端暂未上线，开关只会保存到你的账号，当前网页端不会执行。', setToggleRow('client.autostart', '开机自启', '打开电脑后自动启动小飞棍网盘客户端。', { tag: 'client' }) + setToggleRow('client.context_menu', '右键菜单', '在资源管理器右键菜单中加入上传/同步入口。', { tag: 'client' }) + setToggleRow('client.mount', '云盘挂载', '把云盘挂载为本地磁盘；默认关闭。', { tag: 'client' }) + setToggleRow('client.plugins', '插件系统', '允许安装与管理客户端插件。', { tag: 'client' }), setTag('soon'));
+  html += setCard('sparkle', '客户端功能（客户端暂未做）', '以下为 Windows 客户端能力；开关只会保存到你的账号，当前网页端不会执行，待客户端上线后读取。', setToggleRow('client.autostart', '开机自启', '打开电脑后自动启动小飞棍网盘客户端。', { tag: 'client' }) + setToggleRow('client.context_menu', '右键菜单', '在资源管理器右键菜单中加入上传/同步入口。', { tag: 'client' }) + setToggleRow('client.mount', '云盘挂载', '把云盘挂载为本地磁盘；默认关闭。', { tag: 'client' }) + setToggleRow('client.plugins', '插件系统', '允许安装与管理客户端插件。', { tag: 'client' }), setTag('soon'));
   return html;
 }
 function renderSettingsCategory(catId) {
@@ -4515,6 +4516,8 @@ function renderSettings(preserveScroll) {
   if (!root) return;
   const oldBody = byId('settingsBody');
   const scrollTop = oldBody ? oldBody.scrollTop : 0;
+  const oldNav = root.querySelector('.settings-nav');
+  const navScroll = oldNav ? oldNav.scrollLeft : 0;
   const active = document.activeElement;
   let restore = null;
   if (active && root.contains(active) && active.getAttribute) {
@@ -4527,6 +4530,8 @@ function renderSettings(preserveScroll) {
   root.innerHTML = settingsShellHtml();
   const newBody = byId('settingsBody');
   if (preserveScroll && newBody) newBody.scrollTop = scrollTop;
+  const newNav = root.querySelector('.settings-nav');
+  if (newNav && navScroll) newNav.scrollLeft = navScroll;
   if (restore) {
     let node = null;
     if (restore.type === 'id') node = byId(restore.value);
@@ -4649,6 +4654,17 @@ function closeSettings(quiet) {
 function focusSettingsTab(cat) {
   const node = byId('settingsTab-' + cat);
   if (node && node.focus) { try { node.focus({ preventScroll: true }); } catch (err) {} }
+  ensureActiveTabVisible();
+}
+function ensureActiveTabVisible() {
+  const nav = document.querySelector('.settings-nav');
+  const tab = byId('settingsTab-' + state.settingsCat);
+  if (!nav || !tab) return;
+  if (nav.scrollWidth <= nav.clientWidth + 2) return;
+  const navRect = nav.getBoundingClientRect();
+  const tabRect = tab.getBoundingClientRect();
+  if (tabRect.left < navRect.left) nav.scrollLeft -= (navRect.left - tabRect.left) + 14;
+  else if (tabRect.right > navRect.right) nav.scrollLeft += (tabRect.right - navRect.right) + 14;
 }
 async function switchSettingsCat(cat) {
   if (!state.settingsOpen || !SETTINGS_CATS.some(function (c) { return c.id === cat; })) return;
