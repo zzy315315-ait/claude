@@ -2107,7 +2107,7 @@ function openShare(file) {
     const btn = byId('shareSubmit'); btn.disabled = true; btn.textContent = '生成中…';
     try {
       const created = await rpc('create_share', { p_file_id: file.id, p_code: code || null, p_expires_hours: hours });
-      const link = shareBase.replace(/\/+$/, '') + '/' + created.token;
+      const link = (shareBase === CONFIG.shareOrigin ? shareBase.replace(/\/+$/, '') + '/' : shareBase.replace(/\/+$/, '') + '/?s=') + created.token;
       const message = '我用【小飞棍网盘】给你分享了一个文件，点击下方链接即可查看\n' + link;
       const result = '<div class="share-link">' + esc(link) + '</div>'
         + (code ? '<div class="share-code">' + esc(code) + '</div><p class="hint">提取码只在这里显示一次，请单独告诉对方。</p>' : '<p class="hint">这个分享没有提取码，对方打开链接即可下载。</p>')
