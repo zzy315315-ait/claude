@@ -618,7 +618,7 @@ const ACTION_LABELS = {
   download: '下载文件', create_folder: '新建文件夹', rename_folder: '重命名文件夹', delete_folder: '删除文件夹',
   create_share: '创建分享', revoke_share: '撤销分享', share_download: '分享下载', share_code_fail: '提取码错误',
   friend_request: '好友申请', friend_accept: '通过好友申请', friend_reject: '拒绝好友申请', friend_remove: '删除好友',
-  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户'
+  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户', otp_login: '一次性密码登录', otp_login_fail: '一次性密码登录失败'
 };
 const state = {
   token: null, refreshToken: null, expiresAt: 0, userId: null, profile: null,
@@ -1334,25 +1334,21 @@ function openOTPLoginModal() {
     if (!account || !code) { err.textContent = '请输入账号和一次性密码'; err.hidden = false; return; }
     const btn = byId('otpLoginSubmit'); btn.disabled = true; btn.textContent = '登录中…';
     try {
-      const res = await fetch('/api/otp-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ account: account, code: code }) });
-      let data = null; try { data = await res.json(); } catch (e) {}
-      if (res.ok && data && data.access_token) {
-        applyAuth({ access_token: data.access_token, refresh_token: data.refresh_token, expires_in: data.expires_in, user: data.user });
-        await hydrateAuthUser();
-        const profile = await fetchProfile(state.userId);
-        if (!profile) throw new Error('账号资料不存在');
-        if (profile.blocked) { clearAuth(); throw new Error('账号已被封禁'); }
-        state.profile = profile;
-        await rpc('session_start', {});
-        state.superadminVerified = false;
-        closeModal();
-        toast(welcomeText(profile), 'success');
-        await enterApp();
-        if (profile.role === 'superadmin') open2FAVerifyModal();
-        return;
-      }
-      if (!res.ok || !data || !data.action_link) throw new Error((data && (data.error || data.message)) || '一次性密码登录失败');
-      window.location.href = data.action_link;
+      const data = await rpc('otp_login', { p_account: account, p_code: code }, true);
+      if (!data || !data.access_token) throw new Error('一次性密码登录失败');
+      applyAuth({ access_token: data.access_token, refresh_token: data.refresh_token, expires_in: data.expires_in, user: data.user });
+      await hydrateAuthUser();
+      const profile = await fetchProfile(state.userId);
+      if (!profile) throw new Error('账号资料不存在');
+      if (profile.blocked) { clearAuth(); throw new Error('账号已被封禁'); }
+      state.profile = profile;
+      const started = await rpc('session_start', {});
+      if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
+      state.superadminVerified = false;
+      closeModal();
+      toast(welcomeText(profile), 'success');
+      await enterApp();
+      if (profile.role === 'superadmin') open2FAVerifyModal();
     } catch (e) {
       err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '登录';
     }
