@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2eee5">
+<title>保险箱与隐藏 · 小飞棍网盘</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{--paper:#f2eee5;--surface:#faf8f2;--surface-2:#f4efe4;--ink:#181712;--ink-2:#5d574c;--ink-3:#857e70;--line:#d8d0c1;--line-2:#bfb6a5;--accent:#cf4a23;--accent-2:#a63a1a;--danger:#b3261e;--leaf:#2f6b4f;--shadow:8px 8px 0 rgba(24,23,18,.08);--font:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;--disp:"Bahnschrift","DIN Alternate","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;min-height:100vh;background:radial-gradient(900px 420px at 90% -10%,rgba(207,74,35,.10),transparent 60%),var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(242,238,229,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:17px}.mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.brand small{font-family:var(--font);font-size:10px;letter-spacing:.16em;color:var(--ink-3);display:block;font-weight:600}.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:13px;font-weight:700;white-space:nowrap;transition:.15s}
+.btn:hover:not(:disabled){border-color:var(--ink);transform:translateY(-1px)}.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}.btn.ghost{background:transparent}.btn.sm{min-height:34px;padding:0 11px;font-size:12px}.btn.dghost{color:var(--danger);border-color:rgba(179,38,30,.35);background:transparent}
+main{max-width:1080px;margin:0 auto;padding:26px 20px 70px}.eyebrow{font-family:var(--disp);font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:6px}
+h1{font-family:var(--disp);font-size:clamp(28px,4vw,40px);margin:0 0 6px;line-height:1.1}.sub{color:var(--ink-2);font-size:13.5px;margin:0 0 18px;max-width:680px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);margin-bottom:16px;flex-wrap:wrap}
+.tab{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink-2)}.tab.active{background:var(--ink);color:var(--paper)}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.pad{padding:18px 20px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:180px;flex:1 1 220px}.field label{font-size:12px;font-weight:700;color:var(--ink-2)}.field input,.field select{height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);outline:none;width:100%}.field input:focus,.field select:focus{border-color:var(--accent)}
+.hint{font-size:12px;color:var(--ink-3);line-height:1.7}.banner{display:flex;gap:9px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2);margin-bottom:14px}.banner.warn{background:rgba(154,91,22,.12);border-color:rgba(154,91,22,.3)}.banner.leaf{background:rgba(47,107,79,.11);border-color:rgba(47,107,79,.28)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:13px 15px;min-width:0}.stat b{display:block;font-family:var(--disp);font-size:22px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stat span{font-size:11px;color:var(--ink-3)}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}.item:first-child{border-top:0}.ic{width:40px;height:40px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}.iname{font-weight:800;font-size:13.5px;overflow-wrap:anywhere}.imeta{font-size:11.5px;color:var(--ink-3);margin-top:2px}.iacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{text-align:center;padding:40px 18px;color:var(--ink-3);font-size:13px}.empty b{display:block;font-family:var(--disp);font-size:18px;color:var(--ink);margin-bottom:5px}
+.err{color:var(--danger);font-size:12.5px;margin:6px 0 0;min-height:18px}.ok{color:var(--leaf)}.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,520px);pointer-events:none}.toast{padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:100%;text-align:center}.toast.err{background:var(--danger);color:#fff}
+.checks{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.checks label{display:flex;gap:9px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}.checks label:last-child{border-bottom:0}.checks input{width:17px;height:17px;accent-color:var(--accent)}
+.login{max-width:440px;margin:50px auto;text-align:center;padding:32px 26px}.login h2{font-family:var(--disp);font-size:24px;margin:0 0 8px}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 30px;color:var(--ink-3);font-size:11.5px}
+@media(max-width:700px){.tb{padding:10px 12px}main{padding:18px 12px 60px}.pad{padding:14px}.item{grid-template-columns:36px minmax(0,1fr);padding:12px}.item .iacts{grid-column:1/-1;justify-content:flex-start}.iacts .btn{min-height:40px}.stats{grid-template-columns:1fr 1fr}.btn{min-height:44px}.field input,.field select{min-height:44px;font-size:16px}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="tb">
+  <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M6 24 21 9" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="25" cy="8" r="2.6" fill="#cf4a23"/></svg></span><span>小飞棍网盘<small>VAULT &amp; HIDDEN</small></span></a>
+  <span class="sp"></span>
+  <a class="btn ghost sm" href="/">返回网盘</a><a class="btn ghost sm" href="explorer.html">文件管理</a><span id="who"></span>
+</div></header>
+<main>
+  <div class="eyebrow">PRIVATE SPACE</div><h1>保险箱与隐藏</h1>
+  <p class="sub">保险箱里的文件只有你自己能看到：内容物理移入独立保险箱表，超级管理员与管理员都看不到。保险箱与“我的隐藏”各自独立密码，离开页面会自动锁定。</p>
+  <div class="tabs"><button class="tab active" id="tabVault" type="button">私密保险箱</button><button class="tab" id="tabHidden" type="button">我的隐藏</button></div>
+  <div id="content"><div class="panel"><div class="empty">正在读取保险箱状态…</div></div></div>
+</main>
+<footer>小飞棍网盘 · 保险箱与隐藏 · 保险箱文件不计入云盘配额；删除操作进入清理队列，由后台清理任务删除存储分片。</footer>
+<div class="toasts" id="toasts"></div>
+<script src="session-crypto.js"></script>
+<script>
+'use strict';
+const DB='https://fceicwfgfbrltibexjkm.supabase.co', PUB='sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu';
+const SERVERS={1:{u:'https://ekfntkpjqzmkibdimtru.supabase.co',k:'sb_publishable_Z3wpxD9ZRbXm9-gPPQOGZg_KKhr_yIs'},2:{u:DB,k:'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu'},3:{u:'https://jegvjzzqgagslyjvsamk.supabase.co',k:'sb_publishable_gQozU5abMramuq6RsyIMhQ_F2aIm0VZ'},4:{u:'https://gybbigwkguxbodtcmrum.supabase.co',k:'sb_publishable_jz09zmrqj4H2jO35rXHtDA_RWHF09ix'},5:{u:'https://tnjnbxqmnjkarbgwuamb.supabase.co',k:'sb_publishable_2DrK_jiBWdP8REINqxRGRA_MF1qRmZx'},6:{u:'https://qrduwnknzvlgofdffgpz.supabase.co',k:'sb_publishable_A2Eflr3PmFWbHWlAR2mqrw_L0PkmINj'}};
+const S={token:null,refresh:null,exp:0,me:null,tokenVault:null,vaultExp:0,vaultStatus:null,vaultFiles:[],vaultLevel:null,myFiles:[],hiddenToken:null,hiddenFiles:[],hiddenFilesAll:[],tab:'vault',busy:false};
+const $=id=>document.getElementById(id);
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+function fmt(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+function when(s){if(!s)return '—';const d=new Date(s);if(isNaN(d))return '—';const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function toast(m,t){const b=$('toasts');const e=document.createElement('div');e.className='toast'+(t==='err'?' err':'');e.textContent=m;b.appendChild(e);setTimeout(()=>e.remove(),3600);}
+function msg(e){return (e&&(e.message||e.error))||'操作失败';}
+const ERR={bad_password:'主密码错误，请重试',locked:'尝试次数过多，已暂时锁定，请稍后再试',bad_old_password:'旧密码错误',not_set:'尚未设置密码',need_second_password:'请输入第二密码',bad_second_password:'第二密码错误',second_locked:'第二密码错误次数过多，已暂时锁定',bad_current_second:'当前第二密码错误',bad_new_second:'新第二密码不符合要求',weak_password:'密码需为 6-64 位',password_mismatch:'两次输入的密码不一致',need_password:'请输入密码'};
+function errText(e){if(e&&e.ok===false&&e.error)return ERR[e.error]||('操作失败（'+e.error+'）');return msg(e);}
+async function storeAuth(d){if(!d||!d.access_token)return false;S.token=d.access_token;if(d.refresh_token)S.refresh=d.refresh_token;S.exp=Date.now()+(Number(d.expires_in)||3600)*1000;if(d.user&&d.user.id)S.uid=d.user.id;if(window.XFGSession)await XFGSession.write({access_token:S.token,refresh_token:S.refresh,expires_at:S.exp,user_id:S.uid,email:d.user&&d.user.email});return true;}
+async function refresh(){if(!S.refresh)return false;try{const r=await fetch(DB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh})});if(!r.ok)return false;return await storeAuth(await r.json());}catch(e){return false;}}
+async function rpc(name,args){const call=async()=>{if(S.token&&Date.now()>S.exp-60000)await refresh();return fetch(DB+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:PUB,Authorization:'Bearer '+(S.token||PUB),'Content-Type':'application/json'},body:JSON.stringify(args||{})});};let r=await call();if(r.status===401&&S.token){if(await refresh())r=await call();else{logout();throw new Error('登录已过期，请重新登录');}}let b=null;try{const t=await r.text();b=t?JSON.parse(t):null;}catch(e){}if(!r.ok){const e=new Error((b&&(b.message||b.error_description||b.msg))||('请求失败 HTTP '+r.status));e.status=r.status;throw e;}return b;}
+async function rest(path){if(S.token&&Date.now()>S.exp-60000)await refresh();const r=await fetch(DB+path,{headers:{apikey:PUB,Authorization:'Bearer '+(S.token||PUB),Accept:'application/json'},cache:'no-store'});let b=null;try{const t=await r.text();b=t?JSON.parse(t):null;}catch(e){}if(!r.ok)throw new Error((b&&(b.message||b.error))||('请求失败 HTTP '+r.status));return b;}
+function logout(){S.token=null;S.me=null;S.tokenVault=null;S.hiddenToken=null;try{if(window.XFGSession)XFGSession.clear();else sessionStorage.removeItem('xfg_session_v1');}catch(e){}renderLogin();}
+function renderLogin(note){$('who').innerHTML='';$('content').innerHTML='<div class="panel login"><h2>请先登录</h2><p class="sub" style="margin:0 auto 16px">'+esc(note||'保险箱与隐藏属于你的账号，登录后即可使用。')+'</p><a class="btn accent" href="/">前往网盘登录</a></div>';}
+async function readSession(){if(window.XFGSession){try{return await XFGSession.read();}catch(e){}}try{return JSON.parse(sessionStorage.getItem('xfg_session_v1')||'null');}catch(e){return null;}}
+async function boot(){
+  if(location.hash==='#hidden')S.tab='hidden';
+  const sess=await readSession();
+  if(!sess||!sess.access_token){renderLogin();return;}
+  S.token=sess.access_token;S.refresh=sess.refresh_token||null;S.exp=Number(sess.expires_at)||0;S.uid=sess.user_id||null;
+  try{
+    let rows=await rest('/rest/v1/profiles?select=id,uid,username,nickname,account_name,avatar_url,role&id=eq.'+encodeURIComponent(S.uid));
+    S.me=Array.isArray(rows)&&rows[0]?rows[0]:null;if(!S.me)throw new Error('账号资料不存在');
+    $('who').innerHTML='<span class="btn ghost sm" style="cursor:default">'+esc(S.me.nickname||S.me.username)+' · UID '+esc(S.me.uid)+'</span>';
+  }catch(e){renderLogin(e.message||'读取账号失败');return;}
+  await showTab(S.tab);
+}
+$('tabVault').onclick=()=>showTab('vault');$('tabHidden').onclick=()=>showTab('hidden');
+async function showTab(t){S.tab=t;if(t==='vault'){await loadVault();}else{await loadHidden();}}
+/* ================= 保险箱 ================= */
+async function loadVault(){S.vaultStatus=null;renderVault('正在读取保险箱状态…');try{const st=await rpc('vault_status',{});S.vaultStatus=st;if(S.tokenVault&&S.vaultExp&&Date.now()>S.vaultExp){S.tokenVault=null;}if(S.tokenVault){await loadVaultFiles();return;}renderVault();}catch(e){renderVault('',e);}}
+async function loadVaultFiles(){try{const r=await rpc('vault_list',{p_token:S.tokenVault});if(r&&r.ok===false)throw r;S.vaultFiles=r.files||[];S.vaultLevel=r.level||null;S.vaultExp=new Date(r.session_expires_at||0).getTime()||S.vaultExp;S.vaultStatus=Object.assign({},S.vaultStatus||{},{file_count:r.total||S.vaultFiles.length,total_bytes:r.total_bytes||0,twofa_mode:r.twofa_mode||(S.vaultStatus&&S.vaultStatus.twofa_mode)});renderVault();}catch(e){S.tokenVault=null;renderVault('',e);}}
+function renderVault(note,err){const st=S.vaultStatus||{};let h='';
+  if(note){$('content').innerHTML='<div class="panel"><div class="empty">'+esc(note)+'</div></div>';return;}
+  if(err){h+='<div class="banner warn">'+esc(errText(err))+'</div>';}
+  if(!st.has_password){
+    h+='<div class="panel pad"><div class="eyebrow">FIRST TIME</div><h2 style="font-family:var(--disp);margin:0 0 8px">设置保险箱主密码</h2><p class="hint" style="margin-bottom:12px">保险箱首次使用需设置主密码（6-64 位）。之后可再开启“第二密码”双重认证。主密码不会以明文保存，忘记后无法找回。</p><form id="setupVault"><div class="row"><div class="field"><label for="vp1">主密码</label><input id="vp1" type="password" autocomplete="new-password" minlength="6" maxlength="64" required></div><div class="field"><label for="vp2">确认主密码</label><input id="vp2" type="password" autocomplete="new-password" minlength="6" maxlength="64" required></div></div><p class="err" id="vErr"></p><div class="row"><button class="btn accent" type="submit">创建保险箱</button></div></form></div>';
+  } else if(!S.tokenVault){
+    const both=st.twofa_mode==='both';
+    h+='<div class="panel pad"><div class="eyebrow">LOCKED</div><h2 style="font-family:var(--disp);margin:0 0 8px">解锁保险箱</h2><p class="hint" style="margin-bottom:12px">'+(both?'当前已开启双重认证：需要同时输入主密码和第二密码。':'输入主密码进入保险箱；会话 30 分钟后自动锁定。')+'</p><form id="unlockVault"><div class="row"><div class="field"><label for="up1">主密码</label><input id="up1" type="password" autocomplete="current-password" required></div>'+(both?'<div class="field"><label for="up2">第二密码</label><input id="up2" type="password" autocomplete="off" required></div>':'')+'</div><p class="err" id="vErr"></p><div class="row"><button class="btn accent" type="submit">解锁</button></div></form></div>';
+  } else {
+    h+='<div class="banner leaf">已解锁'+(S.vaultLevel==='both'?'（双重认证会话）':'')+'，文件仅你可见；超管与管理员均无法查看保险箱内容。</div>';
+    h+='<div class="stats"><div class="stat"><b>'+esc(st.file_count||S.vaultFiles.length||0)+'</b><span>保险箱文件数</span></div><div class="stat"><b>'+esc(fmt(st.total_bytes||0))+'</b><span>保险箱占用（不计云盘配额）</span></div><div class="stat"><b>'+esc(st.twofa_mode==='both'?'双密码进入':st.twofa_mode==='sensitive'?'敏感操作双密码':'关闭')+'</b><span>双重认证模式</span></div></div>';
+    h+='<div class="panel"><div class="pad row"><strong style="font-size:14px">保险箱文件</strong><span class="sp"></span><button class="btn sm" id="vShowAdd" type="button">＋ 移入文件</button><button class="btn sm ghost" id="vRefresh" type="button">刷新</button><button class="btn sm ghost" id="vLock" type="button">锁定</button></div><div id="vAddBox" hidden></div><div id="vList">';
+    if(!S.vaultFiles.length)h+='<div class="empty"><b>保险箱还是空的</b>从“我的云盘”选择文件移入，只有你能看到它们。</div>';
+    else h+=S.vaultFiles.map(f=>'<div class="item"><span class="ic">🔒</span><div><div class="iname">'+esc(f.name)+'</div><div class="imeta">'+esc(fmt(f.size))+' · 移入于 '+esc(when(f.moved_in_at))+'</div></div><div class="iacts"><button class="btn sm" data-vdown="'+esc(f.id)+'" type="button">下载</button><button class="btn sm" data-vout="'+esc(f.id)+'" type="button">移出</button><button class="btn sm dghost" data-vdel="'+esc(f.id)+'" type="button">删除</button></div></div>').join('');
+    h+='</div></div>';
+    h+='<div class="panel pad"><div class="row" style="margin-bottom:8px"><strong style="font-size:14px">安全设置</strong></div><form id="twofaForm"><div class="row"><div class="field"><label for="tfMode">双重认证模式</label><select id="tfMode"><option value="off"'+(st.twofa_mode==='off'?' selected':'')+'>关闭</option><option value="sensitive"'+(st.twofa_mode==='sensitive'?' selected':'')+'>敏感操作（移入/移出/删除时输入第二密码）</option><option value="both"'+(st.twofa_mode==='both'?' selected':'')+'>进入时双密码（同时输入主密码+第二密码）</option></select></div><div class="field"><label for="tfSecond">第二密码（首次开启需填写，6-64 位；修改模式时如无变化可留空）</label><input id="tfSecond" type="password" autocomplete="off" minlength="6" maxlength="64" placeholder="设置/修改第二密码"></div></div><p class="err" id="tfErr"></p><div class="row"><button class="btn" type="submit">保存双重认证设置</button></div></form><p class="hint">开启“进入时双密码”后旧会话失效，需要重新解锁。第二密码错误次数过多会锁定。</p></div>';
+  }
+  h+='<p class="hint" style="margin-top:6px">修改主密码/第二密码等高级管理：接口已就绪（vault_change_password / vault_change_second_password），可在后续版界面使用。</p>';
+  $('content').innerHTML=h;bindVault();
+}
+function bindVault(){
+  const sf=$('setupVault');if(sf)sf.onsubmit=async ev=>{ev.preventDefault();if(S.busy)return;const a=$('vp1').value,b=$('vp2').value,er=$('vErr');er.textContent='';if(a.length<6||a.length>64){er.textContent='密码需为 6-64 位';return;}if(a!==b){er.textContent='两次输入的密码不一致';return;}S.busy=true;try{const r=await rpc('vault_setup_password',{p_password:a});if(r&&r.ok===false)throw r;toast('保险箱已创建');S.busy=false;await loadVault();}catch(e){S.busy=false;er.textContent=errText(e);} };
+  const uf=$('unlockVault');if(uf)uf.onsubmit=async ev=>{ev.preventDefault();if(S.busy)return;const a=$('up1').value,b=$('up2')?$('up2').value:null,er=$('vErr');er.textContent='';S.busy=true;try{const r=await rpc('vault_unlock',{p_password:a,p_second_password:b});if(r&&r.ok===false)throw r;S.tokenVault=r.token;S.vaultExp=new Date(r.expires_at||0).getTime()||(Date.now()+30*60000);S.vaultLevel=r.level||null;S.busy=false;await loadVaultFiles();}catch(e){S.busy=false;er.textContent=errText(e);} };
+  const rl=$('vRefresh');if(rl)rl.onclick=()=>loadVaultFiles();
+  const lk=$('vLock');if(lk)lk.onclick=async()=>{try{if(S.tokenVault)await rpc('vault_lock',{p_token:S.tokenVault});}catch(e){}S.tokenVault=null;renderVault();};
+  const sa=$('vShowAdd');if(sa)sa.onclick=()=>toggleVaultAdd();
+  const tf=$('twofaForm');if(tf)tf.onsubmit=async ev=>{ev.preventDefault();const er=$('tfErr');er.textContent='';const mode=$('tfMode').value,sec=$('tfSecond').value.trim();if(mode!=='off'&&sec&&(sec.length<6||sec.length>64)){er.textContent='第二密码需为 6-64 位';return;}if(mode!=='off'&&!sec&&!S.vaultStatus.has_second_password){er.textContent='首次开启请先设置第二密码（6-64 位）';return;}S.busy=true;try{const r=await rpc('vault_set_twofa',{p_token:S.tokenVault,p_mode:mode,p_second_password:sec||null});if(r&&r.ok===false)throw r;toast('双重认证设置已保存');S.busy=false;if(r.reauthenticate){S.tokenVault=null;renderVault();toast('请重新解锁保险箱','ok');}else{await loadVaultFiles();}}catch(e){S.busy=false;er.textContent=errText(e);} };
+}
+async function toggleVaultAdd(){const box=$('vAddBox');if(!box)return;if(!box.hidden){box.hidden=true;return;}box.hidden=false;box.innerHTML='<div class="pad"><div class="empty">正在读取我的云盘文件…</div></div>';try{const rows=await rest('/rest/v1/cloud_files?select=id,name,size,mime,parts&owner_id=eq.'+encodeURIComponent(S.me.id)+'&deleted_at=is.null&hidden=eq.false&owner_hidden_at=is.null&order=created_at.desc&limit=300');S.myFiles=Array.isArray(rows)?rows:[];if(!S.myFiles.length){box.innerHTML='<div class="pad"><div class="empty">你的云盘里没有可移入的文件。</div></div>';return;}box.innerHTML='<div class="pad"><div class="row" style="margin-bottom:8px"><strong style="font-size:13px">选择要移入保险箱的文件</strong><span class="sp"></span><button class="btn sm accent" id="vAddGo" type="button">移入所选</button><button class="btn sm ghost" id="vAddCancel" type="button">取消</button></div><div class="checks">'+S.myFiles.map(f=>'<label><input type="checkbox" value="'+esc(f.id)+'"><span>'+esc(f.name)+' <span class="imeta">'+esc(fmt(f.size))+'</span></span></label>').join('')+'</div><p class="hint">移入后文件从云盘与普通回收站列表消失，原分享会失效；超管与管理员都看不到。移出可回到云盘根目录或所选文件夹。</p></div>';$('vAddCancel').onclick=()=>{box.hidden=true;};$('vAddGo').onclick=moveInSelected;}catch(e){box.innerHTML='<div class="pad"><div class="empty">'+esc(errText(e))+'</div></div>';}}
+async function askSecond(){if((S.vaultStatus&&S.vaultStatus.twofa_mode)!=='sensitive'||S.vaultLevel==='both')return null;const p=prompt('当前为敏感操作双重认证：请输入保险箱第二密码');if(p===null)throw new Error('已取消');return p;}
+async function moveInSelected(){const ids=Array.from(document.querySelectorAll('#vAddBox input:checked')).map(x=>x.value);if(!ids.length){toast('请先勾选文件','err');return;}if(S.busy)return;S.busy=true;try{const sec=await askSecond();let ok=0,fail=[];for(const id of ids){try{const r=await rpc('vault_move_in',{p_token:S.tokenVault,p_file_id:id,p_second_password:sec});if(r&&r.ok===false)throw r;ok++;}catch(e){fail.push(errText(e));}}S.busy=false;toast('已移入 '+ok+' 个文件'+(fail.length?'，失败 '+fail.length+' 个：'+fail[0]:''),fail.length?'err':'ok');await loadVaultFiles();}catch(e){S.busy=false;toast(errText(e),'err');}}
+async function vaultMoveOut(id){
+  let files=[];try{files=await rest('/rest/v1/folders?select=id,name,parent_id&owner_id=eq.'+encodeURIComponent(S.me.id)+'&deleted_at=is.null&order=name.asc')||[];}catch(e){}
+  const names=(files||[]).map(function(f){return f.name;}).join('、')||'暂无文件夹';
+  const pick=prompt('移出到：留空=云盘根目录；或输入文件夹名称（可选：'+names+'）','');
+  if(pick===null)return;let folderId=null;
+  if(pick.trim()){const m=(files||[]).find(function(f){return f.name===pick.trim();});if(!m){toast('未找到该文件夹','err');return;}folderId=m.id;}
+  try{const sec=await askSecond();const r=await rpc('vault_move_out',{p_token:S.tokenVault,p_file_id:id,p_folder_id:folderId,p_second_password:sec});if(r&&r.ok===false)throw r;toast('已移出到我的云盘');await loadVaultFiles();}catch(e){toast(errText(e),'err');}
+}
+async function vaultDelete(id){const f=S.vaultFiles.find(x=>x.id===id);if(!confirm('确定从保险箱删除「'+((f&&f.name)||'文件')+'」？\n删除会进入清理队列，后台清理任务将删除存储分片，无法恢复。'))return;try{const sec=await askSecond();const r=await rpc('vault_delete',{p_token:S.tokenVault,p_file_id:id,p_second_password:sec});if(r&&r.ok===false)throw r;toast('已加入清理队列');await loadVaultFiles();}catch(e){toast(errText(e),'err');}}
+function partsUrls(parts){return (parts||[]).map(p=>{const s=SERVERS[p.s]||SERVERS[2];return s.u+'/storage/v1/object/public/public-uploads/'+String(p.p).split('/').map(encodeURIComponent).join('/')+'?apikey='+encodeURIComponent(s.k);});}
+async function downloadParts(name,size,parts){try{toast('正在下载…');const urls=partsUrls(parts);const blobs=[];for(const u of urls){const r=await fetch(u);if(!r.ok)throw new Error('分片下载失败 HTTP '+r.status);blobs.push(await r.blob());}const blob=new Blob(blobs,{type:'application/octet-stream'});if(size&&blob.size!==Number(size))throw new Error('合并大小不一致');const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name||'download';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('下载完成');}catch(e){toast(e.message||'下载失败','err');}}
+async function vaultDownload(id){try{const r=await rpc('vault_download',{p_token:S.tokenVault,p_file_id:id});if(r&&r.ok===false)throw r;await downloadParts(r.name,r.size,r.parts);}catch(e){toast(errText(e),'err');}}
+document.addEventListener('click',ev=>{const t=ev.target.closest?ev.target.closest('[data-vdown],[data-vout],[data-vdel]'):null;if(!t)return;if(t.dataset.vdown)vaultDownload(t.dataset.vdown);else if(t.dataset.vout)vaultMoveOut(t.dataset.vout);else if(t.dataset.vdel)vaultDelete(t.dataset.vdel);});
+/* ================= 我的隐藏 ================= */
+async function loadHidden(){S.hiddenToken=null;await renderHidden();}
+function renderHidden(note,err){let h='';if(note){$('content').innerHTML='<div class="panel"><div class="empty">'+esc(note)+'</div></div>';return;}
+  h+='<div class="banner">“我的隐藏”是隐藏文件密码：设置密码后，可在下方把云盘文件加入隐藏，普通云盘列表与其他人看不到；隐藏文件不计入云盘已用空间。'+(err?'<br><span style="color:var(--danger)">'+esc(errText(err))+'</span>':'')+'</div>';
+  if(!S.hiddenToken){
+    h+='<div class="panel pad"><div class="eyebrow">HIDDEN FILES</div><h2 style="font-family:var(--disp);margin:0 0 8px">输入隐藏密码</h2><form id="hVerify"><div class="row"><div class="field"><label for="hpw">隐藏密码（首次设置请直接输入新密码 6-64 位，两次确认）</label><input id="hpw" type="password" autocomplete="off" minlength="6" maxlength="64" required></div><div class="field" id="hpw2wrap"><label for="hpw2">确认新密码（仅首次设置时）</label><input id="hpw2" type="password" autocomplete="off" minlength="6" maxlength="64"></div></div><p class="err" id="hErr"></p><div class="row"><button class="btn accent" type="submit">进入我的隐藏</button><span class="hint">首次使用会先设置隐藏密码；已设置则验证进入。</span></div></form></div>';
+  } else {
+    h+='<div class="panel"><div class="pad row"><strong style="font-size:14px">我的隐藏文件</strong><span class="sp"></span><button class="btn sm" id="hShowAdd" type="button">＋ 隐藏文件</button><button class="btn sm ghost" id="hRefresh" type="button">刷新</button><button class="btn sm ghost" id="hLogout" type="button">离开</button></div><div id="hAddBox" hidden></div><div id="hList">';
+    if(!S.hiddenFiles.length)h+='<div class="empty"><b>还没有隐藏文件</b>点击“隐藏文件”，从云盘选择文件加入隐藏。</div>';
+    else h+=S.hiddenFiles.map(f=>'<div class="item"><span class="ic">🙈</span><div><div class="iname">'+esc(f.name)+'</div><div class="imeta">'+esc(fmt(f.size))+' · 隐藏于 '+esc(when(f.hidden_at))+(f.folder_path?' · '+esc(f.folder_path):'')+'</div></div><div class="iacts"><button class="btn sm" data-hdown="'+esc(f.id)+'" type="button">下载</button><button class="btn sm" data-hunhide="'+esc(f.id)+'" type="button">取消隐藏</button></div></div>').join('');
+    h+='</div></div>';
+  }
+  $('content').innerHTML=h;bindHidden();
+}
+async function hiddenVerify(){const pw=$('hpw').value;if(pw.length<6||pw.length>64){$('hErr').textContent='密码需为 6-64 位';return;}try{let r=await rpc('my_hidden_verify_password',{p_password:pw});if(r&&r.ok===false&&r.error==='not_set'){const p2=$('hpw2').value;if(pw!==p2){$('hErr').textContent='两次输入的密码不一致';return;}const sr=await rpc('my_hidden_set_password',{p_new_password:pw,p_old_password:null});if(sr&&sr.ok===false)throw sr;r=await rpc('my_hidden_verify_password',{p_password:pw});}if(r&&r.ok===false)throw r;S.hiddenToken=r.token;await loadHiddenFiles();}catch(e){$('hErr').textContent=errText(e);}}
+async function loadHiddenFiles(){try{const r=await rpc('my_hidden_list',{p_token:S.hiddenToken});if(r&&r.ok===false)throw r;S.hiddenFiles=r.files||[];renderHidden();}catch(e){S.hiddenToken=null;renderHidden('',e);}}
+function bindHidden(){const v=$('hVerify');if(v)v.onsubmit=ev=>{ev.preventDefault();hiddenVerify();};const rf=$('hRefresh');if(rf)rf.onclick=()=>loadHiddenFiles();const lo=$('hLogout');if(lo)lo.onclick=async()=>{try{if(S.hiddenToken)await rpc('my_hidden_logout',{p_token:S.hiddenToken});}catch(e){}S.hiddenToken=null;renderHidden();};const sa=$('hShowAdd');if(sa)sa.onclick=()=>toggleHiddenAdd();}
+async function toggleHiddenAdd(){const box=$('hAddBox');if(!box)return;if(!box.hidden){box.hidden=true;return;}box.hidden=false;box.innerHTML='<div class="pad"><div class="empty">正在读取我的云盘文件…</div></div>';try{const rows=await rest('/rest/v1/cloud_files?select=id,name,size&owner_id=eq.'+encodeURIComponent(S.me.id)+'&deleted_at=is.null&hidden=eq.false&owner_hidden_at=is.null&order=created_at.desc&limit=300');S.myFiles=Array.isArray(rows)?rows:[];if(!S.myFiles.length){box.innerHTML='<div class="pad"><div class="empty">没有可隐藏的文件。</div></div>';return;}box.innerHTML='<div class="pad"><div class="row" style="margin-bottom:8px"><strong style="font-size:13px">选择要隐藏的文件</strong><span class="sp"></span><button class="btn sm accent" id="hAddGo" type="button">隐藏所选</button><button class="btn sm ghost" id="hAddCancel" type="button">取消</button></div><div class="checks">'+S.myFiles.map(f=>'<label><input type="checkbox" value="'+esc(f.id)+'"><span>'+esc(f.name)+' <span class="imeta">'+esc(fmt(f.size))+'</span></span></label>').join('')+'</div></div>';$('hAddCancel').onclick=()=>{box.hidden=true;};$('hAddGo').onclick=hideSelected;}catch(e){box.innerHTML='<div class="pad"><div class="empty">'+esc(errText(e))+'</div></div>';}}
+async function hideSelected(){const ids=Array.from(document.querySelectorAll('#hAddBox input:checked')).map(x=>x.value);if(!ids.length){toast('请先勾选文件','err');return;}try{const r=await rpc('my_hidden_hide',{p_token:S.hiddenToken,p_file_ids:ids});if(r&&r.ok===false)throw r;toast('已隐藏 '+(r.hidden_count||ids.length)+' 个文件');await loadHiddenFiles();}catch(e){toast(errText(e),'err');}}
+async function unhide(id){try{const r=await rpc('my_hidden_unhide',{p_token:S.hiddenToken,p_file_ids:[id]});if(r&&r.ok===false)throw r;toast('已取消隐藏');await loadHiddenFiles();}catch(e){toast(errText(e),'err');}}
+async function hiddenDownload(id){try{const r=await rpc('my_hidden_download',{p_token:S.hiddenToken,p_file_id:id});if(r&&r.ok===false)throw r;await downloadParts(r.name,r.size,r.parts);}catch(e){toast(errText(e),'err');}}
+document.addEventListener('click',ev=>{const t=ev.target.closest?ev.target.closest('[data-hdown],[data-hunhide]'):null;if(!t)return;if(t.dataset.hdown)hiddenDownload(t.dataset.hdown);else if(t.dataset.hunhide)unhide(t.dataset.hunhide);});
+boot();
+</script>
+</body>
+</html>
