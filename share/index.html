@@ -294,7 +294,8 @@ function saveBlob(blob, filename) {
 function tokenFromLocation() {
   const query = new URLSearchParams(location.search).get('s') || new URLSearchParams(location.search).get('token');
   if (query) return query.trim();
-  const parts = location.pathname.split('/').filter(Boolean);
+  let parts = location.pathname.split('/').filter(Boolean);
+  if (parts.length > 1 && parts[0] === 'share') parts = parts.slice(1);
   if (!parts.length) return '';
   const first = decodeURIComponent(parts[0]);
   if (first === 'index.html' || first === 'index.htm') return '';
