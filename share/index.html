@@ -176,6 +176,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 @media (max-width: 640px) {
   .masthead { padding-top: calc(13px + env(safe-area-inset-top)); }
   .foot { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .btn, .btn-sm { min-height: 44px; }
 }
 </style>
 </head>
@@ -205,7 +206,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
       <p class="hint">同学可以在这里提取文件：把提取码、分享链接或整段分享文案粘贴到下面，会自动识别并打开对应文件。</p>
       <div class="field">
         <label for="landingInput">提取码 / 分享链接 / 分享文案</label>
-        <textarea id="landingInput" rows="3" maxlength="2000" placeholder="例如：提取码 ABCD，或 https://flystick.pages.dev/share/?s=... 或整段分享文案"></textarea>
+        <textarea id="landingInput" rows="3" maxlength="8000" placeholder="例如：提取码 ABCD，或 https://gun-mu.pages.dev/... 或整段分享文案"></textarea>
       </div>
       <p class="error" id="landingError" hidden></p>
       <button class="btn btn-primary btn-wide" type="button" id="landingBtn">识别并打开</button>
@@ -330,7 +331,7 @@ function keyFromLocation() {
   const query = new URLSearchParams(location.search).get('s') || new URLSearchParams(location.search).get('token');
   if (query) return query.trim();
   let parts = location.pathname.split('/').filter(Boolean);
-  if (parts.length > 1 && parts[0] === 'share') parts = parts.slice(1);
+  if (parts.length && parts[0] === 'share') parts = parts.slice(1);
   if (!parts.length) return '';
   const first = decodeURIComponent(parts[0]);
   if (first === 'index.html' || first === 'index.htm') return '';
@@ -459,14 +460,16 @@ function parseShareInput(raw) {
   const text = String(raw || '').trim();
   if (!text) return { error: '请输入提取码、分享链接或分享文案' };
   let code = '';
-  const cm = text.match(/(?:提取码|密码|code)\s*[:：]?\s*([A-Za-z0-9]{4,12})/i);
+  const urlRe = /(?:https?:\/\/)?(?:[A-Za-z0-9-]+\.)*(?:flystick\.pages\.dev|gun-mu\.pages\.dev|guenmu\.pages\.dev|localhost|127\.0\.0\.1)(?::\d+)?\/[^\s，。；;、"'<>]*/gi;
+  const rawUrls = text.match(urlRe) || [];
+  const stripped = rawUrls.reduce(function (acc, u) { return acc.split(u).join(' '); }, text);
+  const cm = stripped.match(/(?:提取码|密码)\s*(?:是|为|[:：])?\s*([A-Za-z0-9]{4,12})/i);
   if (cm) code = cm[1];
-  const urlMatch = text.match(/https?:\/\/[^\s，。；;、"'<>]+/i);
-  if (urlMatch) {
+  for (let i = 0; i < rawUrls.length; i += 1) {
     try {
-      const u = new URL(urlMatch[0]);
+      const normalized = /^https?:\/\//i.test(rawUrls[i]) ? rawUrls[i] : 'https://' + rawUrls[i];
+      const u = new URL(normalized);
       let key = u.searchParams.get('s') || u.searchParams.get('token') || '';
-      if (key) key = decodeURIComponent(key);
       if (!key) {
         const parts = u.pathname.split('/').filter(Boolean);
         if (parts.length) {
@@ -507,6 +510,16 @@ async function submitLanding() {
       if (found && found.ok) {
         state.code = text;
         await openKey(found.key);
+        return;
+      }
+      if (found && found.error === 'locked') {
+        const n = byId('landingError');
+        n.textContent = '尝试次数过多，请等待 10 分钟后再试';
+        n.hidden = false;
+        return;
+      }
+      if (found && (found.error === 'revoked' || found.error === 'expired')) {
+        showStatus(found.error);
         return;
       }
     }
@@ -550,9 +563,10 @@ async function downloadFromParts(file) {
   text.textContent = '提取完成，下载已开始：' + file.name;
 }
 async function downloadFile(file, btn) {
-  if (state.downloading) return;
+  if (state.downloading) { showError('正在提取另一个文件，请稍候…'); return; }
   clearError();
   state.downloading = true;
+  document.querySelectorAll('#fileList [data-share-file]').forEach(function (b) { b.disabled = true; });
   const old = btn.textContent;
   btn.disabled = true;
   btn.textContent = '正在提取…';
@@ -577,7 +591,7 @@ async function downloadFile(file, btn) {
     btn.textContent = old;
   } finally {
     state.downloading = false;
-    btn.disabled = false;
+    document.querySelectorAll('#fileList [data-share-file]').forEach(function (b) { b.disabled = false; });
   }
 }
 async function init() {
