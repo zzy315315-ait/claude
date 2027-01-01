@@ -473,6 +473,19 @@ a { color: var(--accent-2); }
 .field-hint { margin-top: 5px; font-family: var(--font-body); font-size: 0.67rem; line-height: 1.65; }
 .field-err { margin-top: 5px; color: var(--danger); font-size: 0.7rem; line-height: 1.55; overflow-wrap: anywhere; }
 .field-err:empty { display: none; }
+.img-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-top: 8px; }
+.img-upload-btn { min-height: 36px; padding: 7px 11px; border-style: dashed; border-color: var(--line-2); background: var(--paper); font-size: 0.73rem; }
+.img-upload-btn:hover { border-style: solid; border-color: var(--accent); background: var(--accent-wash); color: var(--accent-2); }
+.img-upload-btn svg { width: 14px; height: 14px; }
+.img-clear-btn { border-color: transparent; background: transparent; color: var(--ink-3); }
+.img-clear-btn:hover { border-color: transparent; background: var(--danger-wash); color: var(--danger); }
+.upload-progress { display: flex; align-items: center; gap: 9px; margin-top: 8px; color: var(--ink-3); font-family: var(--font-mono); font-size: 0.62rem; line-height: 1.5; }
+.upload-progress[hidden] { display: none !important; }
+.upload-bar { flex: 1 1 auto; min-width: 70px; height: 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); overflow: hidden; }
+.upload-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.15s ease; }
+.upload-text { flex: 0 0 auto; white-space: nowrap; }
+.upload-progress.done .upload-bar i { background: var(--leaf); }
+.upload-progress.done .upload-text { color: var(--leaf); }
 .form-error { margin-top: 4px; padding: 10px 12px; border: 1px solid var(--danger); border-radius: 8px; background: var(--danger-wash); color: var(--danger); font-size: 0.76rem; line-height: 1.65; overflow-wrap: anywhere; }
 
 /* ---------- notification sheet ---------- */
@@ -661,6 +674,10 @@ a { color: var(--accent-2); }
 }
 @media (max-width: 345px) {
   .brand-name { display: none; }
+}
+@media (max-width: 720px) {
+  .img-actions .btn, .img-actions .link-btn { min-height: 44px; }
+  .img-upload-btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -948,13 +965,37 @@ a { color: var(--accent-2); }
           <div class="field">
             <label for="fAvatar">头像图片链接 <span class="opt">可选</span></label>
             <input class="input" id="fAvatar" type="url" inputmode="url" maxlength="2048" placeholder="https://example.com/avatar.jpg" spellcheck="false" autocomplete="off">
-            <div class="field-hint">仅支持 http(s) 图片地址；留空则恢复默认首字头像。</div>
+            <div class="img-actions">
+              <button type="button" class="btn btn-sm img-upload-btn" id="uploadAvatarBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg>
+                <span>上传本地图片</span>
+              </button>
+              <button type="button" class="link-btn img-clear-btn" id="clearAvatarBtn">恢复默认</button>
+              <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            </div>
+            <div class="upload-progress" id="avatarProgress" role="status" aria-live="polite" hidden>
+              <span class="upload-bar" aria-hidden="true"><i id="avatarProgressBar"></i></span>
+              <span class="upload-text" id="avatarProgressText">准备上传…</span>
+            </div>
+            <div class="field-hint">支持 JPG / PNG / WebP / GIF，单张 ≤10MB；本地自动居中裁成正方形并压缩至 512px（WebP，质量 0.85），上传后需点“保存主页”。也可直接填写 http(s) 图片地址；留空恢复默认首字头像。</div>
             <div class="field-err" id="errAvatar" role="alert"></div>
           </div>
           <div class="field">
             <label for="fBg">主页背景图片链接 <span class="opt">可选</span></label>
             <input class="input" id="fBg" type="url" inputmode="url" maxlength="2048" placeholder="https://example.com/cover.jpg" spellcheck="false" autocomplete="off">
-            <div class="field-hint">仅支持 http(s) 图片地址；留空则使用默认品牌封面，建议横向宽图。</div>
+            <div class="img-actions">
+              <button type="button" class="btn btn-sm img-upload-btn" id="uploadBgBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg>
+                <span>上传本地图片</span>
+              </button>
+              <button type="button" class="link-btn img-clear-btn" id="clearBgBtn">恢复默认</button>
+              <input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            </div>
+            <div class="upload-progress" id="bgProgress" role="status" aria-live="polite" hidden>
+              <span class="upload-bar" aria-hidden="true"><i id="bgProgressBar"></i></span>
+              <span class="upload-text" id="bgProgressText">准备上传…</span>
+            </div>
+            <div class="field-hint">支持 JPG / PNG / WebP / GIF，单张 ≤10MB；本地自动压缩至最长边 1600px（WebP，质量 0.85），上传后需点“保存主页”。也可直接填写 http(s) 图片地址；留空使用默认品牌封面，建议横向宽图。</div>
             <div class="field-err" id="errBg" role="alert"></div>
           </div>
         </fieldset>
@@ -1083,7 +1124,7 @@ a { color: var(--accent-2); }
     visibility: 'public', publishing: false,
     files: [], filesLoaded: false, filesLoading: false, filesError: '', fileSearch: '', selectedFile: null,
     filePanelOpen: false, sharePanelOpen: false,
-    editDraft: null, saving: false,
+    editDraft: null, saving: false, uploading: false,
     notifs: [], notifsLoaded: false, notifsLoading: false, notifsHasMore: false, notifsError: '',
     notifBusy: {}, notifAllBusy: false, unread: 0, unreadTimer: null,
     confirm: null, confirmLabel: '确认', confirmBusy: false,
@@ -1405,7 +1446,7 @@ a { color: var(--accent-2); }
     if (!state.activeLayer) return;
     const wrap = state.activeLayer.wrap;
     if (e.key === 'Escape') {
-      if (wrap.id === 'editWrap' && state.saving) return;
+      if (wrap.id === 'editWrap' && (state.saving || state.uploading)) return;
       if (wrap.id === 'confirmWrap' && state.confirmBusy) return;
       e.preventDefault();
       requestCloseActive();
@@ -2059,19 +2100,226 @@ a { color: var(--accent-2); }
     el.hidden = !msg;
     if (msg) { try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
   }
-  function setEditSaving(b) {
-    state.saving = !!b;
+  function editBusy() { return !!(state.saving || state.uploading); }
+  function syncEditBusy() {
+    const busy = editBusy(), saving = !!state.saving, uploading = !!state.uploading;
     const save = $('editSave'), cancel = $('editCancel'), close = $('editClose');
-    if (save) { save.disabled = !!b; save.classList.toggle('is-busy', !!b); }
-    if (cancel) cancel.disabled = !!b;
-    if (close) close.disabled = !!b;
-    $('editSpin').hidden = !b;
-    $('editSaveLabel').textContent = b ? '保存中…' : '保存主页';
-    document.querySelectorAll('#editForm input, #editForm textarea').forEach(function (el) { el.disabled = !!b; });
-    $('editWrap').setAttribute('aria-busy', b ? 'true' : 'false');
+    if (save) { save.disabled = busy; save.classList.toggle('is-busy', saving); }
+    if (cancel) cancel.disabled = busy;
+    if (close) close.disabled = busy;
+    $('editSpin').hidden = !saving;
+    $('editSaveLabel').textContent = saving ? '保存中…' : (uploading ? '图片上传中…' : '保存主页');
+    document.querySelectorAll('#editForm input, #editForm textarea').forEach(function (el) { el.disabled = busy; });
+    ['uploadAvatarBtn', 'uploadBgBtn', 'clearAvatarBtn', 'clearBgBtn'].forEach(function (id) { const b = $(id); if (b) b.disabled = busy; });
+    $('editWrap').setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+  function setEditSaving(b) { state.saving = !!b; syncEditBusy(); }
+
+  /* ---------------- local image upload (avatar / cover) ---------------- */
+  const IMAGE_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+  const UPLOAD_KINDS = {
+    avatar: { field: 'fAvatar', progress: 'avatarProgress', bar: 'avatarProgressBar', text: 'avatarProgressText', folder: 'avatars', label: '头像', square: true, maxSide: 512 },
+    background: { field: 'fBg', progress: 'bgProgress', bar: 'bgProgressBar', text: 'bgProgressText', folder: 'covers', label: '背景', square: false, maxSide: 1600 }
+  };
+  function randomUploadToken() {
+    const bytes = new Uint8Array(8);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i = 0; i < 8; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  function showUploadProgress(kind, pct, text) {
+    const cfg = UPLOAD_KINDS[kind];
+    if (!cfg) return;
+    const wrap = $(cfg.progress), bar = $(cfg.bar), label = $(cfg.text);
+    if (!wrap) return;
+    wrap.hidden = false;
+    wrap.classList.remove('done', 'error');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, Number(pct) || 0)) + '%';
+    if (label) label.textContent = text || '准备上传…';
+  }
+  function hideUploadProgress(kind) {
+    const cfg = UPLOAD_KINDS[kind];
+    if (!cfg) return;
+    const wrap = $(cfg.progress);
+    if (wrap) { wrap.hidden = true; wrap.classList.remove('done', 'error'); }
+  }
+  function resetUploadUI() { hideUploadProgress('avatar'); hideUploadProgress('background'); }
+  function applyDraftPreview() {
+    state.editDraft = getEditDraftFromForm();
+    updateEditCounters();
+    updateEditPreview();
+    paintIdentity(mergeProfile(state.profile, state.editDraft));
+  }
+  function decodeImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      let url = '';
+      try { url = URL.createObjectURL(file); } catch (e) { reject(new Error('无法读取这张图片')); return; }
+      const img = new Image();
+      let settled = false;
+      function finish(fn, arg) {
+        if (settled) return;
+        settled = true;
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        fn(arg);
+      }
+      img.onload = function () { finish(resolve, img); };
+      img.onerror = function () { finish(reject, new Error('无法读取这张图片，请换一张有效的 JPG / PNG / WebP / GIF 图片')); };
+      img.src = url;
+    });
+  }
+  async function compressImageFile(file, kind) {
+    const cfg = UPLOAD_KINDS[kind];
+    if (!cfg) throw new Error('未知的图片类型');
+    if (!file || typeof file.size !== 'number') throw new Error('未选择图片文件');
+    if (file.size <= 0) throw new Error('图片文件为空，请重新选择');
+    if (file.size > MAX_IMAGE_BYTES) throw new Error('图片超过 10MB 限制，请压缩后再上传');
+    const type = String(file.type || '').toLowerCase();
+    const nameOk = /\.(jpe?g|png|webp|gif)$/i.test(String(file.name || ''));
+    if (!(IMAGE_MIME.indexOf(type) >= 0 || (nameOk && (!type || type === 'application/octet-stream')))) {
+      throw new Error('仅支持 JPG / PNG / WebP / GIF 图片文件');
+    }
+    const img = await decodeImageFile(file);
+    const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+    if (!sw || !sh) throw new Error('无法读取图片尺寸，请换一张图片');
+    let sx = 0, sy = 0, cw = sw, ch = sh;
+    if (cfg.square) {
+      const side = Math.min(sw, sh);
+      sx = Math.floor((sw - side) / 2);
+      sy = Math.floor((sh - side) / 2);
+      cw = side; ch = side;
+    }
+    const scale = Math.min(1, cfg.maxSide / Math.max(cw, ch));
+    const tw = Math.max(1, Math.round(cw * scale));
+    const th = Math.max(1, Math.round(ch * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = tw; canvas.height = th;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('当前浏览器不支持图片压缩，请换用其他浏览器');
+    ctx.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, sx, sy, cw, ch, 0, 0, tw, th);
+    function toBlob(mime) {
+      return new Promise(function (resolve) {
+        try { canvas.toBlob(function (b) { resolve(b || null); }, mime, 0.85); } catch (e) { resolve(null); }
+      });
+    }
+    let blob = await toBlob('image/webp');
+    let ext = 'webp', mime = 'image/webp';
+    if (!blob) {
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, tw, th);
+      ctx.globalCompositeOperation = 'source-over';
+      blob = await toBlob('image/jpeg');
+      ext = 'jpg'; mime = 'image/jpeg';
+    }
+    if (!blob) throw new Error('图片压缩失败，请换一张图片重试');
+    return { blob: blob, ext: ext, mime: mime, width: tw, height: th };
+  }
+  function uploadObjectXHR(path, blob, mime, onProgress) {
+    return new Promise(function (resolve, reject) {
+      if (!state.session || !state.session.access_token) { reject(authExpiredError()); return; }
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', DB_URL + '/storage/v1/object/' + BUCKET + '/' + encodePath(path), true);
+      xhr.setRequestHeader('apikey', PUB_KEY);
+      xhr.setRequestHeader('Authorization', 'Bearer ' + state.session.access_token);
+      xhr.setRequestHeader('Content-Type', mime);
+      xhr.upload.onprogress = function (ev) {
+        if (ev && ev.lengthComputable && ev.total > 0 && typeof onProgress === 'function') onProgress(Math.round(ev.loaded / ev.total * 100));
+      };
+      xhr.onload = function () {
+        let body = null;
+        try { body = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch (e) { body = null; }
+        if (xhr.status >= 200 && xhr.status < 300) resolve({ status: xhr.status, body: body });
+        else reject(new Error((body && (body.message || body.error_description || body.error || body.msg)) || ('上传失败（HTTP ' + xhr.status + '）')));
+      };
+      xhr.onerror = function () { reject(new Error('网络异常，图片上传失败')); };
+      xhr.onabort = function () { reject(new Error('图片上传已取消')); };
+      xhr.send(blob);
+    });
+  }
+  async function handleLocalImage(kind, file) {
+    const cfg = UPLOAD_KINDS[kind];
+    if (!cfg || state.uploading || state.saving) return;
+    clearFieldError(cfg.field);
+    if (!file || typeof file.size !== 'number') { showFieldError(cfg.field, '未选择图片文件'); return; }
+    if (file.size <= 0) { showFieldError(cfg.field, '图片文件为空，请重新选择'); toast('图片文件为空', 'error'); return; }
+    if (file.size > MAX_IMAGE_BYTES) {
+      const m = '图片超过 10MB 限制，请压缩后再上传';
+      showFieldError(cfg.field, m); toast(m, 'error'); return;
+    }
+    const type = String(file.type || '').toLowerCase();
+    const nameOk = /\.(jpe?g|png|webp|gif)$/i.test(String(file.name || ''));
+    if (!(IMAGE_MIME.indexOf(type) >= 0 || (nameOk && (!type || type === 'application/octet-stream')))) {
+      const m = '仅支持 JPG / PNG / WebP / GIF 图片文件';
+      showFieldError(cfg.field, m); toast(m, 'error'); return;
+    }
+    state.uploading = true;
+    syncEditBusy();
+    showUploadProgress(kind, 4, '正在读取并压缩图片…');
+    try {
+      const out = await compressImageFile(file, kind);
+      if (state.session && state.session.expires_at && Date.now() > state.session.expires_at - 60000) {
+        try { await refreshSession(); } catch (e) {}
+      }
+      if (!state.session || !state.session.access_token) throw authExpiredError();
+      const rand = randomUploadToken();
+      const path = '_parts/' + cfg.folder + '/' + state.meId + '/' + Date.now() + '-' + rand + '.' + out.ext;
+      showUploadProgress(kind, 12, '上传中 0%');
+      function progress(pct) { showUploadProgress(kind, 12 + Math.round(pct * 0.88), '上传中 ' + pct + '%'); }
+      let result;
+      try {
+        result = await uploadObjectXHR(path, out.blob, out.mime, progress);
+      } catch (firstErr) {
+        if (/401|jwt|token|unauthor/i.test(errMsg(firstErr)) && state.session && state.session.refresh_token) {
+          const ok = await refreshSession();
+          if (!ok) throw authExpiredError();
+          showUploadProgress(kind, 12, '正在重新上传…');
+          result = await uploadObjectXHR(path, out.blob, out.mime, progress);
+        } else {
+          throw firstErr;
+        }
+      }
+      const publicUrl = DB_URL + '/storage/v1/object/public/' + BUCKET + '/' + encodePath(path);
+      const field = $(cfg.field);
+      field.value = publicUrl;
+      applyDraftPreview();
+      showFieldError(cfg.field, '');
+      showUploadProgress(kind, 100, '已上传 · 保存主页后生效');
+      const wrap = $(cfg.progress);
+      if (wrap) wrap.classList.add('done');
+      try {
+        (window.__profileUploads = window.__profileUploads || []).push({
+          kind: kind, url: publicUrl, path: path, width: out.width, height: out.height, bytes: out.blob.size, mime: out.mime,
+          storageStatus: result && result.status
+        });
+      } catch (e) {}
+      toast(cfg.label + '已上传（' + out.width + '×' + out.height + '），保存主页后生效', 'success');
+    } catch (e) {
+      if (e && e.authExpired) { state.uploading = false; syncEditBusy(); closeEdit(true, true); handleAuthExpired(); return; }
+      hideUploadProgress(kind);
+      const m = errMsg(e);
+      showFieldError(cfg.field, '上传失败：' + m);
+      toast('上传失败：' + m, 'error');
+    } finally {
+      state.uploading = false;
+      syncEditBusy();
+    }
+  }
+  function clearImageField(kind) {
+    const cfg = UPLOAD_KINDS[kind];
+    if (!cfg || state.uploading || state.saving) return;
+    const input = $(cfg.field);
+    if (!input) return;
+    input.value = '';
+    hideUploadProgress(kind);
+    clearFieldError(cfg.field);
+    applyDraftPreview();
+    toast(cfg.label + '已清空，保存主页后恢复默认', 'info');
   }
   function openEdit() {
-    if (!state.isSelf || !state.profile || state.activeLayer || state.saving) return;
+    if (!state.isSelf || !state.profile || state.activeLayer || state.saving || state.uploading) return;
     const p = state.profile;
     state.editDraft = {
       avatar_url: p.avatar_url || '', background_url: p.background_url || '',
@@ -2084,6 +2332,8 @@ a { color: var(--accent-2); }
     $('fBio').value = state.editDraft.bio;
     EDIT_FIELDS.forEach(clearFieldError);
     hideEditFormError();
+    resetUploadUI();
+    state.uploading = false;
     setEditSaving(false);
     updateEditCounters();
     updateEditPreview();
@@ -2091,31 +2341,28 @@ a { color: var(--accent-2); }
     openLayer($('editWrap'), $('fNick'));
   }
   function closeEdit(force, skipRevert) {
-    if (state.saving && !force) return;
-    if (state.saving) setEditSaving(false);
+    if ((state.saving || state.uploading) && !force) return;
+    if (state.saving || state.uploading) { state.saving = false; state.uploading = false; syncEditBusy(); }
     if (!skipRevert && state.isSelf && state.profile) { state.editDraft = null; paintIdentity(state.profile); }
     state.editDraft = null;
     hideEditFormError();
+    resetUploadUI();
     closeLayer($('editWrap'));
   }
   function onEditInput(e) {
     const t = e.target;
-    if (!t || !EDIT_ERR[t.id] || state.saving) return;
+    if (!t || !EDIT_ERR[t.id] || state.saving || state.uploading) return;
     clearFieldError(t.id);
-    const d = getEditDraftFromForm();
-    state.editDraft = d;
-    updateEditCounters();
-    updateEditPreview();
-    paintIdentity(mergeProfile(state.profile, d));
+    applyDraftPreview();
   }
   function onEditFocusOut(e) {
     const t = e.target;
-    if (!t || !EDIT_ERR[t.id] || state.saving) return;
+    if (!t || !EDIT_ERR[t.id] || state.saving || state.uploading) return;
     const errors = validateEditDraft(getEditDraftFromForm());
     if (errors[t.id]) showFieldError(t.id, errors[t.id]);
   }
   async function saveEdit() {
-    if (state.saving || !state.isSelf || !state.profile) return;
+    if (state.saving || state.uploading || !state.isSelf || !state.profile) return;
     const d = getEditDraftFromForm();
     state.editDraft = d;
     const errors = validateEditDraft(d);
@@ -2483,6 +2730,20 @@ a { color: var(--accent-2); }
     $('editClose').addEventListener('click', function () { closeEdit(false); });
     $('editCancel').addEventListener('click', function () { closeEdit(false); });
     $('editSave').addEventListener('click', saveEdit);
+    $('uploadAvatarBtn').addEventListener('click', function () { if (!editBusy()) $('avatarFile').click(); });
+    $('uploadBgBtn').addEventListener('click', function () { if (!editBusy()) $('bgFile').click(); });
+    $('avatarFile').addEventListener('change', function () {
+      const f = this.files && this.files[0];
+      this.value = '';
+      if (f) handleLocalImage('avatar', f);
+    });
+    $('bgFile').addEventListener('change', function () {
+      const f = this.files && this.files[0];
+      this.value = '';
+      if (f) handleLocalImage('background', f);
+    });
+    $('clearAvatarBtn').addEventListener('click', function () { clearImageField('avatar'); });
+    $('clearBgBtn').addEventListener('click', function () { clearImageField('background'); });
     $('notifClose').addEventListener('click', closeNotif);
     $('markAllBtn').addEventListener('click', markAllNotificationsRead);
     $('notifLoadMore').addEventListener('click', function () { loadNotifs(false); });
