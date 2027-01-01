@@ -55,6 +55,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.5; }
 [hidden] { display: none !important; }
+.boot-splash { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--paper); color: var(--ink); }
+.boot-splash-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.boot-splash-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: clamp(26px, 5vw, 38px); font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }
+.boot-splash-brand svg { width: 1.15em; height: 1.15em; color: var(--accent); flex: 0 0 auto; }
+.boot-splash-bar { position: relative; width: 168px; max-width: 60vw; height: 4px; overflow: hidden; border-radius: 999px; background: var(--paper-2); }
+.boot-splash-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 42%; border-radius: inherit; background: var(--accent); animation: boot-slide 1.05s ease-in-out infinite; }
+.boot-splash-text { margin: 0; color: var(--ink-2); font-size: 13px; letter-spacing: 0.04em; }
+@keyframes boot-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(320%); } }
+@media (prefers-reduced-motion: reduce) { .boot-splash-bar i { animation: none; width: 100%; opacity: 0.65; } }
 ::selection { background: var(--accent); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .topbar {
@@ -414,8 +423,8 @@ a.u-avatar { text-decoration: none; color: inherit; }
   .chat-input { min-width: 0; flex: 1 1 160px; }
   .chat-panel { height: calc(100dvh - 330px); min-height: 320px; }
   .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--surface); border-top: 1px solid var(--ink); padding: 6px calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); gap: 4px; justify-content: space-around; align-items: stretch; }
-  .mobile-bar button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 8px 2px; border-radius: 6px; white-space: nowrap; }
-  .mobile-bar button:active { background: var(--paper-2); color: var(--ink); }
+  .mobile-bar button, .mobile-bar a { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 8px 2px; border-radius: 6px; white-space: nowrap; text-decoration: none; }
+  .mobile-bar button:active, .mobile-bar a:active { background: var(--paper-2); color: var(--ink); }
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
 :root[data-theme="dark"] { --paper: #141310; --paper-2: #1f1d18; --surface: #1a1814; --surface-2: #24211b; --ink: #f2eee4; --ink-2: #c9c1b3; --ink-3: #9d9586; --line: #3b362d; --line-2: #554e40; --accent: #e36a3d; --accent-2: #f08a62; --leaf: #6fb08c; --warn: #d8a25e; --danger: #ff8175; --scrim: rgba(0, 0, 0, 0.72); --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
@@ -867,6 +876,13 @@ html[data-density="spacious"] .settings-body { gap: 18px; }
 </style>
 </head>
 <body>
+<div id="bootSplash" class="boot-splash" role="status" aria-live="polite" aria-label="正在恢复登录">
+  <div class="boot-splash-inner">
+    <div class="boot-splash-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg><span>小飞棍网盘</span></div>
+    <div class="boot-splash-bar" aria-hidden="true"><i></i></div>
+    <p class="boot-splash-text">正在恢复登录…</p>
+  </div>
+</div>
 <header class="topbar">
   <button class="brand" type="button" data-action="home" aria-label="小飞棍网盘首页">
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg>
@@ -875,7 +891,7 @@ html[data-density="spacious"] .settings-body { gap: 18px; }
   <div class="top-actions" id="topActions"></div>
 </header>
 
-<main id="guestView" class="guest">
+<main id="guestView" class="guest" hidden>
   <section class="hero">
     <div class="hero-copy">
       <h1 class="hero-title">小飞棍<span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg></span><br>网盘</h1>
@@ -915,6 +931,7 @@ html[data-density="spacious"] .settings-body { gap: 18px; }
       <button class="nav-btn" type="button" data-nav="home">首页</button>
       <button class="nav-btn" type="button" data-nav="pool">未分类<span class="nav-count" id="poolCount"></span></button>
       <button class="nav-btn" type="button" data-nav="mine">我的云盘<span class="nav-count" id="myCount"></span></button>
+      <a class="nav-btn nav-link" href="explorer.html" title="文件管理（资源管理器）" aria-label="打开文件管理（资源管理器）"><span style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.8A1.8 1.8 0 0 1 5.3 5h3.9l1.9 2h7.6a1.8 1.8 0 0 1 1.8 1.8v8.4A1.8 1.8 0 0 1 18.7 19H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M8 11.6h8"/><path d="M8 15h5"/></svg>文件管理</span><span class="nav-count" aria-hidden="true">↗</span></a>
       <a class="nav-btn nav-link" href="recycle.html" aria-label="打开回收站"><span style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.4 7 7.3 20h9.4l.9-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg>回收站</span><span class="nav-count" aria-hidden="true">↗</span></a>
       <button class="nav-btn" type="button" data-nav="messages">消息</button>
       <button class="nav-btn" type="button" data-nav="friends">好友<span class="nav-count" id="friendReqCount"></span></button>
@@ -1011,6 +1028,7 @@ html[data-density="spacious"] .settings-body { gap: 18px; }
           <h2 class="view-title">管理后台</h2>
         </div>
         <div class="btn-row">
+          <a class="btn btn-sm" href="explorer.html?tab=admin" aria-label="打开文件管理（资源管理器）">文件管理</a>
           <a class="btn btn-sm" href="recycle.html?tab=admin" aria-label="打开后台回收站">回收站管理</a>
           <button class="btn btn-sm" type="button" data-action="admin-refresh">刷新</button>
         </div>
@@ -1026,6 +1044,7 @@ html[data-density="spacious"] .settings-body { gap: 18px; }
 <div id="modalRoot"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <input id="filePicker" type="file" multiple hidden>
+<script src="session-crypto.js"></script>
 <script>
 'use strict';
 const CONFIG = {
@@ -1214,26 +1233,51 @@ function saveBlob(blob, filename) {
   a.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
 }
-function readSession() {
+function legacyReadSession() {
   try { const raw = sessionStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; }
   catch (err) { return null; }
 }
-function writeSession() {
+function legacyWriteSession(snapshot) {
   try {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ access_token: state.token, refresh_token: state.refreshToken, expires_at: state.expiresAt, user_id: state.userId, email: state.email }));
-  } catch (err) {}
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(snapshot));
+    return true;
+  } catch (err) { return false; }
 }
-function clearStoredSession() {
+function currentSessionSnapshot() {
+  return { access_token: state.token, refresh_token: state.refreshToken, expires_at: state.expiresAt, user_id: state.userId, email: state.email };
+}
+async function readSession() {
+  if (window.XFGSession && typeof window.XFGSession.read === 'function') {
+    try {
+      const sess = await window.XFGSession.read();
+      return (sess && typeof sess === 'object') ? sess : null;
+    } catch (err) { return null; }
+  }
+  return legacyReadSession();
+}
+async function writeSession() {
+  const snapshot = currentSessionSnapshot();
+  if (!snapshot.access_token && !snapshot.refresh_token) return false;
+  if (window.XFGSession && typeof window.XFGSession.write === 'function') {
+    try { await window.XFGSession.write(snapshot); return true; }
+    catch (err) {}
+  }
+  return legacyWriteSession(snapshot);
+}
+async function clearStoredSession() {
+  if (window.XFGSession && typeof window.XFGSession.clear === 'function') {
+    try { await window.XFGSession.clear(); } catch (err) {}
+  }
   try { sessionStorage.removeItem(SESSION_KEY); } catch (err) {}
 }
-function applyAuth(data) {
+async function applyAuth(data) {
   if (!data || !data.access_token) return false;
   state.token = data.access_token;
   if (data.refresh_token) state.refreshToken = data.refresh_token;
   state.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
   if (data.user && data.user.id) state.userId = data.user.id;
   if (data.user && data.user.email) state.email = data.user.email;
-  writeSession();
+  await writeSession();
   return true;
 }
 async function refreshSession() {
@@ -1253,7 +1297,7 @@ async function refreshSession() {
   })();
   try { return await state.refreshPromise; } finally { state.refreshPromise = null; }
 }
-function clearAuth() {
+async function clearAuth() {
   if (state.settingsOpen) closeSettings(true);
   state.token = null;
   state.refreshToken = null;
@@ -1269,11 +1313,11 @@ function clearAuth() {
   state.settingsOpen = false; state.settingsDraft = null; state.profileDraft = null; state.settingsData = null;
   state.settingsConfirm = null; state.otpLast = null; state.settingsSaving = false; state.settingsSaveError = '';
   state.prevIncoming = -1;
-  clearStoredSession();
+  await clearStoredSession();
 }
-function expireSession() {
+async function expireSession() {
   const had = !!state.profile;
-  clearAuth();
+  await clearAuth();
   stopTimers();
   showGuest();
   if (had) toast('登录已过期，请重新登录', 'error');
@@ -1291,7 +1335,7 @@ async function authFetch(path, options) {
       headers.Authorization = 'Bearer ' + state.token;
       res = await fetch(PRIMARY.url + path, Object.assign({}, opts, { headers: headers }));
     } else {
-      expireSession();
+      await expireSession();
       throw new Error('登录已过期，请重新登录');
     }
   }
@@ -1322,7 +1366,7 @@ async function rpc(name, args, anon) {
   if (res.status === 401 && !anon && state.token) {
     const ok = await refreshSession();
     if (ok) res = await call();
-    else { expireSession(); throw new Error('登录已过期，请重新登录'); }
+    else { await expireSession(); throw new Error('登录已过期，请重新登录'); }
   }
   let body = null;
   try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (err) {}
@@ -1357,7 +1401,7 @@ async function hydrateAuthUser() {
     const u = await res.json();
     state.userId = u.id || state.userId;
     state.email = u.email || state.email;
-    writeSession();
+    await writeSession();
   }
 }
 async function consumeAuthHash() {
@@ -1372,7 +1416,7 @@ async function consumeAuthHash() {
   state.userId = null;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   await hydrateAuthUser();
-  writeSession();
+  await writeSession();
   return true;
 }
 async function loadUsage() {
@@ -1450,6 +1494,7 @@ function showGuest() {
   closeModal();
   renderTopActions();
   renderMobileBar();
+  hideBootSplash();
 }
 function showApp() {
   byId('guestView').hidden = true;
@@ -1459,6 +1504,11 @@ function showApp() {
   renderNav();
   renderUsageBox();
   renderMobileBar();
+  hideBootSplash();
+}
+function hideBootSplash() {
+  const splash = byId('bootSplash');
+  if (splash) splash.hidden = true;
 }
 function renderTopActions() {
   const root = byId('topActions');
@@ -1482,9 +1532,9 @@ function renderMobileBar() {
   if (!state.profile) {
     root.innerHTML = '<button type="button" data-action="home">首页</button><button type="button" data-action="pick-pool">上传</button><button type="button" data-action="open-login">登录</button><button type="button" data-action="open-register">注册</button><button type="button" data-action="download-client">客户端</button>';
   } else if (isSpecial()) {
-    root.innerHTML = '<button type="button" data-action="home">后台</button><button type="button" data-action="open-settings">设置</button><button type="button" data-action="logout">退出</button>';
+    root.innerHTML = '<button type="button" data-action="home">后台</button><a href="explorer.html" aria-label="打开文件管理（资源管理器）">文件</a><button type="button" data-action="open-settings">设置</button><button type="button" data-action="logout">退出</button>';
   } else {
-    root.innerHTML = '<button type="button" data-nav="home">首页</button><button type="button" data-nav="pool">未分类</button><button type="button" data-nav="mine">云盘</button><button type="button" data-nav="messages">消息</button><button type="button" data-action="open-settings">设置</button>'
+    root.innerHTML = '<button type="button" data-nav="home">首页</button><button type="button" data-nav="pool">未分类</button><button type="button" data-nav="mine">云盘</button><a href="explorer.html" aria-label="打开文件管理（资源管理器）">文件</a><button type="button" data-nav="messages">消息</button><button type="button" data-action="open-settings">设置</button>'
       + (isStaff() ? '<button type="button" data-nav="admin">后台</button>' : '');
   }
 }
@@ -1793,11 +1843,11 @@ function openSuperLogin() {
         try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: false, p_reason: '账号或密码错误' }, true); } catch (e2) {}
         fail(); return;
       }
-      applyAuth(data);
+      await applyAuth(data);
       const profile = await fetchProfile(state.userId);
       if (!profile || profile.role !== 'superadmin' || profile.blocked) {
         try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: false, p_reason: '非超管账号' }, true); } catch (e) {}
-        clearAuth(); fail(); return;
+        await clearAuth(); fail(); return;
       }
       try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: true, p_reason: '登录成功' }, true); } catch (e) {}
       state.profile = profile;
@@ -1807,7 +1857,7 @@ function openSuperLogin() {
       toast(welcomeText(profile), 'success');
       await enterApp();
     } catch (e) {
-      clearAuth(); fail();
+      await clearAuth(); fail();
     }
   });
 }
@@ -1829,11 +1879,11 @@ function openOTPLoginModal() {
     try {
       const data = await rpc('otp_login', { p_account: account, p_code: code }, true);
       if (!data || !data.access_token) throw new Error('一次性密码登录失败');
-      applyAuth({ access_token: data.access_token, refresh_token: data.refresh_token, expires_in: data.expires_in, user: data.user });
+      await applyAuth({ access_token: data.access_token, refresh_token: data.refresh_token, expires_in: data.expires_in, user: data.user });
       await hydrateAuthUser();
       const profile = await fetchProfile(state.userId);
       if (!profile) throw new Error('账号资料不存在');
-      if (profile.blocked) { clearAuth(); throw new Error('账号已被封禁'); }
+      if (profile.blocked) { await clearAuth(); throw new Error('账号已被封禁'); }
       state.profile = profile;
       const started = await rpc('session_start', {});
       if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
@@ -1875,13 +1925,13 @@ function openLogin() {
     btn.textContent = '登录中…';
     try {
       const data = await loginRequest(username, password);
-      applyAuth(data);
+      await applyAuth(data);
       const profile = await fetchProfile(state.userId);
       if (!profile) throw new Error('账号资料不存在，请联系管理员');
-      if (profile.blocked) { clearAuth(); throw new Error('账号已被封禁'); }
+      if (profile.blocked) { await clearAuth(); throw new Error('账号已被封禁'); }
       if (profile.role === 'superadmin') {
         try { await rpc('superadmin_log_attempt', { p_account: username, p_success: false, p_reason: '未使用超管隐藏入口' }, true); } catch (e) {}
-        clearAuth();
+        await clearAuth();
         throw new Error('登录失败，请检查账号或密码');
       }
       state.profile = profile;
@@ -1892,7 +1942,7 @@ function openLogin() {
       toast(welcomeText(profile), 'success');
       await enterApp();
     } catch (err) {
-      clearAuth();
+      await clearAuth();
       const status = err && err.status;
       const rawMsg = err && err.message ? err.message : '';
       errorNode.textContent = (rawMsg === '账号已被封禁' || rawMsg === '登录失败，请检查账号或密码') ? rawMsg : (status === 400 || status === 401 ? '账号不存在或密码错误' : errorMessage(err));
@@ -1919,7 +1969,7 @@ async function doLogout() {
       }).catch(function () {});
     }
   } catch (err) {}
-  clearAuth();
+  await clearAuth();
   stopTimers();
   state.view = 'pool';
   state.folderId = null;
@@ -3605,7 +3655,7 @@ function openPasswordModal() {
       }
       if (!state.email) throw new Error('无法验证当前账号');
       const verified = await loginRequest(state.email, current);
-      applyAuth(verified);
+      await applyAuth(verified);
       const res = await fetch(PRIMARY.url + '/auth/v1/user', {
         method: 'PUT',
         headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + state.token, 'Content-Type': 'application/json' },
@@ -3957,7 +4007,7 @@ function bindEvents() {
     const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
     if (!link) return;
     const href = link.getAttribute('href') || '';
-    if (/^(?:\.\/)?(?:recycle|profile)\.html(?:[?#]|$)/.test(href)) allowNavOnce = true;
+    if (/^(?:\.\/)?(?:recycle|profile|explorer)\.html(?:[?#]|$)/.test(href)) allowNavOnce = true;
   }, true);
   document.addEventListener('change', onChange);
   document.addEventListener('keydown', onKey);
@@ -5012,7 +5062,7 @@ async function submitPasswordChange() {
     }
     if (!state.email) throw new Error('无法验证当前账号');
     const verified = await loginRequest(state.email, current);
-    applyAuth(verified);
+    await applyAuth(verified);
     const res = await fetch(PRIMARY.url + '/auth/v1/user', {
       method: 'PUT',
       headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + state.token, 'Content-Type': 'application/json' },
@@ -5500,19 +5550,22 @@ try {
 async function boot() {
   bindEvents();
   renderTopActions();
-  await consumeAuthHash();
-  const sess = readSession();
+  let hashError = null;
+  let sess = null;
+  try { await consumeAuthHash(); } catch (err) { hashError = err; }
+  try { sess = await readSession(); } catch (err) { sess = null; }
   if (sess && sess.access_token) {
     state.token = sess.access_token;
     state.refreshToken = sess.refresh_token || null;
     state.expiresAt = Number(sess.expires_at) || 0;
     state.userId = sess.user_id || null;
     state.email = sess.email || null;
-    if (!state.expiresAt || Date.now() > state.expiresAt - 60000) {
-      const ok = await refreshSession();
-      if (!ok) { clearAuth(); showGuest(); return; }
-    }
     try {
+      await writeSession();
+      if (!state.expiresAt || Date.now() > state.expiresAt - 60000) {
+        const ok = await refreshSession();
+        if (!ok) throw new Error('登录已过期，请重新登录');
+      }
       if (!state.userId) throw new Error('会话无效');
       const profile = await fetchProfile(state.userId);
       if (!profile) throw new Error('账号资料不存在');
@@ -5527,16 +5580,22 @@ async function boot() {
       await switchView(isSpecial() ? 'admin' : 'home');
       return;
     } catch (err) {
-      clearAuth();
+      await clearAuth();
       showGuest();
-      if (err && err.message === '账号已被封禁') toast('账号已被封禁', 'error');
+      const msg = err && err.message;
+      if (msg === '账号已被封禁') toast('账号已被封禁', 'error');
+      else if (msg === '登录已过期，请重新登录') toast(msg, 'error');
+      else toast('登录恢复失败，请重新登录', 'error');
     }
   } else {
     showGuest();
+    if (hashError) toast('登录信息已失效，请重新登录', 'error');
     if (new URLSearchParams(location.search).get('super') === '1') openSuperLogin();
   }
 }
-boot();
+boot().catch(function () {
+  try { showGuest(); toast('页面加载异常，请刷新重试', 'error'); } catch (err) {}
+});
 
 </script>
 </body>

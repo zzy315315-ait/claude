@@ -1035,6 +1035,7 @@ a { color: var(--accent-2); }
 
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
+<script src="session-crypto.js"></script>
 <script>
 'use strict';
 (function () {
@@ -1175,6 +1176,7 @@ a { color: var(--accent-2); }
   }
 
   /* ---------------- session / API ---------------- */
+  /* 旧版明文兜底读取：仅在 session-crypto.js 未加载/不可用时使用；正常路径走 XFGSession.read()。 */
   function readSession() {
     try {
       const raw = sessionStorage.getItem(SESSION_KEY);
@@ -1184,16 +1186,24 @@ a { color: var(--accent-2); }
       return { access_token: s.access_token, refresh_token: s.refresh_token || null, expires_at: Number(s.expires_at) || 0, user_id: s.user_id || null, email: s.email || null };
     } catch (e) { return null; }
   }
-  function writeSession() {
-    if (!state.session) return;
-    try {
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-        access_token: state.session.access_token, refresh_token: state.session.refresh_token,
-        expires_at: state.session.expires_at, user_id: state.session.user_id, email: state.session.email
-      }));
-    } catch (e) {}
+  async function writeSession() {
+    if (!state.session) return false;
+    const payload = {
+      access_token: state.session.access_token, refresh_token: state.session.refresh_token,
+      expires_at: state.session.expires_at, user_id: state.session.user_id, email: state.session.email
+    };
+    if (window.XFGSession && typeof window.XFGSession.write === 'function') {
+      try { await window.XFGSession.write(payload); return true; } catch (e) {}
+    }
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload)); return true; } catch (e) { return false; }
   }
-  function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} state.session = null; }
+  async function clearSession() {
+    state.session = null;
+    if (window.XFGSession && typeof window.XFGSession.clear === 'function') {
+      try { await window.XFGSession.clear(); return; } catch (e) {}
+    }
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
   function authExpiredError() { const e = new Error('登录已过期，请重新登录'); e.authExpired = true; return e; }
   function notFoundError() { const e = new Error('用户不存在'); e.notFound = true; return e; }
   function normalizeProfileError(e) {
@@ -1202,14 +1212,14 @@ a { color: var(--accent-2); }
     if (/用户不存在|账号不存在/.test(m)) return notFoundError();
     return e;
   }
-  function applyAuth(data) {
+  async function applyAuth(data) {
     if (!data || !data.access_token || !state.session) return false;
     state.session.access_token = data.access_token;
     if (data.refresh_token) state.session.refresh_token = data.refresh_token;
     state.session.expires_at = Date.now() + (Number(data.expires_in) || 3600) * 1000;
     if (data.user && data.user.id) state.session.user_id = data.user.id;
     if (data.user && data.user.email) state.session.email = data.user.email;
-    writeSession();
+    await writeSession();
     return true;
   }
   async function refreshSession() {
@@ -2502,8 +2512,11 @@ a { color: var(--accent-2); }
   /* ---------------- boot ---------------- */
   async function boot() {
     setMainLinks();
-    const sess = readSession();
-    if (!sess) { showLogin(''); return; }
+    let sess = null;
+    try {
+      sess = (window.XFGSession && typeof window.XFGSession.read === 'function') ? await window.XFGSession.read() : readSession();
+    } catch (e) { sess = readSession(); }
+    if (!sess || typeof sess !== 'object' || !sess.access_token) { showLogin(''); return; }
     state.session = sess;
     state.meId = sess.user_id || null;
     state.authExpiredNotified = false;
@@ -2517,7 +2530,7 @@ a { color: var(--accent-2); }
         if (!res.ok) throw new Error('登录状态无效，请重新登录');
         const u = await res.json();
         state.meId = u && u.id;
-        if (state.session) { state.session.user_id = state.meId; state.session.email = (u && u.email) || state.session.email; writeSession(); }
+        if (state.session) { state.session.user_id = state.meId; state.session.email = (u && u.email) || state.session.email; await writeSession(); }
       }
       if (!UUID_RE.test(String(state.meId || ''))) throw new Error('登录状态无效，请重新登录');
       try { await loadSettings(); } catch (e) { if (e && e.authExpired) throw e; }

@@ -343,6 +343,7 @@ footer { max-width: 1220px; margin: 0 auto; padding: 0 24px 34px; color: var(--i
 <div id="modalRoot"></div>
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
+<script src="session-crypto.js"></script>
 <script>
 'use strict';
 const DB = { url: 'https://fceicwfgfbrltibexjkm.supabase.co', key: 'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu' };
@@ -461,18 +462,23 @@ function readDisplayCache() {
 }
 
 /* ---------- session / rpc ---------- */
+/* 旧版明文兜底读取：仅在 session-crypto.js 未加载/不可用时使用；正常路径走 XFGSession.read()。 */
 function readSession() { try { const raw = sessionStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
-function writeSession() {
-  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ access_token: state.token, refresh_token: state.refreshToken, expires_at: state.expiresAt, user_id: state.userId, email: state.email })); } catch (e) {}
+async function writeSession() {
+  const payload = { access_token: state.token, refresh_token: state.refreshToken, expires_at: state.expiresAt, user_id: state.userId, email: state.email };
+  if (window.XFGSession && typeof window.XFGSession.write === 'function') {
+    try { await window.XFGSession.write(payload); return true; } catch (e) {}
+  }
+  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload)); return true; } catch (e) { return false; }
 }
-function storeAuth(data) {
+async function storeAuth(data) {
   if (!data || !data.access_token) return false;
   state.token = data.access_token;
   if (data.refresh_token) state.refreshToken = data.refresh_token;
   state.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
   if (data.user && data.user.id) state.userId = data.user.id;
   if (data.user && data.user.email) state.email = data.user.email;
-  writeSession();
+  await writeSession();
   return true;
 }
 async function refreshSession() {
@@ -504,7 +510,7 @@ async function rpc(name, args) {
   if (res.status === 401 && state.token) {
     const ok = await refreshSession();
     if (ok) res = await call();
-    else { sessionExpired(); throw new Error('登录已过期，请重新登录'); }
+    else { await sessionExpired(); throw new Error('登录已过期，请重新登录'); }
   }
   let body = null;
   try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (e) {}
@@ -520,7 +526,7 @@ async function restGet(path) {
   if (res.status === 401 && state.token) {
     const ok = await refreshSession();
     if (ok) res = await call();
-    else { sessionExpired(); throw new Error('登录已过期，请重新登录'); }
+    else { await sessionExpired(); throw new Error('登录已过期，请重新登录'); }
   }
   let body = null;
   try { const text = await res.text(); body = text ? JSON.parse(text) : null; } catch (e) {}
@@ -530,7 +536,7 @@ async function restGet(path) {
 async function fetchProfile() {
   if (!state.userId) {
     const res = await fetch(DB.url + '/auth/v1/user', { headers: { apikey: DB.key, Authorization: 'Bearer ' + state.token } });
-    if (res.ok) { const u = await res.json(); state.userId = u.id || state.userId; state.email = u.email || state.email; writeSession(); }
+    if (res.ok) { const u = await res.json(); state.userId = u.id || state.userId; state.email = u.email || state.email; await writeSession(); }
   }
   if (!state.userId) throw new Error('无法识别登录账号');
   const rows = await restGet('/rest/v1/profiles?select=*&id=eq.' + encodeURIComponent(state.userId));
@@ -618,9 +624,13 @@ function renderLogin(message) {
     + '<a class="btn accent" href="/" style="min-height:44px;padding:0 22px">前往网盘登录</a>'
     + '</div>';
 }
-function sessionExpired() {
+async function sessionExpired() {
   state.token = null; state.profile = null;
-  try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  if (window.XFGSession && typeof window.XFGSession.clear === 'function') {
+    try { await window.XFGSession.clear(); } catch (e) {}
+  } else {
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
   renderLogin('登录已过期，请返回网盘重新登录。');
 }
 
@@ -652,7 +662,7 @@ async function loadMine() {
   } catch (err) {
     if (seq !== state.reqSeq) return;
     state.loadingMine = false;
-    if (err.status === 401) { sessionExpired(); return; }
+    if (err.status === 401) { await sessionExpired(); return; }
     state.mineError = err.message || '加载失败';
     renderContent();
   }
@@ -698,7 +708,7 @@ async function loadAdmin() {
   } catch (err) {
     if (seq !== state.adminSeq) return;
     state.loadingAdmin = false;
-    if (err.status === 401) { sessionExpired(); return; }
+    if (err.status === 401) { await sessionExpired(); return; }
     state.adminError = err.message || '加载失败';
     state.admin = null;
     renderContent();
@@ -1379,7 +1389,10 @@ document.addEventListener('error', function (ev) {
 async function boot() {
   hydrateIcons(document);
   applyDisplay(readDisplayCache());
-  const sess = readSession();
+  let sess = null;
+  try {
+    sess = (window.XFGSession && typeof window.XFGSession.read === 'function') ? await window.XFGSession.read() : readSession();
+  } catch (e) { sess = readSession(); }
   if (!sess || !sess.access_token) { renderLogin(); return; }
   state.token = sess.access_token;
   state.refreshToken = sess.refresh_token || null;
@@ -1398,9 +1411,9 @@ async function boot() {
     if (!profile) throw new Error('账号资料不存在');
     state.profile = profile;
     state.userId = profile.id;
-    writeSession();
+    await writeSession();
   } catch (err) {
-    if (err && err.status === 401) { sessionExpired(); return; }
+    if (err && err.status === 401) { await sessionExpired(); return; }
     renderLogin('读取账号信息失败：' + (err.message || '请稍后重试'));
     return;
   }
