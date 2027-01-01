@@ -45,7 +45,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
 }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -87,9 +87,13 @@ button, input { font: inherit; color: inherit; }
 .rule-list li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 7px; height: 1px; background: var(--accent); }
 .panel { min-width: 0; background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
 .panel-loading { padding: 32px 6px; color: var(--ink-2); font-size: 14px; }
+.panel-kicker { margin: 0 0 6px; color: var(--accent-2); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+.landing h2, .code-panel h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.2; overflow-wrap: break-word; }
+.landing .hint, .code-panel .hint { margin: 0 0 16px; }
 .missing { padding: 10px 2px; }
 .missing h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1.15; overflow-wrap: break-word; }
 .missing p { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+.missing .btn { margin-top: 16px; text-decoration: none; }
 .file-head { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
 .type-badge { display: grid; place-items: center; flex: 0 0 auto; width: 62px; height: 62px; padding: 4px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
 .file-info { min-width: 0; }
@@ -99,8 +103,10 @@ button, input { font: inherit; color: inherit; }
 .divider { height: 1px; margin: 18px 0; background: var(--line); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .field label { color: var(--ink-2); font-size: 13px; font-weight: 600; }
-.field input { width: 100%; padding: 11px 12px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 17px; letter-spacing: 0.08em; font-family: var(--font-mono); }
-.field input::placeholder { letter-spacing: 0; font-family: var(--font-body); font-size: 14px; color: var(--ink-3); }
+.field input, .field textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 16px; }
+.field input { font-size: 17px; letter-spacing: 0.08em; font-family: var(--font-mono); }
+.field textarea { resize: vertical; min-height: 78px; line-height: 1.5; font-size: 15px; }
+.field input::placeholder, .field textarea::placeholder { letter-spacing: 0; font-family: var(--font-body); font-size: 14px; color: var(--ink-3); }
 .hint { margin: 8px 0 0; color: var(--ink-3); font-size: 12px; line-height: 1.65; }
 .btn {
   display: inline-flex;
@@ -123,12 +129,21 @@ button, input { font: inherit; color: inherit; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
 .btn-wide { width: 100%; }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
 .error { margin: 10px 0 0; color: var(--danger); font-size: 13px; line-height: 1.6; }
 .expiry-line { margin: 12px 0 0; color: var(--ink-3); font-size: 12px; font-family: var(--font-mono); line-height: 1.6; }
 .progress { margin-top: 16px; }
 .progress-bar { height: 5px; border: 1px solid var(--line); border-radius: 2px; background: var(--paper-2); overflow: hidden; }
 .progress-bar i { display: block; height: 100%; background: var(--accent); }
 .progress-text { margin: 8px 0 0; color: var(--ink-2); font-size: 12px; font-family: var(--font-mono); line-height: 1.6; }
+.share-title { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+.share-list { display: flex; flex-direction: column; gap: 10px; }
+.share-file { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); min-width: 0; }
+.share-file-badge { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 7px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 10px; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; padding: 3px; }
+.share-file-info { flex: 1 1 auto; min-width: 0; }
+.share-file-name { font-size: 14px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; word-break: break-word; }
+.share-file-meta { margin-top: 2px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; }
+.share-file-actions { flex: 0 0 auto; }
 .foot { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; color: var(--ink-3); font-size: 12px; line-height: 1.7; }
 @media (max-width: 860px) {
   .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -144,6 +159,9 @@ button, input { font: inherit; color: inherit; }
   .intro h1 { font-size: clamp(44px, 14vw, 64px); }
   .panel { padding: 16px; }
   .type-badge { width: 54px; height: 54px; }
+  .share-file { gap: 10px; }
+  .share-file-badge { width: 40px; height: 40px; }
+  .share-file-meta { font-size: 10px; }
   .foot { padding: 0 16px 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -167,7 +185,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg>
     <span>小飞棍网盘</span>
   </div>
-  <span class="masthead-note">分享提取</span>
+  <span class="masthead-note">小飞棍网盘提取站</span>
 </header>
 <main class="wrap">
   <section class="intro">
@@ -180,28 +198,42 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     </ul>
   </section>
   <section class="panel" aria-live="polite">
-    <div class="panel-loading" id="loading">正在读取分享信息…</div>
-    <div class="missing" id="missing" hidden>
-      <h2>未找到此文件</h2>
-      <p>未找到此文件，文件可能已经删除或未分享。</p>
-      <p class="hint">请检查链接是否完整，或者联系分享你的同学。</p>
-    </div>
-    <div id="fileBox" hidden>
-      <div class="file-head">
-        <div class="type-badge" id="typeBadge">FILE</div>
-        <div class="file-info">
-          <p class="file-type" id="fileType">文件</p>
-          <h2 class="file-name" id="fileName"></h2>
-          <p class="file-meta" id="fileMeta"></p>
-        </div>
+    <div class="panel-loading" id="loading" hidden>正在读取分享信息…</div>
+    <div class="landing" id="landing" hidden>
+      <p class="panel-kicker">小飞棍网盘提取站</p>
+      <h2>输入提取码、分享链接或分享文案</h2>
+      <p class="hint">同学可以在这里提取文件：把提取码、分享链接或整段分享文案粘贴到下面，会自动识别并打开对应文件。</p>
+      <div class="field">
+        <label for="landingInput">提取码 / 分享链接 / 分享文案</label>
+        <textarea id="landingInput" rows="3" maxlength="2000" placeholder="例如：提取码 ABCD，或 https://flystick.pages.dev/share/?s=... 或整段分享文案"></textarea>
       </div>
-      <div class="divider"></div>
-      <div class="field" id="codeField" hidden>
+      <p class="error" id="landingError" hidden></p>
+      <button class="btn btn-primary btn-wide" type="button" id="landingBtn">识别并打开</button>
+    </div>
+    <div class="missing" id="missing" hidden>
+      <h2 id="statusTitle">找不到此文件</h2>
+      <p id="statusText">未找到此文件，文件可能已经删除或未分享。</p>
+      <p class="hint" id="statusHint">请检查链接是否完整，或者联系分享你的同学。</p>
+      <a class="btn btn-primary btn-wide" id="homeLink" href="https://flystick.pages.dev/">返回小飞棍网盘主页</a>
+    </div>
+    <div class="code-panel" id="codeBox" hidden>
+      <p class="panel-kicker">小飞棍网盘提取站</p>
+      <h2>请输入提取码</h2>
+      <p class="hint" id="codeHint">输入正确的提取码后才能查看文件列表并下载。</p>
+      <div class="field">
         <label for="codeInput">提取码</label>
         <input id="codeInput" type="text" maxlength="12" autocomplete="off" placeholder="输入分享者给你的提取码">
       </div>
+      <p class="error" id="codeError" hidden></p>
+      <button class="btn btn-primary btn-wide" type="button" id="codeBtn">验证提取码</button>
+    </div>
+    <div id="filesBox" hidden>
+      <p class="panel-kicker">小飞棍网盘提取站 · 分享文件</p>
+      <h2 class="share-title" id="shareTitle">分享文件</h2>
+      <p class="file-meta" id="shareMeta"></p>
+      <div class="divider"></div>
+      <div class="share-list" id="fileList"></div>
       <p class="error" id="error" hidden></p>
-      <button class="btn btn-primary btn-wide" type="button" id="extractBtn">提取文件</button>
       <p class="expiry-line" id="expiryLine"></p>
       <div class="progress" id="progress" hidden>
         <div class="progress-bar" aria-hidden="true"><i id="progressFill" style="width:0%"></i></div>
@@ -215,15 +247,17 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 'use strict';
 const DB2 = 'https://fceicwfgfbrltibexjkm.supabase.co';
 const KEY = 'sb_publishable_04qJX1tXJ6v0NULnZOjNew_CTFSiQeu';
+const MAIN_URL = 'https://flystick.pages.dev/';
 const SERVERS = {
- 1: { url: 'https://ekfntkpjqzmkibdimtru.supabase.co' },
- 2: { url: 'https://fceicwfgfbrltibexjkm.supabase.co' },
- 3: { url: 'https://jegvjzzqgagslyjvsamk.supabase.co' },
- 4: { url: 'https://gybbigwkguxbodtcmrum.supabase.co' },
- 5: { url: 'https://tnjnbxqmnjkarbgwuamb.supabase.co' },
- 6: { url: 'https://qrduwnknzvlgofdffgpz.supabase.co' }
+  1: { url: 'https://ekfntkpjqzmkibdimtru.supabase.co' },
+  2: { url: 'https://fceicwfgfbrltibexjkm.supabase.co' },
+  3: { url: 'https://jegvjzzqgagslyjvsamk.supabase.co' },
+  4: { url: 'https://gybbigwkguxbodtcmrum.supabase.co' },
+  5: { url: 'https://tnjnbxqmnjkarbgwuamb.supabase.co' },
+  6: { url: 'https://qrduwnknzvlgofdffgpz.supabase.co' }
 };
 const BUCKET = 'public-uploads';
+const CODE_HINT = '输入正确的提取码后才能查看文件列表并下载。';
 function byId(id) { return document.getElementById(id); }
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -248,6 +282,7 @@ function fmtFull(value) {
 function encodePath(path) { return String(path).split('/').map(encodeURIComponent).join('/'); }
 function publicUrl(serverId, path) {
   const srv = SERVERS[serverId];
+  if (!srv) throw new Error('文件所在的存储仓库不存在');
   return srv.url.replace(/\/+$/, '') + '/storage/v1/object/public/' + encodeURIComponent(BUCKET) + '/' + encodePath(path);
 }
 function extOf(name) {
@@ -291,7 +326,7 @@ function saveBlob(blob, filename) {
   anchor.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
 }
-function tokenFromLocation() {
+function keyFromLocation() {
   const query = new URLSearchParams(location.search).get('s') || new URLSearchParams(location.search).get('token');
   if (query) return query.trim();
   let parts = location.pathname.split('/').filter(Boolean);
@@ -301,40 +336,188 @@ function tokenFromLocation() {
   if (first === 'index.html' || first === 'index.htm') return '';
   return first.trim();
 }
-const state = { token: tokenFromLocation(), info: null, downloading: false };
-function showMissing() {
-  byId('loading').hidden = true;
-  byId('fileBox').hidden = true;
-  byId('missing').hidden = false;
+const state = { key: keyFromLocation(), code: '', meta: null, files: [], downloading: false };
+function showOnly(id) {
+  ['loading', 'landing', 'missing', 'codeBox', 'filesBox'].forEach(function (x) { const node = byId(x); if (node) node.hidden = x !== id; });
 }
-function showError(message) {
-  const node = byId('error');
-  node.textContent = message;
-  node.hidden = false;
-}
-function clearError() { const node = byId('error'); node.textContent = ''; node.hidden = true; }
-function renderInfo(info) {
-  state.info = info;
-  byId('loading').hidden = true;
-  byId('missing').hidden = true;
-  byId('fileBox').hidden = false;
-  const type = typeInfo(info.name);
-  byId('typeBadge').textContent = type.badge;
-  byId('fileType').textContent = type.type;
-  byId('fileName').textContent = info.name;
-  byId('fileMeta').textContent = fmtBytes(info.size) + '  分享下载 ' + (Number(info.downloads) || 0) + ' 次';
-  const codeField = byId('codeField');
-  codeField.hidden = !info.requires_code;
-  if (info.requires_code) {
-    byId('codeInput').value = '';
-    byId('codeInput').addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); extract(); } });
+function clearCodeError() { const n = byId('codeError'); n.textContent = ''; n.hidden = true; }
+function clearError() { const n = byId('error'); n.textContent = ''; n.hidden = true; }
+function clearLandingError() { const n = byId('landingError'); n.textContent = ''; n.hidden = true; }
+function showCodeError(message) { const n = byId('codeError'); n.textContent = message; n.hidden = false; }
+function showError(message) { const n = byId('error'); n.textContent = message; n.hidden = false; }
+const STATUS = {
+  not_found: { title: '找不到此文件', text: '未找到此文件，文件可能已经删除或未分享。', hint: '请检查链接是否完整，或者联系分享你的同学。', home: true },
+  revoked: { title: '分享已失效', text: '这个分享已经被取消或失效，请联系分享你的同学重新生成。', hint: '如果这是别人发给你的链接，请让分享者重新分享。', home: false },
+  expired: { title: '文件已过期，无法下载', text: '这个分享链接已经过期，无法继续下载。', hint: '请联系分享你的同学重新生成分享。', home: false },
+  network: { title: '读取分享失败', text: '读取分享信息失败，请检查网络后重试。', hint: '', home: false }
+};
+function showStatus(reason) {
+  const info = STATUS[reason] || STATUS.network;
+  byId('statusTitle').textContent = info.title;
+  byId('statusText').textContent = info.text;
+  byId('statusHint').textContent = info.hint;
+  byId('statusHint').hidden = !info.hint;
+  showOnly('missing');
+  if (info.home) {
+    setTimeout(function () { if (!document.hidden) window.location.href = MAIN_URL; }, 6000);
   }
-  byId('extractBtn').textContent = '提取文件';
-  byId('expiryLine').textContent = info.expires_at ? '链接有效期至 ' + fmtFull(info.expires_at) : '链接长期有效';
-  if (!info.requires_code) {
-    setTimeout(function () { byId('extractBtn').focus(); }, 40);
-  } else {
-    setTimeout(function () { byId('codeInput').focus(); }, 40);
+}
+function showLanding(autoCode) {
+  showOnly('landing');
+  if (autoCode) byId('landingInput').value = autoCode;
+}
+function renderCodeBox(message) {
+  showOnly('codeBox');
+  clearCodeError();
+  byId('codeHint').textContent = state.meta && state.meta.count > 1 ? '这是一个多文件分享，输入正确提取码后才能查看文件列表。' : CODE_HINT;
+  if (state.code) byId('codeInput').value = state.code;
+  if (message) showCodeError(message);
+  setTimeout(function () { byId('codeInput').focus(); }, 40);
+}
+function renderFiles(payload) {
+  state.files = Array.isArray(payload.files) ? payload.files : [];
+  if (!state.files.length) { showStatus('not_found'); return; }
+  showOnly('filesBox');
+  clearError();
+  byId('progress').hidden = true;
+  const count = state.files.length;
+  byId('shareTitle').textContent = count === 1 ? state.files[0].name : '共 ' + count + ' 个文件';
+  byId('shareMeta').textContent = count === 1 ? typeInfo(state.files[0].name).type + ' · ' + fmtBytes(state.files[0].size) : '多个文件共用一个提取码，每个文件可单独下载';
+  byId('expiryLine').textContent = payload.expires_at ? '链接有效期至 ' + fmtFull(payload.expires_at) : '链接长期有效';
+  byId('fileList').innerHTML = state.files.map(function (f) {
+    const type = typeInfo(f.name);
+    return '<div class="share-file">'
+      + '<div class="share-file-badge">' + esc(type.badge) + '</div>'
+      + '<div class="share-file-info"><div class="share-file-name">' + esc(f.name) + '</div><div class="share-file-meta">' + esc(type.type) + ' · ' + esc(fmtBytes(f.size)) + '</div></div>'
+      + '<div class="share-file-actions"><button class="btn btn-primary btn-sm" type="button" data-share-file="' + esc(f.id) + '" data-share-name="' + esc(f.name) + '">下载</button></div>'
+      + '</div>';
+  }).join('');
+  byId('fileList').querySelectorAll('[data-share-file]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const file = state.files.find(function (f) { return f.id === btn.dataset.shareFile; });
+      if (file) downloadFile(file, btn);
+    });
+  });
+  setTimeout(function () {
+    const first = byId('fileList').querySelector('[data-share-file]');
+    if (first) first.focus();
+  }, 40);
+}
+function handleFailure(reason, where) {
+  if (reason === 'not_found') { showStatus('not_found'); return; }
+  if (reason === 'revoked') { showStatus('revoked'); return; }
+  if (reason === 'expired') { showStatus('expired'); return; }
+  if (reason === 'need_code') { renderCodeBox('请输入提取码'); return; }
+  if (reason === 'bad_code') { renderCodeBox('提取码不正确，请再试一次'); return; }
+  if (reason === 'locked') { renderCodeBox('尝试次数过多，请等待 10 分钟后再试'); return; }
+  if (where === 'code') showCodeError('提取失败，请稍后重试'); else showError('提取失败，请稍后重试');
+}
+async function verifyCode() {
+  clearCodeError();
+  const requires = !!(state.meta && state.meta.requires_code);
+  if (requires) {
+    const input = byId('codeInput').value.trim();
+    if (!input) { showCodeError('请输入提取码'); byId('codeInput').focus(); return; }
+    state.code = input;
+  }
+  const btn = byId('codeBtn');
+  const old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '正在验证…';
+  try {
+    const res = await rpc('resolve_share_v2', { p_key: state.key, p_code: state.code || null });
+    if (!res || !res.ok) { handleFailure(res && res.error, 'code'); return; }
+    renderFiles(res);
+  } catch (err) {
+    showCodeError(err && err.message ? err.message : '验证失败，请稍后重试');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+async function openKey(key) {
+  state.key = String(key || '').trim();
+  if (!state.key) { showLanding(); return; }
+  showOnly('loading');
+  try {
+    const meta = await rpc('get_share_meta', { p_key: state.key });
+    if (!meta || !meta.ok) { showStatus(meta && meta.error); return; }
+    state.meta = meta;
+    if (meta.requires_code) {
+      renderCodeBox();
+      if (state.code) verifyCode();
+      return;
+    }
+    const res = await rpc('resolve_share_v2', { p_key: state.key, p_code: null });
+    if (!res || !res.ok) { showStatus(res && res.error); return; }
+    renderFiles(res);
+  } catch (err) {
+    showStatus('network');
+  }
+}
+function parseShareInput(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return { error: '请输入提取码、分享链接或分享文案' };
+  let code = '';
+  const cm = text.match(/(?:提取码|密码|code)\s*[:：]?\s*([A-Za-z0-9]{4,12})/i);
+  if (cm) code = cm[1];
+  const urlMatch = text.match(/https?:\/\/[^\s，。；;、"'<>]+/i);
+  if (urlMatch) {
+    try {
+      const u = new URL(urlMatch[0]);
+      let key = u.searchParams.get('s') || u.searchParams.get('token') || '';
+      if (key) key = decodeURIComponent(key);
+      if (!key) {
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (parts.length) {
+          const last = decodeURIComponent(parts[parts.length - 1]);
+          if (last && last !== 'index.html' && last !== 'index.htm' && last !== 'share') key = last;
+        }
+      }
+      if (key) return { url: u, key: key, code: code };
+    } catch (err) {}
+  }
+  if (/^[a-f0-9]{16}$/i.test(text)) return { key: text, code: code };
+  return { text: text, code: code };
+}
+async function submitLanding() {
+  clearLandingError();
+  const raw = byId('landingInput').value;
+  const parsed = parseShareInput(raw);
+  if (parsed.error) { const n = byId('landingError'); n.textContent = parsed.error; n.hidden = false; return; }
+  const btn = byId('landingBtn');
+  btn.disabled = true;
+  btn.textContent = '识别中…';
+  try {
+    if (parsed.key) {
+      state.code = parsed.code || '';
+      await openKey(parsed.key);
+      return;
+    }
+    const text = parsed.text || '';
+    const meta = await rpc('get_share_meta', { p_key: text });
+    if (meta && meta.ok) {
+      state.code = parsed.code || '';
+      state.meta = meta;
+      if (meta.requires_code) { renderCodeBox(); if (state.code) verifyCode(); } else { await openKey(text); }
+      return;
+    }
+    if (/^[A-Za-z0-9]{4,12}$/.test(text)) {
+      const found = await rpc('share_find_by_code', { p_code: text });
+      if (found && found.ok) {
+        state.code = text;
+        await openKey(found.key);
+        return;
+      }
+    }
+    showStatus('not_found');
+  } catch (err) {
+    const n = byId('landingError');
+    n.textContent = err && err.message ? err.message : '识别失败，请稍后重试';
+    n.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '识别并打开';
   }
 }
 async function downloadFromParts(file) {
@@ -344,17 +527,21 @@ async function downloadFromParts(file) {
   const fill = byId('progressFill');
   const text = byId('progressText');
   progress.hidden = false;
+  fill.style.width = '0%';
+  text.textContent = '正在准备下载：' + file.name;
   const chunks = [];
   let done = 0;
   for (let i = 0; i < parts.length; i += 1) {
     const part = parts[i];
-    const res = await fetch(publicUrl(part.s, part.p), { cache: 'no-store' });
+    let res;
+    try { res = await fetch(publicUrl(part.s, part.p), { cache: 'no-store' }); }
+    catch (err) { throw new Error('第 ' + (i + 1) + '/' + parts.length + ' 个分片下载失败（网络错误）'); }
     if (!res.ok) throw new Error('第 ' + (i + 1) + '/' + parts.length + ' 个分片下载失败（HTTP ' + res.status + '）');
     chunks.push(await res.blob());
     done += Number(part.n) || 0;
     const pct = file.size ? Math.min(100, (done / file.size) * 100) : 100;
     fill.style.width = pct.toFixed(2) + '%';
-    text.textContent = '正在提取 ' + (i + 1) + ' / ' + parts.length + ' 片';
+    text.textContent = '正在提取 ' + (i + 1) + ' / ' + parts.length + ' 片 · ' + file.name;
   }
   const blob = new Blob(chunks, { type: file.mime || 'application/octet-stream' });
   if (Number(blob.size) !== Number(file.size)) throw new Error('合并后的文件大小与记录不一致');
@@ -362,56 +549,46 @@ async function downloadFromParts(file) {
   fill.style.width = '100%';
   text.textContent = '提取完成，下载已开始：' + file.name;
 }
-async function extract() {
+async function downloadFile(file, btn) {
   if (state.downloading) return;
   clearError();
-  const requiresCode = !!(state.info && state.info.requires_code);
-  const code = requiresCode ? byId('codeInput').value.trim() : '';
-  if (requiresCode && !code) { showError('请输入提取码'); byId('codeInput').focus(); return; }
-  const btn = byId('extractBtn');
   state.downloading = true;
+  const old = btn.textContent;
   btn.disabled = true;
   btn.textContent = '正在提取…';
   try {
-    const result = await rpc('resolve_share', { p_token: state.token, p_code: code || null });
-    if (!result || !result.ok) {
-      const reason = result && result.error;
-      if (reason === 'not_found') { state.downloading = false; btn.disabled = false; btn.textContent = '提取文件'; showMissing(); return; }
-      if (reason === 'need_code') throw new Error('请输入提取码');
-      if (reason === 'bad_code') throw new Error('提取码不正确，请再试一次');
-      if (reason === 'locked') throw new Error('尝试次数过多，请等待 10 分钟后再试');
-      throw new Error('提取失败，请稍后重试');
+    const res = await rpc('share_download_v2', { p_key: state.key, p_code: state.code || null, p_file_id: file.id });
+    if (!res || !res.ok) {
+      const reason = res && res.error;
+      if (reason === 'bad_code' || reason === 'locked' || reason === 'need_code') {
+        if (reason === 'bad_code') state.code = '';
+        handleFailure(reason, 'download');
+        return;
+      }
+      handleFailure(reason, 'download');
+      return;
     }
-    await downloadFromParts(result.file);
-    btn.textContent = '已开始下载';
-    toastDone();
-    state.downloading = false;
+    const target = (res.files || []).find(function (f) { return f.id === file.id; }) || (res.files || [])[0];
+    if (!target) throw new Error('文件已不存在或已被删除');
+    await downloadFromParts(target);
+    btn.textContent = '再次下载';
   } catch (err) {
+    showError(err && err.message ? err.message : '下载失败，请稍后重试');
+    btn.textContent = old;
+  } finally {
     state.downloading = false;
     btn.disabled = false;
-    btn.textContent = '提取文件';
-    showError(err && err.message ? err.message : '提取失败，请稍后重试');
   }
 }
-function toastDone() {
-  const btn = byId('extractBtn');
-  btn.disabled = false;
-  btn.textContent = '再次提取';
+async function init() {
+  byId('landingBtn').addEventListener('click', submitLanding);
+  byId('landingInput').addEventListener('keydown', function (event) { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); submitLanding(); } });
+  byId('codeBtn').addEventListener('click', verifyCode);
+  byId('codeInput').addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); verifyCode(); } });
+  byId('homeLink').setAttribute('href', MAIN_URL);
+  if (state.key) { await openKey(state.key); } else { showLanding(); }
 }
-(async function init() {
-  if (!state.token || !/^[a-f0-9]{16}$/i.test(state.token)) { showMissing(); return; }
-  try {
-    const info = await rpc('get_share_info', { p_token: state.token });
-    if (!info || !info.found) { showMissing(); return; }
-    renderInfo(info);
-  } catch (err) {
-    byId('loading').hidden = true;
-    byId('missing').hidden = false;
-    const p = byId('missing').querySelector('p');
-    if (p) p.textContent = '读取分享失败，请检查网络后重试。';
-  }
-})();
-byId('extractBtn').addEventListener('click', extract);
+init();
 </script>
 </body>
 </html>

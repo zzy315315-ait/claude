@@ -432,6 +432,19 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 }
 @media (prefers-reduced-motion: reduce) { .ad-track { animation: none; } }
 </style>
+<style>
+.share-targets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.share-chip { display: inline-block; max-width: 100%; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+.share-group { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.share-group:last-child { border-bottom: 0; padding-bottom: 0; }
+.share-group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.share-group-title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.share-group-sub { color: var(--ink-3); font-size: 12px; font-family: var(--font-mono); }
+.share-record { padding: 10px; margin-top: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.share-key { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.share-record-meta { margin-top: 4px; color: var(--ink-2); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.share-record-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -443,12 +456,6 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </header>
 
 <main id="guestView" class="guest">
-  <section class="ad-marquee" aria-label="广告">
-    <div class="ad-track">
-      <span>广告 · 免费云空间 100GB</span><span>稳定不跑路</span><span>空间够大</span><span>免费 100MB 到 100GB</span><span>多线程下载</span><span>不限速</span>
-      <span>广告 · 免费云空间 100GB</span><span>稳定不跑路</span><span>空间够大</span><span>免费 100MB 到 100GB</span><span>多线程下载</span><span>不限速</span>
-    </div>
-  </section>
   <section class="hero">
     <div class="hero-copy">
       <h1 class="hero-title">小飞棍<span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg></span><br>网盘</h1>
@@ -539,7 +546,9 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
         <button class="btn btn-sm" type="button" data-action="refresh">刷新</button>
         <span class="toolbar-spacer"></span>
         <span class="selected-text" id="mineSelected">已选 0 个</span>
+        <button class="btn btn-sm" type="button" data-action="share-selected">分享选中</button>
         <button class="btn btn-sm" type="button" data-action="batch-download">批量下载</button>
+        <button class="btn btn-sm" type="button" data-action="open-share-manager">分享管理</button>
       </div>
       <div id="mineCrumb" class="breadcrumb"></div>
       <div class="dropzone-sm" id="mineDrop" data-action="pick-mine" role="button" tabindex="0" aria-label="拖拽文件到此处上传">
@@ -609,7 +618,7 @@ const CONFIG = {
   partSize: 45 * 1024 * 1024,
   emailDomain: 'example.com',
   loginAliases: { zzy0605: 'zzy0605@qq.com' },
-  shareOrigin: 'https://gun-mu.pages.dev'
+  shareOrigin: 'https://flystick.pages.dev/share'
 };
 const SERVER_MAP = {};
 CONFIG.servers.forEach(function (srv) { SERVER_MAP[srv.id] = srv; });
@@ -622,7 +631,7 @@ const ACTION_LABELS = {
   download: '下载文件', create_folder: '新建文件夹', rename_folder: '重命名文件夹', delete_folder: '删除文件夹',
   create_share: '创建分享', revoke_share: '撤销分享', share_download: '分享下载', share_code_fail: '提取码错误',
   friend_request: '好友申请', friend_accept: '通过好友申请', friend_reject: '拒绝好友申请', friend_remove: '删除好友',
-  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户', otp_login: '一次性密码登录', otp_login_fail: '一次性密码登录失败'
+  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户', otp_login: '一次性密码登录', otp_login_fail: '一次性密码登录失败', admin_share_revoke: '管理员撤销分享', admin_share_restore: '管理员恢复分享', admin_share_delete: '管理员删除分享'
 };
 const state = {
   token: null, refreshToken: null, expiresAt: 0, userId: null, profile: null,
@@ -1137,6 +1146,7 @@ function renderFileTable(container, files, folders, isPool) {
         + '<span class="file-size">—</span>'
         + '<span class="file-time">' + esc(fmtWhen(folder.created_at)) + '</span>'
         + '<div class="file-actions">'
+        + '<button class="link-btn" type="button" data-action="share-folder" data-id="' + esc(folder.id) + '">分享</button>'
         + '<button class="link-btn" type="button" data-action="rename-folder" data-id="' + esc(folder.id) + '">重命名</button>'
         + '<button class="link-btn danger" type="button" data-action="delete-folder" data-id="' + esc(folder.id) + '">删除</button>'
         + '</div></div>';
@@ -1766,7 +1776,7 @@ async function loadAdminData() {
     restGet('cloud_files', 'select=*&order=created_at.desc'),
     restGet('folders', 'select=*&order=created_at.desc'),
     restGet('profiles', 'select=*&order=uid.asc'),
-    restGet('file_shares', 'select=*&order=created_at.desc'),
+    rpc('list_share_records', { p_all: true }),
     restGet('audit_logs', 'select=*&order=created_at.desc&limit=500'),
     loadUsage(),
     isSuper() ? rpc('superadmin_list_otps', {}) : Promise.resolve([])
@@ -1925,18 +1935,7 @@ function renderAdminBody() {
     return;
   }
   if (state.adminTab === 'shares') {
-    const now = Date.now();
-    root.innerHTML = '<div class="table-wrap"><table class="admin-table"><thead><tr><th>文件</th><th>创建人</th><th>提取码</th><th>下载</th><th>有效期</th><th>状态</th><th>操作</th></tr></thead><tbody>'
-      + (d.shares.length ? d.shares.map(function (s) {
-        const file = d.files.find(function (f) { return f.id === s.file_id; });
-        const expired = s.expires_at && new Date(s.expires_at).getTime() <= now;
-        const status = s.revoked_at ? '已撤销' : expired ? '已过期' : '有效';
-        return '<tr><td>' + esc(file ? file.name : '文件已删除') + '<br><span class="tiny">' + esc(s.token) + '</span></td>'
-          + '<td>' + esc(adminProfileName(s.created_by)) + '</td><td>' + (s.code_hash ? '有' : '无') + '</td><td>' + esc(String(s.downloads || 0)) + '</td>'
-          + '<td>' + esc(s.expires_at ? fmtFull(s.expires_at) : '永久') + '</td><td>' + esc(status) + '</td>'
-          + '<td>' + (status === '有效' ? '<button class="link-btn danger" type="button" data-action="admin-share-revoke" data-id="' + esc(s.id) + '">撤销</button>' : '—') + '</td></tr>';
-      }).join('') : '<tr><td colspan="7"><span class="muted">还没有分享记录。</span></td></tr>')
-      + '</tbody></table></div>';
+    root.innerHTML = renderShareGroups(d.shares || [], true);
     return;
   }
 }
@@ -2083,42 +2082,146 @@ function openDeleteFolder(folder) {
     await loadCore(); renderMine(); toast('已删除文件夹：' + folder.name, 'success');
   });
 }
-function shareBaseFor(file) {
-  const parts = (file && Array.isArray(file.parts)) ? file.parts : [];
-  const onNewRepo = parts.some(function (p) { return Number(p && p.s) > 2; });
-  return onNewRepo ? 'https://flystick.pages.dev/share' : CONFIG.shareOrigin;
+function hasVip() {
+  if (!state.profile) return false;
+  if (state.profile.role === 'superadmin') return true;
+  if (state.profile.vip_forever) return true;
+  return !!(state.profile.vip_until && new Date(state.profile.vip_until).getTime() > Date.now());
 }
-function openShare(file) {
-  const shareBase = shareBaseFor(file);
+function shareLinkFor(key) {
+  const base = CONFIG.shareOrigin.replace(/\/+$/, '');
+  if (base.indexOf('/share') >= 0) return base + '/?s=' + encodeURIComponent(key || '');
+  return base + '/' + encodeURIComponent(key || '');
+}
+function shareRemaining(expiresAt) {
+  if (!expiresAt) return '永久有效';
+  const ms = new Date(expiresAt).getTime() - Date.now();
+  if (ms <= 0) return '已过期';
+  const mins = Math.floor(ms / 60000);
+  const days = Math.floor(mins / 1440);
+  const hours = Math.floor((mins % 1440) / 60);
+  const m = mins % 60;
+  return (days ? days + ' 天 ' : '') + (hours ? hours + ' 小时 ' : '') + m + ' 分钟';
+}
+function shareStatusOf(s) {
+  if (s.revoked_at) return '已失效';
+  if (s.expires_at && new Date(s.expires_at).getTime() <= Date.now()) return '已过期';
+  return '有效';
+}
+function collectFolderFileIds(folderId, out) {
+  myFolders().forEach(function (f) { if ((f.parent_id || null) === folderId) collectFolderFileIds(f.id, out); });
+  myFiles().forEach(function (f) { if ((f.folder_id || null) === folderId) out.push(f.id); });
+}
+function openShare(inputFiles) {
+  if (!state.profile) { openLogin(); return; }
+  const files = (Array.isArray(inputFiles) ? inputFiles : [inputFiles]).filter(Boolean);
+  if (!files.length) { toast('没有可分享的文件', 'error'); return; }
+  const total = files.reduce(function (sum, f) { return sum + (Number(f.size) || 0); }, 0);
+  const multi = files.length > 1;
+  const vip = hasVip();
+  const names = files.slice(0, 5).map(function (f) { return esc(f.name); }).join('、') + (files.length > 5 ? ' 等 ' + files.length + ' 个文件' : '');
+  const defaultCode = multi ? randomCode() : '';
   const body = '<form id="shareForm">'
-    + '<p class="hint">给「' + esc(file.name) + '」生成分享链接。链接会使用 ' + esc(shareBase) + '。</p>'
-    + '<div class="field"><label for="shareCode">提取码（留空则无需提取码）</label><div class="btn-row"><input id="shareCode" type="text" maxlength="12" autocomplete="off" placeholder="4-12 位字母或数字" style="flex:1 1 140px"><button class="btn btn-sm" type="button" id="shareCodeRandom">随机生成</button></div></div>'
-    + '<div class="field"><label for="shareExpiry">有效期</label><select id="shareExpiry"><option value="">永久有效</option><option value="24">1 天</option><option value="168">7 天</option><option value="720">30 天</option></select></div>'
+    + '<p class="hint">将分享 ' + files.length + ' 个文件（共 ' + esc(fmtBytes(total)) + '）：' + names + '</p>'
+    + '<div class="field"><label for="shareCode">提取码' + (multi ? '（多文件必填，多个文件共用一个提取码）' : '（留空则无需提取码）') + '</label>'
+    + '<div class="btn-row"><input id="shareCode" type="text" maxlength="12" autocomplete="off" placeholder="4-12 位字母或数字" value="' + esc(defaultCode) + '" style="flex:1 1 140px"><button class="btn btn-sm" type="button" id="shareCodeRandom">随机生成</button><button class="btn btn-sm" type="button" id="shareCodeClear">清空</button></div></div>'
+    + '<div class="field"><label for="shareExpiry">有效期</label><select id="shareExpiry"><option value="">永久有效</option><option value="10">10 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">1 小时</option><option value="1440">1 天</option><option value="525600">1 年</option></select></div>'
+    + (vip ? '<div class="field"><label for="shareSlug">自定义分享后缀（VIP，可留空）</label><input id="shareSlug" type="text" maxlength="500" autocomplete="off" placeholder="例如：我的资料"><p class="hint">最长 500 字符，支持中文；不能包含斜杠、问号、井号或空白字符；自定义后缀只能使用一次。</p></div>' : '')
     + '<p class="form-error" id="shareError" hidden></p>'
     + '</form>';
-  openModal(modalShell('分享文件', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="shareForm" id="shareSubmit">生成链接</button>'));
+  openModal(modalShell(multi ? '分享 ' + files.length + ' 个文件' : '分享文件', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="shareForm" id="shareSubmit">生成链接</button>'));
   byId('shareCodeRandom').addEventListener('click', function () { byId('shareCode').value = randomCode(); });
+  byId('shareCodeClear').addEventListener('click', function () { byId('shareCode').value = ''; byId('shareCode').focus(); });
   byId('shareForm').addEventListener('submit', async function (event) {
     event.preventDefault();
     const err = byId('shareError'); err.hidden = true;
     const code = byId('shareCode').value.trim();
-    const hours = byId('shareExpiry').value ? Number(byId('shareExpiry').value) : null;
+    const expiryVal = byId('shareExpiry').value;
+    const expires = expiryVal ? Number(expiryVal) : null;
+    const slugEl = byId('shareSlug');
+    const slug = slugEl ? slugEl.value.trim() : '';
+    if (multi && !code) { err.textContent = '多个文件分享必须设置提取码'; err.hidden = false; byId('shareCode').focus(); return; }
     if (code && !/^[A-Za-z0-9]{4,12}$/.test(code)) { err.textContent = '提取码需为 4-12 位字母或数字'; err.hidden = false; return; }
+    if (slug && slug.length > 500) { err.textContent = '自定义链接最长 500 个字符'; err.hidden = false; return; }
     const btn = byId('shareSubmit'); btn.disabled = true; btn.textContent = '生成中…';
     try {
-      const created = await rpc('create_share', { p_file_id: file.id, p_code: code || null, p_expires_hours: hours });
-      const link = (shareBase === CONFIG.shareOrigin ? shareBase.replace(/\/+$/, '') + '/' : shareBase.replace(/\/+$/, '') + '/?s=') + created.token;
-      const message = '我用【小飞棍网盘】给你分享了一个文件，点击下方链接即可查看\n' + link;
+      const created = await rpc('create_share_v2', {
+        p_file_ids: files.map(function (f) { return f.id; }),
+        p_code: code || null,
+        p_expires_minutes: expires,
+        p_slug: slug || null
+      });
+      const link = shareLinkFor(created.key || created.slug || created.token);
+      const message = '我用【小飞棍网盘】给你分享了' + (multi ? '多个文件' : '一个文件') + '，点击下方链接即可查看\n' + link + (code ? '\n提取码：' + code : '');
       const result = '<div class="share-link">' + esc(link) + '</div>'
+        + (created.slug ? '<p class="hint">自定义后缀：' + esc(created.slug) + '</p>' : '')
         + (code ? '<div class="share-code">' + esc(code) + '</div><p class="hint">提取码只在这里显示一次，请单独告诉对方。</p>' : '<p class="hint">这个分享没有提取码，对方打开链接即可下载。</p>')
+        + '<p class="hint">' + (created.expires_at ? '有效期至 ' + esc(fmtFull(created.expires_at)) : '永久有效') + '</p>'
         + '<div class="share-message" id="shareMessage">' + esc(message) + '</div>'
         + '<div class="btn-row"><button class="btn btn-primary btn-sm" type="button" id="copyShareMessage">复制分享文案</button>' + (code ? '<button class="btn btn-sm" type="button" id="copyShareCode">复制提取码</button>' : '') + '<button class="btn btn-sm" type="button" id="copyShareLink">复制链接</button></div>';
-      openModal(modalShell('分享已生成', '', result, '<button class="btn" type="button" data-action="close-modal">完成</button>'));
+      openModal(modalShell('分享已生成', '', result, '<button class="btn" type="button" data-action="close-modal">完成</button><button class="btn btn-sm" type="button" data-action="open-share-manager">分享管理</button>'));
       byId('copyShareMessage').addEventListener('click', function () { copyText(message, '分享文案已复制'); });
       byId('copyShareLink').addEventListener('click', function () { copyText(link, '链接已复制'); });
       if (code) byId('copyShareCode').addEventListener('click', function () { copyText(code, '提取码已复制'); });
     } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '生成链接'; }
   });
+}
+function shareRecordLine(s, adminMode) {
+  const link = shareLinkFor(s.key || s.slug || s.token);
+  const status = shareStatusOf(s);
+  const cls = status === '有效' ? 'state-on' : 'state-off';
+  const items = s.items || [];
+  return '<div class="share-record">'
+    + '<div class="share-key">' + esc(link) + '</div>'
+    + '<div class="share-record-meta"><span class="' + cls + '">' + esc(status) + '</span> · '
+    + (s.has_code ? '有提取码' : '无提取码') + ' · 下载 ' + esc(String(s.downloads || 0)) + ' 次 · 创建于 ' + esc(fmtFull(s.created_at))
+    + ' · ' + (s.expires_at ? '到期 ' + esc(fmtFull(s.expires_at)) + '（剩余 ' + esc(shareRemaining(s.expires_at)) + '）' : '永久有效')
+    + '</div>'
+    + '<div class="share-record-actions">'
+    + (status === '有效' ? '<button class="btn btn-sm" type="button" data-action="sm-copy" data-link="' + esc(link) + '">复制链接</button>' : '')
+    + (!adminMode && status === '有效' ? '<button class="btn btn-sm btn-danger" type="button" data-action="sm-revoke" data-id="' + esc(s.id) + '">取消分享</button>' : '')
+    + (adminMode ? (status === '有效'
+        ? '<button class="btn btn-sm btn-danger" type="button" data-action="admin-share-revoke" data-id="' + esc(s.id) + '">撤销</button>'
+        : '<button class="btn btn-sm" type="button" data-action="admin-share-restore" data-id="' + esc(s.id) + '">恢复有效</button>')
+      + '<button class="btn btn-sm btn-danger" type="button" data-action="admin-share-delete" data-id="' + esc(s.id) + '">删除</button>' : '')
+    + '</div></div>';
+}
+function renderShareGroups(shares, adminMode) {
+  if (!shares || !shares.length) return '<div class="empty">' + (adminMode ? '还没有分享记录。' : '你还没有创建过分享。') + '</div>';
+  const groups = {};
+  const order = [];
+  shares.forEach(function (s) {
+    const items = s.items || [];
+    const key = items.length === 1 ? ('f:' + items[0].id) : ('s:' + s.id);
+    if (!groups[key]) {
+      const title = items.length === 1 ? items[0].name : (items.length ? items[0].name + ' 等 ' + items.length + ' 个文件' : '文件已删除');
+      groups[key] = { items: items, shares: [] };
+      order.push(key);
+    }
+    groups[key].shares.push(s);
+  });
+  return order.map(function (key) {
+    const g = groups[key];
+    const active = g.shares.filter(function (x) { return shareStatusOf(x) === '有效'; }).length;
+    return '<div class="share-group">'
+      + '<div class="share-group-head"><div class="share-group-title">' + esc(g.items.length === 1 ? g.items[0].name : (g.items.length ? g.items[0].name + ' 等 ' + g.items.length + ' 个文件' : '文件已删除')) + '</div>'
+      + '<div class="share-group-sub">共 ' + g.shares.length + ' 个分享链接 · 有效 ' + active + ' 个</div></div>'
+      + (g.items.length > 1 ? '<div class="share-targets">' + g.items.map(function (i) { return '<span class="share-chip">' + esc(i.name) + '</span>'; }).join('') + '</div>' : '')
+      + g.shares.map(function (s) { return shareRecordLine(s, adminMode); }).join('')
+      + '</div>';
+  }).join('');
+}
+async function openShareManager() {
+  if (!state.profile) { openLogin(); return; }
+  openModal(modalShell('分享管理', '同一个文件的多个分享会合并显示；取消后链接立刻失效，记录仍保留在这里。', '<div id="shareManagerBody"><div class="empty">正在读取分享记录…</div></div>', '<button class="btn" type="button" data-action="close-modal">关闭</button>'));
+  try {
+    const shares = await rpc('list_share_records', { p_all: false });
+    const body = byId('shareManagerBody');
+    if (body) body.innerHTML = renderShareGroups(shares || [], false);
+  } catch (e) {
+    const body = byId('shareManagerBody');
+    if (body) body.innerHTML = '<div class="empty">读取失败：' + esc(errorMessage(e)) + '</div>';
+  }
 }
 function resetPicker(dest) {
   state.pickDest = dest;
@@ -2512,11 +2615,37 @@ async function handleAction(action, el) {
   if (action === 'pick-mine') { if (!state.profile) { openLogin(); return; } resetPicker('personal'); return; }
   if (action === 'refresh') { await switchView(state.view); toast('已刷新', 'success'); return; }
   if (action === 'batch-download') { await batchDownload(); return; }
+  if (action === 'share-selected') {
+    if (state.view !== 'mine') { toast('请在“我的云盘”里勾选文件后分享', 'error'); return; }
+    const picked = myFiles().filter(function (f) { return state.selected.has(f.id); });
+    if (!picked.length) { toast('请先勾选要分享的文件', 'error'); return; }
+    openShare(picked);
+    return;
+  }
+  if (action === 'share-folder') {
+    const ids = [];
+    collectFolderFileIds(el.dataset.id || null, ids);
+    const picked = ids.map(findFile).filter(Boolean);
+    if (!picked.length) { toast('这个文件夹里还没有文件可以分享', 'error'); return; }
+    openShare(picked);
+    return;
+  }
+  if (action === 'open-share-manager') { await openShareManager(); return; }
+  if (action === 'sm-copy') { copyText(el.dataset.link || '', '链接已复制'); return; }
+  if (action === 'sm-revoke') {
+    openConfirm('取消分享', '取消后这个分享链接立即失效，记录仍保留在分享管理中。', '取消分享', true, async function () {
+      const shareId = el.dataset.id;
+      await rpc('revoke_share', { p_share_id: shareId });
+      toast('分享已取消', 'success');
+      setTimeout(function () { openShareManager(); }, 80);
+    });
+    return;
+  }
   if (action === 'new-folder') { openNewFolder(); return; }
   if (action === 'open-folder') { state.folderId = el.dataset.id || null; state.uploadFolderId = state.folderId; state.selected.clear(); renderMine(); return; }
   if (action === 'download') { await downloadFileById(el.dataset.id, false); return; }
   if (action === 'claim') { const f = findFile(el.dataset.id); if (f) openClaim(f); return; }
-  if (action === 'share') { const f = findFile(el.dataset.id); if (f) openShare(f); return; }
+  if (action === 'share') { const f = findFile(el.dataset.id); if (f) openShare([f]); return; }
   if (action === 'rename') { const f = findFile(el.dataset.id); if (f) openRenameFile(f); return; }
   if (action === 'move') { const f = findFile(el.dataset.id); if (f) openMove(f); return; }
   if (action === 'delete') { const f = findFile(el.dataset.id); if (f) openDeleteFile(f); return; }
@@ -2632,8 +2761,22 @@ async function handleAction(action, el) {
   }
   if (action === 'admin-share-revoke') {
     openConfirm('撤销分享', '撤销后这个链接立刻失效。', '撤销', true, async function () {
-      await rpc('revoke_share', { p_share_id: el.dataset.id });
+      await rpc('admin_share_action', { p_share_id: el.dataset.id, p_action: 'revoke' });
       await loadAdminData(); renderAdminBody(); toast('分享已撤销', 'success');
+    });
+    return;
+  }
+  if (action === 'admin-share-restore') {
+    openConfirm('恢复分享', '恢复后这个分享链接重新有效；如果已经过期，会自动延长 7 天。', '恢复有效', false, async function () {
+      await rpc('admin_share_action', { p_share_id: el.dataset.id, p_action: 'restore' });
+      await loadAdminData(); renderAdminBody(); toast('分享已恢复有效', 'success');
+    });
+    return;
+  }
+  if (action === 'admin-share-delete') {
+    openConfirm('删除分享记录', '删除后链接永久失效，记录会被删除，被占用的自定义后缀也会释放。', '删除', true, async function () {
+      await rpc('admin_share_action', { p_share_id: el.dataset.id, p_action: 'delete' });
+      await loadAdminData(); renderAdminBody(); toast('分享记录已删除', 'success');
     });
     return;
   }
