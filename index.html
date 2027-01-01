@@ -618,7 +618,7 @@ const CONFIG = {
   partSize: 45 * 1024 * 1024,
   emailDomain: 'example.com',
   loginAliases: { zzy0605: 'zzy0605@qq.com' },
-  shareOrigin: 'https://flystick.pages.dev/share'
+  shareOrigin: 'https://gun-mu.pages.dev'
 };
 const SERVER_MAP = {};
 CONFIG.servers.forEach(function (srv) { SERVER_MAP[srv.id] = srv; });
@@ -716,6 +716,15 @@ function randomCode() {
   else for (let i = 0; i < 4; i += 1) bytes[i] = Math.floor(Math.random() * 10);
   let out = '';
   for (let i = 0; i < 4; i += 1) out += String(bytes[i] % 10);
+  return out;
+}
+function randomShareCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(6);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 6; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  let out = '';
+  for (let i = 0; i < 6; i += 1) out += chars[bytes[i] % chars.length];
   return out;
 }
 function encodePath(path) { return String(path).split('/').map(encodeURIComponent).join('/'); }
@@ -2120,7 +2129,7 @@ function openShare(inputFiles) {
   const multi = files.length > 1;
   const vip = hasVip();
   const names = files.slice(0, 5).map(function (f) { return esc(f.name); }).join('、') + (files.length > 5 ? ' 等 ' + files.length + ' 个文件' : '');
-  const defaultCode = multi ? randomCode() : '';
+  const defaultCode = multi ? randomShareCode() : '';
   const body = '<form id="shareForm">'
     + '<p class="hint">将分享 ' + files.length + ' 个文件（共 ' + esc(fmtBytes(total)) + '）：' + names + '</p>'
     + '<div class="field"><label for="shareCode">提取码' + (multi ? '（多文件必填，多个文件共用一个提取码）' : '（留空则无需提取码）') + '</label>'
@@ -2130,7 +2139,7 @@ function openShare(inputFiles) {
     + '<p class="form-error" id="shareError" hidden></p>'
     + '</form>';
   openModal(modalShell(multi ? '分享 ' + files.length + ' 个文件' : '分享文件', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="shareForm" id="shareSubmit">生成链接</button>'));
-  byId('shareCodeRandom').addEventListener('click', function () { byId('shareCode').value = randomCode(); });
+  byId('shareCodeRandom').addEventListener('click', function () { byId('shareCode').value = randomShareCode(); });
   byId('shareCodeClear').addEventListener('click', function () { byId('shareCode').value = ''; byId('shareCode').focus(); });
   byId('shareForm').addEventListener('submit', async function (event) {
     event.preventDefault();
@@ -2152,7 +2161,7 @@ function openShare(inputFiles) {
         p_slug: slug || null
       });
       const link = shareLinkFor(created.key || created.slug || created.token);
-      const message = '我用【小飞棍网盘】给你分享了' + (multi ? '多个文件' : '一个文件') + '，点击下方链接即可查看\n' + link + (code ? '\n提取码：' + code : '');
+      const message = '我用小飞棍网盘给你分享了' + (multi ? '多个文件' : '一个文件') + '，点击链接即可查看。\n' + link + (code ? '\n提取码：' + code : '');
       const result = '<div class="share-link">' + esc(link) + '</div>'
         + (created.slug ? '<p class="hint">自定义后缀：' + esc(created.slug) + '</p>' : '')
         + (code ? '<div class="share-code">' + esc(code) + '</div><p class="hint">提取码只在这里显示一次，请单独告诉对方。</p>' : '<p class="hint">这个分享没有提取码，对方打开链接即可下载。</p>')
@@ -2174,7 +2183,7 @@ function shareRecordLine(s, adminMode) {
   return '<div class="share-record">'
     + '<div class="share-key">' + esc(link) + '</div>'
     + '<div class="share-record-meta"><span class="' + cls + '">' + esc(status) + '</span> · '
-    + (s.has_code ? '有提取码' : '无提取码') + ' · 下载 ' + esc(String(s.downloads || 0)) + ' 次 · 创建于 ' + esc(fmtFull(s.created_at))
+    + (adminMode && s.created_by_name ? '创建人 ' + esc(s.created_by_name) + ' · ' : '') + (s.has_code ? '有提取码' : '无提取码') + ' · 下载 ' + esc(String(s.downloads || 0)) + ' 次 · 创建于 ' + esc(fmtFull(s.created_at))
     + ' · ' + (s.expires_at ? '到期 ' + esc(fmtFull(s.expires_at)) + '（剩余 ' + esc(shareRemaining(s.expires_at)) + '）' : '永久有效')
     + '</div>'
     + '<div class="share-record-actions">'
