@@ -383,6 +383,55 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .upload-target .select { max-width: 150px; }
 }
 </style>
+<style>
+@keyframes ad-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ad-marquee { overflow: hidden; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 6px; margin-bottom: 18px; }
+.ad-track { display: flex; width: max-content; gap: 28px; padding: 9px 18px; font-size: 13px; white-space: nowrap; animation: ad-scroll 28s linear infinite; }
+.ad-track span { flex: 0 0 auto; }
+.fixed-showcase { margin-top: clamp(28px, 4vw, 52px); border-top: 1px solid var(--line); padding-top: 18px; }
+.showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.showcase-head h2 { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.1; }
+.fixed-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, minmax(0, 1fr))); gap: 12px; }
+.fixed-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 14px; }
+.fixed-item h3 { margin: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.fixed-item .meta { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
+.ad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.ad-grid article { padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.ad-grid h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 19px; font-weight: 800; }
+.ad-grid p { margin: 0 0 10px; color: var(--ink-2); font-size: 13px; line-height: 1.65; }
+.notice-bar { margin-top: 20px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+.home-banner { border: 1px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.home-banner h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); font-weight: 800; }
+.home-banner p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; line-height: 1.7; max-width: 70ch; }
+.mobile-bar { display: none; }
+.avatar img, .u-avatar img, .msg-avatar img, .channel-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+@media (max-width: 860px) {
+  .ad-grid { grid-template-columns: minmax(0, 1fr); }
+  .topbar { flex-wrap: wrap; }
+  .content { overflow-x: clip; }
+  .file-table { overflow-x: auto; }
+  .file-head { display: none; }
+  .file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .file-check { order: 1; }
+  .file-kind { order: 2; }
+  .file-name { order: 3; flex: 1 1 150px; }
+  .file-size, .file-time { display: none; }
+  .file-actions { order: 4; width: 100%; justify-content: flex-start; }
+  .toolbar-spacer { flex-basis: 100%; height: 0; }
+  .chat-form { flex-wrap: wrap; }
+  .chat-input { min-width: 0; flex: 1 1 160px; }
+  .chat-panel { height: calc(100dvh - 330px); min-height: 320px; }
+  .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--surface); border-top: 1px solid var(--ink); padding: 6px calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); gap: 4px; justify-content: space-around; align-items: stretch; }
+  .mobile-bar button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 8px 2px; border-radius: 6px; white-space: nowrap; }
+  .mobile-bar button:active { background: var(--paper-2); color: var(--ink); }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .upload-tray { bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141310; --paper-2: #1f1d18; --surface: #1a1814; --surface-2: #24211b; --ink: #f2eee4; --ink-2: #c9c1b3; --ink-3: #9d9586; --line: #3b362d; --line-2: #554e40; --accent: #e36a3d; --accent-2: #f08a62; --leaf: #6fb08c; --warn: #d8a25e; --danger: #ff8175; --scrim: rgba(0, 0, 0, 0.72); --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) { .ad-track { animation: none; } }
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -394,9 +443,22 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </header>
 
 <main id="guestView" class="guest">
+  <section class="ad-marquee" aria-label="广告">
+    <div class="ad-track">
+      <span>广告 · 免费云空间 100GB</span><span>稳定不跑路</span><span>空间够大</span><span>免费 100MB 到 100GB</span><span>多线程下载</span><span>不限速</span>
+      <span>广告 · 免费云空间 100GB</span><span>稳定不跑路</span><span>空间够大</span><span>免费 100MB 到 100GB</span><span>多线程下载</span><span>不限速</span>
+    </div>
+  </section>
   <section class="hero">
     <div class="hero-copy">
       <h1 class="hero-title">小飞棍<span class="hero-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 23 20 9"/><path d="M14 25c6-1 10-5 12-11" stroke-width="2"/><circle cx="27" cy="9" r="2" fill="currentColor" stroke="none"/></svg></span><br>网盘</h1>
+      <p class="hero-lead">免费云空间 100GB，稳定不跑路。免费 100MB 到 100GB，多线程下载，不限速。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-action="pick-pool">立即上传</button>
+        <button class="btn" type="button" data-action="open-login">登录 / 注册</button>
+        <button class="btn" type="button" data-action="download-client">下载客户端</button>
+      </div>
+      <p class="hero-note">文件只有本人可以查看，其他人无权查看。</p>
     </div>
     <section class="upload-card" aria-label="拖拽上传">
       <div class="dropzone" id="guestDrop" data-action="pick-pool" role="button" tabindex="0" aria-label="拖拽文件到此处，或点击选择文件">
@@ -404,14 +466,26 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
         <strong>把文件拖到这里</strong>
         <span>或者 <button class="inline-btn" type="button" data-action="pick-pool">选择文件</button></span>
       </div>
+      <p class="drop-note">匿名上传进入未分类，登录后可认领到自己的云盘。</p>
     </section>
   </section>
+  <section class="fixed-showcase" aria-label="固定展示">
+    <div class="showcase-head"><h2>固定展示</h2><span class="muted">超管精选文件，登录后可保存到云盘</span></div>
+    <div id="fixedListGuest" class="fixed-list"><div class="empty">暂无固定展示文件</div></div>
+  </section>
+  <section class="ad-grid" aria-label="广告">
+    <article><h3>免费云空间 100GB</h3><p>空间够大，免费 100MB 到 100GB。</p></article>
+    <article><h3>稳定不跑路</h3><p>多线程下载，不限速。</p></article>
+    <article><h3>下载客户端</h3><p>Windows 客户端即将上线。</p><button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button></article>
+  </section>
+  <div class="notice-bar">文件只有本人可以查看，其他人无权查看。</div>
 </main>
 
 <div id="appView" class="app" hidden>
   <aside class="sidebar">
     <div class="user-card" id="sideUser"></div>
     <nav class="nav" aria-label="主导航">
+      <button class="nav-btn" type="button" data-nav="home">首页</button>
       <button class="nav-btn" type="button" data-nav="pool">未分类<span class="nav-count" id="poolCount"></span></button>
       <button class="nav-btn" type="button" data-nav="mine">我的云盘<span class="nav-count" id="myCount"></span></button>
       <button class="nav-btn" type="button" data-nav="messages">消息</button>
@@ -421,6 +495,22 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <div class="storage" id="usageBox"></div>
   </aside>
   <section class="content">
+    <section id="homeView" class="view" hidden>
+      <div class="view-head"><div><h2 class="view-title">首页</h2></div></div>
+      <section class="home-banner">
+        <h3>免费云空间 100GB</h3>
+        <p>稳定不跑路，空间够大；免费 100MB 到 100GB，多线程下载，不限速。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-action="pick-mine">上传到我的云盘</button>
+          <button class="btn" type="button" data-action="download-client">下载客户端</button>
+        </div>
+      </section>
+      <section class="fixed-showcase" aria-label="固定展示">
+        <div class="showcase-head"><h2>固定展示</h2><span class="muted">超管精选文件，可下载或保存到云盘</span></div>
+        <div id="fixedListHome" class="fixed-list"><div class="empty">暂无固定展示文件</div></div>
+      </section>
+      <div class="notice-bar">文件只有本人可以查看，其他人无权查看。</div>
+    </section>
     <section id="poolView" class="view" hidden>
       <div class="view-head">
         <div>
@@ -498,6 +588,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   </section>
 </div>
 
+<nav class="mobile-bar" id="mobileBar" aria-label="手机底部导航"></nav>
 <div id="modalRoot"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div id="uploadTray" class="upload-tray" hidden></div>
@@ -514,7 +605,7 @@ const CONFIG = {
   partSize: 45 * 1024 * 1024,
   emailDomain: 'example.com',
   loginAliases: { zzy0605: 'zzy0605@qq.com' },
-  shareOrigin: 'https://guenmu.pages.dev'
+  shareOrigin: 'https://gun-mu.pages.dev'
 };
 const SERVER_MAP = {};
 CONFIG.servers.forEach(function (srv) { SERVER_MAP[srv.id] = srv; });
@@ -527,7 +618,7 @@ const ACTION_LABELS = {
   download: '下载文件', create_folder: '新建文件夹', rename_folder: '重命名文件夹', delete_folder: '删除文件夹',
   create_share: '创建分享', revoke_share: '撤销分享', share_download: '分享下载', share_code_fail: '提取码错误',
   friend_request: '好友申请', friend_accept: '通过好友申请', friend_reject: '拒绝好友申请', friend_remove: '删除好友',
-  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作'
+  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户'
 };
 const state = {
   token: null, refreshToken: null, expiresAt: 0, userId: null, profile: null,
@@ -535,8 +626,30 @@ const state = {
   selected: new Set(), tasks: [], uploading: false, downloadSet: new Set(), usage: null, usageReady: false,
   chatRoom: 'public', chatMessages: [], chatTimer: null, socialTimer: null, chatLoading: false,
   adminTab: 'overview', adminData: null, logFilter: { action: '', q: '' }, pickDest: 'pool', loggingOut: false,
-  refreshPromise: null, booted: false, email: null, uploadFolderId: null
+  refreshPromise: null, booted: false, email: null, uploadFolderId: null, superadminVerified: false, brandClicks: []
 };
+
+function roleOf() { return state.profile ? state.profile.role : ''; }
+function isSuper() { return roleOf() === 'superadmin'; }
+function isAdminRole() { return roleOf() === 'superadmin' || roleOf() === 'admin'; }
+function isSpecial() { return roleOf() === 'special_admin'; }
+function isStaff() { return isAdminRole() || isSpecial(); }
+function roleLabel(role) { return role === 'superadmin' ? '超管' : role === 'admin' ? '管理员' : role === 'special_admin' ? '特殊管理员' : role === 'xiaogun' ? '小棍棍用户' : '普通用户'; }
+function isStaffRole(role) { return role === 'superadmin' || role === 'admin' || role === 'special_admin'; }
+function displayName(p) { return (p && (p.nickname || p.username)) || '用户'; }
+function avatarInner(p) {
+  if (p && p.avatar_url) return '<img src="' + esc(p.avatar_url) + '" alt="">';
+  return esc(avatarOf(displayName(p)));
+}
+function welcomeText(p) {
+  const n = displayName(p);
+  if (!p) return '欢迎回来';
+  if (p.role === 'superadmin') return '欢迎回来，尊敬的超级管理员，' + n;
+  if (p.role === 'admin') return '欢迎回来，尊敬的管理员，' + n;
+  if (p.role === 'special_admin') return '欢迎回来，尊敬的管理员，' + n;
+  if (p.role === 'xiaogun') return '你好小棍棍用户，' + n;
+  return '欢迎回来，' + n;
+}
 
 function byId(id) { return document.getElementById(id); }
 function esc(value) {
@@ -687,6 +800,8 @@ function clearAuth() {
   state.profile = null;
   state.email = null;
   state.uploadFolderId = null;
+  state.superadminVerified = false;
+  state.brandClicks = [];
   clearStoredSession();
 }
 function expireSession() {
@@ -765,8 +880,33 @@ async function loginRequest(username, password) {
   return body;
 }
 async function fetchProfile(id) {
-  const rows = await restGet('profiles', 'select=id,uid,username,role,login_state,last_seen,created_at,quota_bytes&id=eq.' + encodeURIComponent(id));
+  const rows = await restGet('profiles', 'select=*&id=eq.' + encodeURIComponent(id));
   return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
+async function hydrateAuthUser() {
+  if (state.userId) return;
+  const res = await fetch(PRIMARY.url + '/auth/v1/user', { headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + state.token } });
+  if (res.ok) {
+    const u = await res.json();
+    state.userId = u.id || state.userId;
+    state.email = u.email || state.email;
+    writeSession();
+  }
+}
+async function consumeAuthHash() {
+  const raw = String(location.hash || '').replace(/^#/, '');
+  if (!raw || raw.indexOf('access_token=') < 0) return false;
+  const p = new URLSearchParams(raw);
+  const at = p.get('access_token');
+  if (!at) return false;
+  state.token = at;
+  state.refreshToken = p.get('refresh_token') || null;
+  state.expiresAt = Date.now() + (Number(p.get('expires_in')) || 3600) * 1000;
+  state.userId = null;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  await hydrateAuthUser();
+  writeSession();
+  return true;
 }
 async function loadUsage() {
   try {
@@ -799,7 +939,11 @@ async function loadUsage() {
 function renderUsageBox() {
   const box = byId('usageBox');
   if (!box) return;
-  if (state.profile && state.profile.role !== 'admin' && state.profile.quota_bytes != null) {
+  if (state.profile && isSpecial()) {
+    box.innerHTML = '<div class="tiny">无云盘空间</div>';
+    return;
+  }
+  if (state.profile && !isStaff() && state.profile.quota_bytes != null) {
     const used = myFiles().reduce(function (sum, f) { return sum + (Number(f.size) || 0); }, 0);
     const quota = Number(state.profile.quota_bytes) || 0;
     const pct = quota > 0 ? Math.min(100, Math.max(0, (used / quota) * 100)) : 0;
@@ -825,6 +969,7 @@ function showGuest() {
   if (app) app.hidden = true;
   closeModal();
   renderTopActions();
+  renderMobileBar();
 }
 function showApp() {
   byId('guestView').hidden = true;
@@ -832,25 +977,40 @@ function showApp() {
   renderTopActions();
   renderSideUser();
   renderNav();
+  renderUsageBox();
+  renderMobileBar();
 }
 function renderTopActions() {
   const root = byId('topActions');
   if (!root) return;
   if (state.profile) {
-    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="open-password">设置</button>'
+    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
+      + '<button class="btn btn-sm" type="button" data-action="open-password">设置</button>'
       + '<button class="btn btn-sm" type="button" data-action="logout">退出登录</button>';
   } else {
-    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="open-login">登录</button>'
+    root.innerHTML = '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
+      + '<button class="btn btn-sm" type="button" data-action="open-login">登录</button>'
       + '<button class="btn btn-primary btn-sm" type="button" data-action="open-register">注册</button>';
+  }
+}
+function renderMobileBar() {
+  const root = byId('mobileBar');
+  if (!root) return;
+  if (!state.profile) {
+    root.innerHTML = '<button type="button" data-action="home">首页</button><button type="button" data-action="pick-pool">上传</button><button type="button" data-action="open-login">登录</button><button type="button" data-action="open-register">注册</button><button type="button" data-action="download-client">客户端</button>';
+  } else if (isSpecial()) {
+    root.innerHTML = '<button type="button" data-action="home">后台</button><button type="button" data-action="open-password">设置</button><button type="button" data-action="logout">退出</button>';
+  } else {
+    root.innerHTML = '<button type="button" data-nav="home">首页</button><button type="button" data-nav="pool">未分类</button><button type="button" data-nav="mine">云盘</button><button type="button" data-nav="messages">消息</button><button type="button" data-action="open-password">设置</button>';
   }
 }
 function renderSideUser() {
   const root = byId('sideUser');
   if (!root || !state.profile) return;
   const p = state.profile;
-  root.innerHTML = '<div class="avatar" aria-hidden="true">' + esc(avatarOf(p.username)) + '</div>'
-    + '<div class="user-meta"><div class="user-name" title="' + esc(p.username) + '">' + esc(p.username) + '</div>'
-    + '<div class="user-sub">' + esc(uidText(p)) + ' ' + (p.role === 'admin' ? '管理员' : '普通用户') + '</div></div>';
+  root.innerHTML = '<div class="avatar" aria-hidden="true">' + avatarInner(p) + '</div>'
+    + '<div class="user-meta"><div class="user-name" title="' + esc(displayName(p)) + '">' + esc(displayName(p)) + '</div>'
+    + '<div class="user-sub">' + esc(uidText(p)) + ' ' + esc(roleLabel(p.role)) + '</div></div>';
 }
 function renderNav() {
   const navMap = { pool: 'poolCount', mine: 'myCount', friends: 'friendReqCount', messages: '', admin: '' };
@@ -858,16 +1018,15 @@ function renderNav() {
     const btn = document.querySelector('[data-nav="' + key + '"]');
     if (btn) btn.classList.toggle('active', state.view === key);
   });
+  ['home', 'pool', 'mine', 'messages', 'friends'].forEach(function (v) { const b = document.querySelector('[data-nav="' + v + '"]'); if (b) b.hidden = isSpecial(); });
   const adminNav = byId('adminNav');
-  if (adminNav) adminNav.hidden = !(state.profile && state.profile.role === 'admin');
+  if (adminNav) adminNav.hidden = !isStaff();
   const poolCount = byId('poolCount');
   if (poolCount) poolCount.textContent = String(poolFiles().length);
   const myCount = byId('myCount');
   if (myCount) myCount.textContent = String(myFiles().length);
   const reqCount = byId('friendReqCount');
   if (reqCount) reqCount.textContent = state.incoming && state.incoming.length ? String(state.incoming.length) : '';
-  const adminBody = byId('adminNav');
-  if (adminBody) adminBody.hidden = !(state.profile && state.profile.role === 'admin');
 }
 function poolFiles() {
   return (state.files || []).filter(function (f) { return f.owner_id === null && !f.deleted_at && !f.hidden; }).sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
@@ -1049,6 +1208,159 @@ function openRegister() {
   closeModal();
   openModal(modalShell('注册', '', '<p>暂未开放注册功能</p>', '<button class="btn btn-primary" type="button" data-action="close-modal">知道了</button>'));
 }
+function open2FAVerifyModal() {
+  closeModal();
+  const body = '<form id="twofaForm" autocomplete="off">'
+    + '<div class="field"><label for="twofaPassword">双重验证密码</label><input id="twofaPassword" type="password" autocomplete="off" maxlength="64" required></div>'
+    + '<p class="form-error" id="twofaError" hidden></p></form>';
+  openModal(modalShell('超管后台验证', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="twofaForm" id="twofaSubmit">验证</button>'));
+  byId('twofaPassword').focus();
+  byId('twofaForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('twofaError'); err.hidden = true;
+    const pw = byId('twofaPassword').value;
+    const btn = byId('twofaSubmit');
+    btn.disabled = true; btn.textContent = '验证中…';
+    byId('twofaPassword').disabled = true;
+    try {
+      const ok = await rpc('superadmin_2fa_verify', { p_password: pw });
+      if (!ok) throw new Error('双重验证密码错误');
+      state.superadminVerified = true;
+      closeModal();
+      toast('验证成功', 'success');
+      await switchView('admin');
+    } catch (e) {
+      err.textContent = errorMessage(e); err.hidden = false;
+      btn.disabled = false; btn.textContent = '验证';
+      byId('twofaPassword').disabled = false; byId('twofaPassword').select();
+    }
+  });
+}
+function open2FAChangeModal() {
+  if (!isSuper()) return;
+  closeModal();
+  const body = '<form id="twofaChangeForm" autocomplete="off">'
+    + '<div class="field"><label for="twofaCurrent">当前双重验证密码</label><input id="twofaCurrent" type="password" autocomplete="off" required></div>'
+    + '<div class="field"><label for="twofaNew">新双重验证密码</label><input id="twofaNew" type="password" autocomplete="off" minlength="6" required></div>'
+    + '<div class="field"><label for="twofaConfirm">确认新密码</label><input id="twofaConfirm" type="password" autocomplete="off" required></div>'
+    + '<p class="form-error" id="twofaChangeError" hidden></p></form>';
+  openModal(modalShell('修改后台双重验证密码', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="twofaChangeForm" id="twofaChangeSubmit">保存</button>'));
+  byId('twofaCurrent').focus();
+  byId('twofaChangeForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('twofaChangeError'); err.hidden = true;
+    const cur = byId('twofaCurrent').value;
+    const nw = byId('twofaNew').value;
+    const cf = byId('twofaConfirm').value;
+    if (!cur) { err.textContent = '请输入当前双重验证密码'; err.hidden = false; return; }
+    if (nw.length < 6) { err.textContent = '新密码至少 6 位'; err.hidden = false; return; }
+    if (nw !== cf) { err.textContent = '两次输入的新密码不一致'; err.hidden = false; return; }
+    const btn = byId('twofaChangeSubmit'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      await rpc('superadmin_2fa_change', { p_current: cur, p_new: nw });
+      closeModal();
+      toast('双重验证密码已修改', 'success');
+    } catch (e) {
+      err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '保存';
+    }
+  });
+}
+function openSuperLogin() {
+  closeModal();
+  const body = '<form id="superLoginForm" autocomplete="off">'
+    + '<div class="field"><label for="superAccount">超管账号</label><input id="superAccount" type="text" autocomplete="off" maxlength="128" required></div>'
+    + '<div class="field"><label for="superPassword">密码</label><input id="superPassword" type="password" autocomplete="off" maxlength="128" required></div>'
+    + '<p class="form-error" id="superError" hidden></p></form>';
+  openModal(modalShell('超管验证', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="superLoginForm" id="superSubmit">登录</button>'));
+  byId('superAccount').focus();
+  byId('superLoginForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const acc = byId('superAccount').value.trim();
+    const pw = byId('superPassword').value;
+    const err = byId('superError'); err.hidden = true;
+    const btn = byId('superSubmit');
+    function fail() {
+      err.textContent = '登录失败，请检查账号或密码'; err.hidden = false;
+      btn.disabled = false; btn.textContent = '登录';
+      byId('superAccount').disabled = false; byId('superPassword').disabled = false;
+    }
+    if (!acc || !pw) { fail(); return; }
+    btn.disabled = true; btn.textContent = '验证中…';
+    byId('superAccount').disabled = true; byId('superPassword').disabled = true;
+    try {
+      const allowed = await rpc('superadmin_login_allowed', {}, true);
+      if (allowed === false) {
+        try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: false, p_reason: 'IP限制' }, true); } catch (e) {}
+        fail(); return;
+      }
+      let data;
+      try { data = await loginRequest(acc, pw); }
+      catch (e) {
+        try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: false, p_reason: '账号或密码错误' }, true); } catch (e2) {}
+        fail(); return;
+      }
+      applyAuth(data);
+      const profile = await fetchProfile(state.userId);
+      if (!profile || profile.role !== 'superadmin' || profile.blocked) {
+        try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: false, p_reason: '非超管账号' }, true); } catch (e) {}
+        clearAuth(); fail(); return;
+      }
+      try { await rpc('superadmin_log_attempt', { p_account: acc, p_success: true, p_reason: '登录成功' }, true); } catch (e) {}
+      state.profile = profile;
+      await rpc('session_start', {});
+      state.superadminVerified = false;
+      closeModal();
+      toast(welcomeText(profile), 'success');
+      await enterApp();
+      open2FAVerifyModal();
+    } catch (e) {
+      clearAuth(); fail();
+    }
+  });
+}
+function openOTPLoginModal() {
+  closeModal();
+  const body = '<form id="otpLoginForm" autocomplete="off">'
+    + '<div class="field"><label for="otpAccount">账号</label><input id="otpAccount" type="text" autocomplete="off" maxlength="128" required></div>'
+    + '<div class="field"><label for="otpCode">一次性密码</label><input id="otpCode" type="text" autocomplete="off" maxlength="32" required></div>'
+    + '<p class="form-error" id="otpLoginError" hidden></p></form>';
+  openModal(modalShell('一次性密码登录', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="otpLoginForm" id="otpLoginSubmit">登录</button>'));
+  byId('otpAccount').focus();
+  byId('otpLoginForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const account = byId('otpAccount').value.trim();
+    const code = byId('otpCode').value.trim();
+    const err = byId('otpLoginError'); err.hidden = true;
+    if (!account || !code) { err.textContent = '请输入账号和一次性密码'; err.hidden = false; return; }
+    const btn = byId('otpLoginSubmit'); btn.disabled = true; btn.textContent = '登录中…';
+    try {
+      const res = await fetch('/api/otp-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ account: account, code: code }) });
+      let data = null; try { data = await res.json(); } catch (e) {}
+      if (res.ok && data && data.access_token) {
+        applyAuth({ access_token: data.access_token, refresh_token: data.refresh_token, expires_in: data.expires_in, user: data.user });
+        await hydrateAuthUser();
+        const profile = await fetchProfile(state.userId);
+        if (!profile) throw new Error('账号资料不存在');
+        if (profile.blocked) { clearAuth(); throw new Error('账号已被封禁'); }
+        state.profile = profile;
+        await rpc('session_start', {});
+        state.superadminVerified = false;
+        closeModal();
+        toast(welcomeText(profile), 'success');
+        await enterApp();
+        if (profile.role === 'superadmin') open2FAVerifyModal();
+        return;
+      }
+      if (!res.ok || !data || !data.action_link) throw new Error((data && (data.error || data.message)) || '一次性密码登录失败');
+      window.location.href = data.action_link;
+    } catch (e) {
+      err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '登录';
+    }
+  });
+}
+function openDownloadClient() {
+  openModal(modalShell('下载客户端', '', '<p>Windows 客户端正在制作中，完成后会在这里提供下载。</p>', '<button class="btn btn-primary" type="button" data-action="close-modal">知道了</button>'));
+}
 function openLogin() {
   closeModal();
   const body = '<form id="loginForm" autocomplete="off">'
@@ -1058,6 +1370,7 @@ function openLogin() {
     + '</form>';
   const foot = '<button class="btn" type="button" data-action="close-modal">取消</button>'
     + '<button class="btn" type="button" data-action="open-register">注册</button>'
+    + '<button class="btn" type="button" data-action="open-otp-login">一次性密码</button>'
     + '<button class="btn btn-primary" type="submit" form="loginForm" id="loginSubmit">登录</button>';
   openModal(modalShell('登录', '', body, foot));
   byId('loginUsername').focus();
@@ -1077,16 +1390,24 @@ function openLogin() {
       applyAuth(data);
       const profile = await fetchProfile(state.userId);
       if (!profile) throw new Error('账号资料不存在，请联系管理员');
+      if (profile.blocked) { clearAuth(); throw new Error('账号已被封禁'); }
+      if (profile.role === 'superadmin') {
+        try { await rpc('superadmin_log_attempt', { p_account: username, p_success: false, p_reason: '未使用超管隐藏入口' }, true); } catch (e) {}
+        clearAuth();
+        throw new Error('登录失败，请检查账号或密码');
+      }
       state.profile = profile;
       const started = await rpc('session_start', {});
       if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
+      state.superadminVerified = false;
       closeModal();
-      toast('欢迎回来，' + profile.username, 'success');
+      toast(welcomeText(profile), 'success');
       await enterApp();
     } catch (err) {
       clearAuth();
       const status = err && err.status;
-      errorNode.textContent = status === 400 || status === 401 ? '账号不存在或密码错误' : errorMessage(err);
+      const rawMsg = err && err.message ? err.message : '';
+      errorNode.textContent = (rawMsg === '账号已被封禁' || rawMsg === '登录失败，请检查账号或密码') ? rawMsg : (status === 400 || status === 401 ? '账号不存在或密码错误' : errorMessage(err));
       errorNode.hidden = false;
       btn.disabled = false;
       btn.textContent = '登录';
@@ -1147,7 +1468,7 @@ async function loadCore() {
   const results = await Promise.all([
     restGet('cloud_files', 'select=*&order=created_at.desc'),
     restGet('folders', 'select=*&order=created_at.desc'),
-    restGet('profiles', 'select=id,uid,username,role,login_state,last_seen,quota_bytes&order=uid.asc')
+    restGet('profiles', 'select=*&order=uid.asc')
   ]);
   state.files = results[0] || [];
   state.folders = results[1] || [];
@@ -1167,7 +1488,7 @@ async function loadSocial() {
   if (!state.profile) return;
   const results = await Promise.all([
     restGet('friendships', 'select=*&order=created_at.desc'),
-    restGet('profiles', 'select=id,uid,username,role,login_state,last_seen,quota_bytes&order=uid.asc')
+    restGet('profiles', 'select=*&order=uid.asc')
   ]);
   state.friendships = results[0] || [];
   state.profiles = results[1] || [];
@@ -1194,19 +1515,25 @@ async function loadSocial() {
 async function enterApp() {
   showApp();
   startSocialPolling();
-  await switchView('pool');
+  if (isSpecial()) { await switchView('admin'); return; }
+  await switchView('home');
 }
 async function switchView(view) {
   if (!state.profile) return;
-  if (view === 'admin' && state.profile.role !== 'admin') return;
+  if (view === 'admin') {
+    if (!isStaff()) return;
+    if (isSuper() && !state.superadminVerified) { open2FAVerifyModal(); return; }
+  } else if (isSpecial()) {
+    view = 'admin';
+  }
   state.view = view;
   state.selected.clear();
   stopChatPolling();
-  ['pool', 'mine', 'messages', 'friends', 'admin'].forEach(function (v) { const node = byId(v + 'View'); if (node) node.hidden = v !== view; });
+  ['home', 'pool', 'mine', 'messages', 'friends', 'admin'].forEach(function (v) { const node = byId(v + 'View'); if (node) node.hidden = v !== view; });
   renderNav();
-  if (view === 'pool' || view === 'mine') {
+  if (view === 'home' || view === 'pool' || view === 'mine') {
     try { await loadCore(); } catch (err) { toast('刷新失败：' + errorMessage(err), 'error'); }
-    if (view === 'pool') renderPool(); else renderMine();
+    if (view === 'pool') renderPool(); else if (view === 'mine') renderMine();
   } else if (view === 'messages') {
     renderChannels();
     try { await loadSocial(); } catch (err) {}
@@ -1360,8 +1687,8 @@ function userRow(user, kind, friendshipId) {
     actions = '<button class="btn btn-sm" type="button" data-action="friend-add" data-id="' + esc(user.id) + '">加好友</button>';
   }
   return '<div class="user-row">'
-    + '<div class="u-avatar" aria-hidden="true">' + esc(avatarOf(user.username)) + '</div>'
-    + '<div class="u-info"><p class="u-name">' + esc(user.username) + (user.role === 'admin' ? '<span class="badge admin">管理员</span>' : '') + '</p>'
+    + '<div class="u-avatar" aria-hidden="true">' + avatarInner(user) + '</div>'
+    + '<div class="u-info"><p class="u-name">' + esc(displayName(user)) + (isStaffRole(user.role) ? '<span class="badge admin">' + esc(roleLabel(user.role)) + '</span>' : '') + '</p>'
     + '<div class="u-sub">' + esc(uidText(user)) + ' ' + (online ? '<span class="state-on">在线</span>' : '<span class="state-off">离线</span>') + '</div></div>'
     + '<div class="u-actions">' + actions + '</div></div>';
 }
@@ -1396,7 +1723,8 @@ function renderFriends() {
   root.innerHTML = html;
 }
 async function refreshAdmin() {
-  if (!state.profile || state.profile.role !== 'admin') return;
+  if (!isStaff()) return;
+  if (isSpecial()) { const tabs = byId('adminTabs'); if (tabs) tabs.innerHTML = ''; const body = byId('adminBody'); if (body) body.innerHTML = '<div class="empty">这里没有内容</div>'; return; }
   await loadAdminData();
   renderAdminBody();
   toast('后台数据已刷新', 'success');
@@ -1404,7 +1732,10 @@ async function refreshAdmin() {
 function renderAdminTabs() {
   const root = byId('adminTabs');
   if (!root) return;
+  if (isSpecial()) { root.innerHTML = ''; return; }
   const tabs = [['overview', '概览'], ['logs', '日志'], ['users', '用户'], ['files', '全部文件'], ['shares', '分享']];
+  if (isSuper()) tabs.push(['otp', '一次性密码']);
+  if (!tabs.some(function (tab) { return tab[0] === state.adminTab; })) state.adminTab = 'overview';
   root.innerHTML = tabs.map(function (tab) {
     return '<button class="tab-btn' + (state.adminTab === tab[0] ? ' active' : '') + '" type="button" data-admin-tab="' + tab[0] + '">' + tab[1] + '</button>';
   }).join('');
@@ -1412,6 +1743,7 @@ function renderAdminTabs() {
 async function enterAdmin() {
   renderAdminTabs();
   const body = byId('adminBody');
+  if (isSpecial()) { if (body) body.innerHTML = '<div class="empty">这里没有内容</div>'; return; }
   if (body) body.innerHTML = '<div class="empty">正在读取后台数据…</div>';
   await loadAdminData();
   renderAdminBody();
@@ -1420,12 +1752,13 @@ async function loadAdminData() {
   const results = await Promise.all([
     restGet('cloud_files', 'select=*&order=created_at.desc'),
     restGet('folders', 'select=*&order=created_at.desc'),
-    restGet('profiles', 'select=id,uid,username,role,login_state,last_seen,created_at,quota_bytes&order=uid.asc'),
+    restGet('profiles', 'select=*&order=uid.asc'),
     restGet('file_shares', 'select=*&order=created_at.desc'),
     restGet('audit_logs', 'select=*&order=created_at.desc&limit=500'),
-    loadUsage()
+    loadUsage(),
+    isSuper() ? rpc('superadmin_list_otps', {}) : Promise.resolve([])
   ]);
-  state.adminData = { files: results[0] || [], folders: results[1] || [], profiles: results[2] || [], shares: results[3] || [], logs: results[4] || [], usage: results[5] };
+  state.adminData = { files: results[0] || [], folders: results[1] || [], profiles: results[2] || [], shares: results[3] || [], logs: results[4] || [], usage: results[5], otps: results[6] || [] };
 }
 function adminStats() {
   const d = state.adminData;
@@ -1467,9 +1800,18 @@ function logDetailText(detail) {
 function actionLabel(action) {
   return ACTION_LABELS[action] || action || '操作';
 }
+function vipLabel(p) {
+  if (!p) return '';
+  if (p.role === 'superadmin') return '<span class="badge admin">SVIP 自动</span>';
+  const active = p.vip_forever || (p.vip_until && new Date(p.vip_until).getTime() > Date.now());
+  if (!active) return '';
+  return '<span class="badge admin">' + (p.role === 'admin' ? 'SVIP' : 'VIP') + '</span> <span class="tiny">' + esc(p.vip_forever ? '永久' : ('至 ' + fmtWhen(p.vip_until))) + '</span>';
+}
 function renderAdminBody() {
   const root = byId('adminBody');
-  if (!root || !state.adminData) return;
+  if (!root) return;
+  if (isSpecial()) { root.innerHTML = '<div class="empty">这里没有内容</div>'; return; }
+  if (!state.adminData) return;
   const d = state.adminData;
   if (state.adminTab === 'overview') {
     const s = adminStats();
@@ -1514,16 +1856,28 @@ function renderAdminBody() {
     return;
   }
   if (state.adminTab === 'users') {
-    root.innerHTML = '<p class="muted">新账号由部署方在 Supabase Auth 创建；这里可以查看用户、在线状态和调整角色。注册入口暂未开放。</p>'
-      + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>用户</th><th>UID</th><th>角色</th><th>状态</th><th>最近活跃</th><th>操作</th></tr></thead><tbody>'
+    const canManage = isSuper();
+    root.innerHTML = '<p class="muted">' + (canManage ? '超管可在此调整角色、VIP、封禁；新账号由超管或 Python 管理脚本创建。' : '当前为只读视图。') + '</p>'
+      + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>用户</th><th>UID</th><th>角色</th><th>VIP</th><th>状态</th><th>最近活跃</th><th>操作</th></tr></thead><tbody>'
       + d.profiles.map(function (p) {
         const self = p.id === state.profile.id;
-        return '<tr><td><span class="u-avatar" style="display:inline-grid;vertical-align:middle;margin-right:8px">' + esc(avatarOf(p.username)) + '</span>' + esc(p.username) + '</td>'
+        const targetSup = p.role === 'superadmin';
+        const mask = !canManage && targetSup;
+        const vip = vipLabel(p);
+        let acts = '';
+        if (canManage) {
+          if (!self && !targetSup) acts += '<button class="link-btn" type="button" data-action="admin-role" data-id="' + esc(p.id) + '" data-name="' + esc(p.username) + '">角色</button>';
+          if (!targetSup) acts += '<button class="link-btn" type="button" data-action="admin-vip" data-id="' + esc(p.id) + '" data-name="' + esc(p.username) + '">VIP</button>';
+          if (!targetSup) acts += '<button class="link-btn' + (p.blocked ? '' : ' danger') + '" type="button" data-action="admin-block" data-id="' + esc(p.id) + '" data-blocked="' + (p.blocked ? '1' : '0') + '" data-name="' + esc(p.username) + '">' + (p.blocked ? '解封' : '封禁') + '</button>';
+        }
+        if (!acts) acts = self ? '<span class="muted">当前账号</span>' : '<span class="muted">—</span>';
+        return '<tr><td><span class="u-avatar" style="display:inline-grid;vertical-align:middle;margin-right:8px">' + avatarInner(p) + '</span>' + esc(displayName(p)) + '<br><span class="tiny">@' + esc(p.username) + '</span></td>'
           + '<td>' + esc(uidText(p)) + '</td>'
-          + '<td>' + (p.role === 'admin' ? '<span class="badge admin">管理员</span>' : '<span class="badge">普通用户</span>') + '</td>'
-          + '<td>' + (p.login_state === 1 ? '<span class="state-on">在线</span>' : '<span class="state-off">离线</span>') + '</td>'
-          + '<td>' + esc(p.last_seen ? fmtFull(p.last_seen) : '—') + '</td>'
-          + '<td>' + (self ? '<span class="muted">当前账号</span>' : '<button class="link-btn" type="button" data-action="admin-role" data-id="' + esc(p.id) + '" data-role="' + esc(p.role) + '" data-name="' + esc(p.username) + '">' + (p.role === 'admin' ? '设为普通用户' : '设为管理员') + '</button>') + '</td></tr>';
+          + '<td>' + (isStaffRole(p.role) ? '<span class="badge admin">' + esc(roleLabel(p.role)) + '</span>' : '<span class="badge">' + esc(roleLabel(p.role)) + '</span>') + '</td>'
+          + '<td>' + (vip || '<span class="muted">—</span>') + '</td>'
+          + '<td>' + (p.blocked ? '<span class="state-off">已封禁</span>' : (mask ? '<span class="muted">—</span>' : (p.login_state === 1 ? '<span class="state-on">在线</span>' : '<span class="state-off">离线</span>'))) + '</td>'
+          + '<td>' + (mask ? '<span class="muted">—</span>' : esc(p.last_seen ? fmtFull(p.last_seen) : '—')) + '</td>'
+          + '<td>' + acts + '</td></tr>';
       }).join('')
       + '</tbody></table></div>';
     return;
@@ -1540,6 +1894,20 @@ function renderAdminBody() {
         else acts += '<button class="link-btn" type="button" data-action="admin-move" data-id="' + esc(f.id) + '">移动</button><button class="link-btn" type="button" data-action="admin-copy" data-id="' + esc(f.id) + '">复制</button><button class="link-btn danger" type="button" data-action="admin-delete" data-id="' + esc(f.id) + '" data-name="' + esc(f.name) + '">删除</button>';
         return '<tr><td>' + esc(f.name) + '</td><td>' + esc(owner) + '</td><td>' + esc(f.owner_id ? adminFolderName(f.folder_id) : '未分类') + '</td><td>' + esc(fmtBytes(f.size)) + '</td><td>' + (flags.length ? flags.join(' ') : '<span class="muted">正常</span>') + '</td><td>' + acts + '</td></tr>';
       }).join('') : '<tr><td colspan="6"><span class="muted">暂无文件。</span></td></tr>')
+      + '</tbody></table></div>';
+    return;
+  }
+  if (state.adminTab === 'otp') {
+    root.innerHTML = '<div class="filter-row">'
+      + '<select class="select" id="otpUser" aria-label="选择用户">' + d.profiles.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(displayName(p)) + '（UID ' + esc(String(p.uid)) + '）</option>'; }).join('') + '</select>'
+      + '<input class="input" id="otpMax" type="number" min="1" max="50" value="1" aria-label="使用次数" placeholder="使用次数" style="max-width:110px">'
+      + '<input class="input" id="otpHours" type="number" min="1" max="720" value="24" aria-label="有效小时" placeholder="有效小时" style="max-width:120px">'
+      + '<input class="input" id="otpNote" type="text" maxlength="80" placeholder="备注" style="max-width:160px">'
+      + '<button class="btn btn-primary btn-sm" type="button" data-action="otp-create">生成一次性密码</button></div>'
+      + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>用户</th><th>状态</th><th>使用次数</th><th>有效期至</th><th>创建时间</th><th>备注</th><th>操作</th></tr></thead><tbody>'
+      + ((d.otps || []).length ? d.otps.map(function (o) {
+        return '<tr><td>' + esc(o.username || '未知用户') + ' <span class="tiny">UID ' + esc(String(o.uid || '')) + '</span></td><td>' + esc(o.status) + '</td><td>' + esc(String(o.used_count || 0)) + ' / ' + esc(String(o.max_uses || 0)) + '</td><td>' + esc(o.expires_at ? fmtFull(o.expires_at) : '永久') + '</td><td>' + esc(fmtFull(o.created_at)) + '</td><td>' + esc(o.note || '—') + '</td><td>' + (o.status === '有效' ? '<button class="link-btn danger" type="button" data-action="otp-revoke" data-id="' + esc(o.id) + '">撤销</button>' : '—') + '</td></tr>';
+      }).join('') : '<tr><td colspan="7"><span class="muted">还没有一次性密码。</span></td></tr>')
       + '</tbody></table></div>';
     return;
   }
@@ -1862,7 +2230,7 @@ async function uploadOne(task) {
     const totalFree = usage.free1 + usage.free2;
     if (task.size > totalFree) throw new Error('空间不足，当前剩余 ' + fmtBytes(totalFree));
     if (task.dest === 'personal' && !state.profile) throw new Error('请先登录');
-    if (state.profile && state.profile.role !== 'admin' && state.profile.quota_bytes != null) {
+    if (state.profile && !isStaff() && state.profile.quota_bytes != null) {
       const ownedUsed = myFiles().reduce(function (sum, f) { return sum + (Number(f.size) || 0); }, 0);
       if (ownedUsed + task.size > Number(state.profile.quota_bytes)) throw new Error('云空间不足（上限 ' + fmtBytes(Number(state.profile.quota_bytes)) + '）');
     }
@@ -1984,7 +2352,7 @@ function openPasswordModal() {
     + '<div class="field"><label for="pwNew">新密码</label><input id="pwNew" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></div>'
     + '<div class="field"><label for="pwConfirm">确认新密码</label><input id="pwConfirm" type="password" autocomplete="new-password" maxlength="72" required></div>'
     + '<p class="form-error" id="pwError" hidden></p></form>';
-  openModal(modalShell('修改密码', '', body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="passwordForm" id="pwSubmit">保存</button>'));
+  openModal(modalShell('修改密码', '', body, (isSuper() ? '<button class="btn" type="button" data-action="open-2fa-change">修改双重验证密码</button>' : '') + '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="passwordForm" id="pwSubmit">保存</button>'));
   byId('pwCurrent').focus();
   byId('passwordForm').addEventListener('submit', async function (event) {
     event.preventDefault();
@@ -2051,11 +2419,32 @@ function openAdminMove(file) {
     } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '移动'; }
   });
 }
-function openAdminRole(id, currentRole, name) {
-  const target = currentRole === 'admin' ? 'user' : 'admin';
-  openConfirm('修改角色', '把「' + name + '」设为' + (target === 'admin' ? '管理员' : '普通用户') + '？', '确认', false, async function () {
-    await rpc('admin_set_role', { p_user_id: id, p_role: target });
-    await loadAdminData(); renderAdminBody(); toast('角色已更新：' + name, 'success');
+function openAdminRole(id, name) {
+  const body = '<form id="roleForm"><div class="field"><label for="roleSelect">角色</label><select id="roleSelect"><option value="xiaogun">小棍棍用户（100MB）</option><option value="user">普通用户（200MB）</option><option value="admin">管理员（不限容量）</option><option value="special_admin">特殊管理员（无云盘）</option><option value="superadmin">超管</option></select></div><p class="hint">修改后配额会按角色自动调整；超管自动拥有永久 VIP。</p><p class="form-error" id="roleError" hidden></p></form>';
+  openModal(modalShell('修改角色', name, body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="roleForm" id="roleSubmit">保存</button>'));
+  byId('roleForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('roleError'); err.hidden = true;
+    const role = byId('roleSelect').value;
+    const btn = byId('roleSubmit'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      await rpc('admin_set_role', { p_user_id: id, p_role: role });
+      closeModal(); await loadAdminData(); renderAdminBody(); toast('角色已更新：' + name, 'success');
+    } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '保存'; }
+  });
+}
+function openAdminVip(id, name) {
+  const body = '<form id="vipForm"><div class="field"><label for="vipDuration">开通 VIP</label><select id="vipDuration"><option value="30">30 天</option><option value="60">两个月</option><option value="180">6 个月</option><option value="365">1 年</option><option value="forever">永久</option></select></div><p class="hint">管理员拥有 VIP 时显示 SVIP；普通用户显示 VIP；超管自动拥有永久 VIP。</p><p class="form-error" id="vipError" hidden></p></form>';
+  openModal(modalShell('设置 VIP', name, body, '<button class="btn" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="submit" form="vipForm" id="vipSubmit">保存</button>'));
+  byId('vipForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const err = byId('vipError'); err.hidden = true;
+    const val = byId('vipDuration').value;
+    const btn = byId('vipSubmit'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      await rpc('superadmin_set_vip', { p_user_id: id, p_days: val === 'forever' ? null : Number(val), p_forever: val === 'forever' });
+      closeModal(); await loadAdminData(); renderAdminBody(); toast('VIP 已更新：' + name, 'success');
+    } catch (e) { err.textContent = errorMessage(e); err.hidden = false; btn.disabled = false; btn.textContent = '保存'; }
   });
 }
 async function onBeforeUnload(event) {
@@ -2089,7 +2478,17 @@ async function handleAction(action, el) {
   if (action === 'close-modal') { closeModal(); return; }
   if (action === 'open-login') { openLogin(); return; }
   if (action === 'open-register') { openRegister(); return; }
-  if (action === 'home') { if (state.profile) await switchView('pool'); else window.scrollTo(0, 0); return; }
+  if (action === 'home') {
+    if (state.profile) { await switchView(isSpecial() ? 'admin' : 'home'); return; }
+    const now = Date.now();
+    state.brandClicks = (state.brandClicks || []).filter(function (ts) { return now - ts < 5000; });
+    state.brandClicks.push(now);
+    if (state.brandClicks.length >= 7) { state.brandClicks = []; openSuperLogin(); return; }
+    window.scrollTo(0, 0); return;
+  }
+  if (action === 'download-client') { openDownloadClient(); return; }
+  if (action === 'open-otp-login') { openOTPLoginModal(); return; }
+  if (action === 'open-2fa-change') { open2FAChangeModal(); return; }
   if (action === 'pick-pool') { resetPicker('pool'); return; }
   if (action === 'pick-mine') { if (!state.profile) { openLogin(); return; } resetPicker('personal'); return; }
   if (action === 'refresh') { await switchView(state.view); toast('已刷新', 'success'); return; }
@@ -2152,7 +2551,31 @@ async function handleAction(action, el) {
     state.logFilter.q = byId('logQuery') ? byId('logQuery').value.trim() : '';
     renderAdminBody(); return;
   }
-  if (action === 'admin-role') { openAdminRole(el.dataset.id, el.dataset.role, el.dataset.name || ''); return; }
+  if (action === 'admin-role') { openAdminRole(el.dataset.id, el.dataset.name || ''); return; }
+  if (action === 'admin-vip') { openAdminVip(el.dataset.id, el.dataset.name || ''); return; }
+  if (action === 'admin-block') {
+    const id = el.dataset.id; const name = el.dataset.name || ''; const blocked = el.dataset.blocked === '1';
+    openConfirm(blocked ? '解封用户' : '封禁用户', (blocked ? '解封「' : '封禁「') + name + (blocked ? '」？解封后可正常登录。' : '」？封禁后无法登录，分享链接失效。'), blocked ? '解封' : '封禁', !blocked, async function () {
+      await rpc('superadmin_set_blocked', { p_user_id: id, p_blocked: !blocked });
+      await loadAdminData(); renderAdminBody(); toast(blocked ? '已解封：' + name : '已封禁：' + name, 'success');
+    });
+    return;
+  }
+  if (action === 'otp-create') {
+    const userSel = byId('otpUser'); const userId = userSel ? userSel.value : '';
+    const maxUses = Number(byId('otpMax') ? byId('otpMax').value : 1) || 1;
+    const hours = Number(byId('otpHours') ? byId('otpHours').value : 24) || 24;
+    const note = byId('otpNote') ? byId('otpNote').value.trim() : '';
+    if (!userId) return;
+    const created = await rpc('superadmin_create_otp', { p_user_id: userId, p_max_uses: maxUses, p_hours: hours, p_note: note || null });
+    await loadAdminData(); renderAdminBody();
+    openModal(modalShell('一次性密码已生成', '', '<p>一次性密码：</p><div class="share-code">' + esc(created.code) + '</div><p class="hint">只显示这一次。最多使用 ' + esc(String(created.max_uses)) + ' 次；有效期至 ' + esc(fmtFull(created.expires_at)) + '。</p>', '<button class="btn btn-primary" type="button" data-action="close-modal">知道了</button>'));
+    return;
+  }
+  if (action === 'otp-revoke') {
+    await rpc('superadmin_revoke_otp', { p_id: el.dataset.id });
+    await loadAdminData(); renderAdminBody(); toast('一次性密码已撤销', 'success'); return;
+  }
   if (action === 'admin-move') { const mf = findFile(el.dataset.id); if (mf) openAdminMove(mf); return; }
   if (action === 'admin-copy') {
     const cf = findFile(el.dataset.id);
@@ -2272,6 +2695,7 @@ function bindEvents() {
 async function boot() {
   bindEvents();
   renderTopActions();
+  await consumeAuthHash();
   const sess = readSession();
   if (sess && sess.access_token) {
     state.token = sess.access_token;
@@ -2287,19 +2711,23 @@ async function boot() {
       if (!state.userId) throw new Error('会话无效');
       const profile = await fetchProfile(state.userId);
       if (!profile) throw new Error('账号资料不存在');
+      if (profile.blocked) throw new Error('账号已被封禁');
       state.profile = profile;
       const started = await rpc('session_start', {});
       if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
+      state.superadminVerified = false;
       showApp();
       startSocialPolling();
-      await switchView('pool');
+      await switchView(isSpecial() ? 'admin' : 'home');
       return;
     } catch (err) {
       clearAuth();
       showGuest();
+      if (err && err.message === '账号已被封禁') toast('账号已被封禁', 'error');
     }
   } else {
     showGuest();
+    if (new URLSearchParams(location.search).get('super') === '1') openSuperLogin();
   }
 }
 boot();
