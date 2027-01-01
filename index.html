@@ -389,6 +389,14 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .home-banner p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; line-height: 1.7; max-width: 70ch; }
 .mobile-bar { display: none; }
 .avatar img, .u-avatar img, .msg-avatar img, .channel-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.top-avatar { display: inline-grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; border: 2px solid transparent; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 800; font-size: 15px; overflow: hidden; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+.top-avatar:hover { border-color: var(--accent); transform: translateY(-1px); }
+.top-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
+.user-card-link { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; color: inherit; text-decoration: none; border-radius: 10px; padding: 2px; margin: -2px; }
+.user-card-link:hover .user-name { color: var(--accent-2); }
+.u-name a { color: inherit; text-decoration: none; }
+.u-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.u-avatar { text-decoration: none; color: inherit; }
 @media (max-width: 860px) {
   .ad-grid { grid-template-columns: minmax(0, 1fr); }
   .topbar { flex-wrap: wrap; }
@@ -1255,6 +1263,7 @@ function clearAuth() {
   state.email = null;
   state.uploadFolderId = null;
   state.superadminVerified = false;
+  try { sessionStorage.removeItem('xfg_admin_verified'); } catch (err) {}
   state.brandClicks = [];
   state.settings = null; state.settingsDefaults = null; state.settingsMeta = null; state.settingsLoadedAt = 0;
   state.settingsOpen = false; state.settingsDraft = null; state.profileDraft = null; state.settingsData = null;
@@ -1456,7 +1465,8 @@ function renderTopActions() {
   if (!root) return;
   const transferBtn = '<button class="btn btn-sm transfer-btn" type="button" id="topTransferBtn" data-action="open-transfer">传输<span class="xfer-badge" id="topTransferBadge" hidden></span></button>';
   if (state.profile) {
-    root.innerHTML = transferBtn + '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
+    root.innerHTML = '<a class="top-avatar" href="profile.html" title="我的个人主页" aria-label="打开我的个人主页">' + avatarInner(state.profile) + '</a>'
+      + transferBtn + '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
       + '<button class="btn btn-sm" type="button" data-action="open-settings">设置</button>'
       + '<button class="btn btn-sm" type="button" data-action="logout">退出登录</button>';
   } else {
@@ -1482,9 +1492,9 @@ function renderSideUser() {
   const root = byId('sideUser');
   if (!root || !state.profile) return;
   const p = state.profile;
-  root.innerHTML = '<div class="avatar" aria-hidden="true">' + avatarInner(p) + '</div>'
+  root.innerHTML = '<a class="user-card-link" href="profile.html" title="打开我的个人主页" aria-label="打开我的个人主页"><div class="avatar" aria-hidden="true">' + avatarInner(p) + '</div>'
     + '<div class="user-meta"><div class="user-name" title="' + esc(displayName(p)) + '">' + esc(displayName(p)) + '</div>'
-    + '<div class="user-sub">' + esc(uidText(p)) + ' ' + esc(roleLabel(p.role)) + '</div></div>';
+    + '<div class="user-sub">' + esc(uidText(p)) + ' ' + esc(roleLabel(p.role)) + '</div></div></a>';
 }
 function renderNav() {
   const navMap = { pool: 'poolCount', mine: 'myCount', friends: 'friendReqCount', messages: '', admin: '' };
@@ -1709,6 +1719,7 @@ function open2FAVerifyModal() {
       const ok = await rpc('superadmin_2fa_verify', { p_password: pw });
       if (!ok) throw new Error('双重验证密码错误');
       state.superadminVerified = true;
+      try { sessionStorage.setItem('xfg_admin_verified', JSON.stringify({ until: Date.now() + 8 * 3600 * 1000 })); } catch (err) {}
       closeModal();
       toast('验证成功', 'success');
       await switchView('admin');
@@ -2171,21 +2182,22 @@ function relationship(userId) {
 }
 function userRow(user, kind, friendshipId) {
   const online = user.login_state === 1;
-  let actions = '';
+  const profileHref = 'profile.html?uid=' + encodeURIComponent(user.id);
+  let actions = '<a class="link-btn" href="' + profileHref + '" title="查看主页">主页</a>';
   if (kind === 'friend') {
-    actions = '<button class="btn btn-sm" type="button" data-action="friend-message" data-id="' + esc(user.id) + '">发消息</button>'
+    actions += '<button class="btn btn-sm" type="button" data-action="friend-message" data-id="' + esc(user.id) + '">发消息</button>'
       + '<button class="link-btn danger" type="button" data-action="friend-remove" data-id="' + esc(friendshipId) + '">删除好友</button>';
   } else if (kind === 'incoming') {
-    actions = '<button class="btn btn-sm btn-primary" type="button" data-action="friend-accept" data-id="' + esc(friendshipId) + '">接受</button>'
+    actions += '<button class="btn btn-sm btn-primary" type="button" data-action="friend-accept" data-id="' + esc(friendshipId) + '">接受</button>'
       + '<button class="link-btn" type="button" data-action="friend-reject" data-id="' + esc(friendshipId) + '">拒绝</button>';
   } else if (kind === 'outgoing') {
-    actions = '<span class="badge">等待对方同意</span>';
+    actions += '<span class="badge">等待对方同意</span>';
   } else {
-    actions = '<button class="btn btn-sm" type="button" data-action="friend-add" data-id="' + esc(user.id) + '">加好友</button>';
+    actions += '<button class="btn btn-sm" type="button" data-action="friend-add" data-id="' + esc(user.id) + '">加好友</button>';
   }
   return '<div class="user-row">'
-    + '<div class="u-avatar" aria-hidden="true">' + avatarInner(user) + '</div>'
-    + '<div class="u-info"><p class="u-name">' + esc(displayName(user)) + (isStaffRole(user.role) ? '<span class="badge admin">' + esc(roleLabel(user.role)) + '</span>' : '') + '</p>'
+    + '<a class="u-avatar" href="' + profileHref + '" title="查看主页" aria-label="查看 ' + esc(displayName(user)) + ' 的主页">' + avatarInner(user) + '</a>'
+    + '<div class="u-info"><p class="u-name"><a href="' + profileHref + '">' + esc(displayName(user)) + '</a>' + (isStaffRole(user.role) ? '<span class="badge admin">' + esc(roleLabel(user.role)) + '</span>' : '') + '</p>'
     + '<div class="u-sub">' + esc(uidText(user)) + ' ' + (online ? '<span class="state-on">在线</span>' : '<span class="state-off">离线</span>') + '</div></div>'
     + '<div class="u-actions">' + actions + '</div></div>';
 }
@@ -2204,16 +2216,16 @@ function renderFriends() {
     html += '<section class="friend-section"><h3 class="section-title">我的好友<span>0</span></h3><div class="empty">还没有好友。在下面找到同学，发个好友申请吧。</div></section>';
   }
   const me = state.profile.id;
-  const others = (state.profiles || []).filter(function (p) { return p.id !== me; }).sort(function (a, b) { return Number(a.uid) - Number(b.uid); });
-  html += '<section class="friend-section"><h3 class="section-title">全部用户<span>' + others.length + '</span></h3>';
-  if (!others.length) html += '<div class="empty">目前只有你一个账号。新账号由管理员创建。</div>';
+  const others = (state.profiles || []).filter(function (p) {
+    if (p.id === me) return false;
+    const rel = relationship(p.id);
+    return rel !== 'friend' && rel !== 'incoming' && rel !== 'outgoing';
+  }).sort(function (a, b) { return Number(a.uid) - Number(b.uid); });
+  html += '<section class="friend-section"><h3 class="section-title">添加好友<span>' + others.length + '</span></h3>';
+  if (!others.length) html += '<div class="empty">没有可添加的新用户。已经是好友或已有申请的用户会显示在上方，不会重复出现。</div>';
   else {
     html += '<div class="user-list">' + others.map(function (p) {
-      const rel = relationship(p.id);
-      let fid = '';
-      if (rel === 'friend') { const f = state.friendList.find(function (x) { return x.user.id === p.id; }); fid = f ? f.friendshipId : ''; }
-      else if (rel === 'incoming') { const f = state.incoming.find(function (x) { return x.user.id === p.id; }); fid = f ? f.friendshipId : ''; }
-      return userRow(p, rel, fid);
+      return userRow(p, 'none', '');
     }).join('') + '</div>';
   }
   html += '</section>';
@@ -3671,9 +3683,9 @@ function openAdminVip(id, name) {
   });
 }
 async function onBeforeUnload(event) {
-  if (state.loggingOut) return;
+  if (state.loggingOut || allowNavOnce) return;
   const warnOnClose = state.settings ? state.settings.transfer.close_confirm !== false : true;
-  if ((warnOnClose && state.profile) || activeUploads() || activeDownloads()) {
+  if (warnOnClose && (activeUploads() || activeDownloads())) {
     event.preventDefault();
     event.returnValue = '';
     return '';
@@ -3682,6 +3694,7 @@ async function onBeforeUnload(event) {
 }
 function onPageHide(event) {
   if (event && event.persisted) return;
+  if (allowNavOnce) return;
   if (!state.profile || state.loggingOut || !state.token) return;
   try {
     fetch(PRIMARY.url + '/rest/v1/rpc/session_end', {
@@ -3940,6 +3953,12 @@ function onKey(event) {
 }
 function bindEvents() {
   document.addEventListener('click', onClick);
+  document.addEventListener('click', function (event) {
+    const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (/^(?:\.\/)?(?:recycle|profile)\.html(?:[?#]|$)/.test(href)) allowNavOnce = true;
+  }, true);
   document.addEventListener('change', onChange);
   document.addEventListener('keydown', onKey);
   window.addEventListener('beforeunload', onBeforeUnload);
@@ -4016,6 +4035,7 @@ const SETTINGS_FALLBACK = {
 };
 const LOG_FILTERS = [['all', '全部'], ['login', '登录'], ['settings', '设置'], ['file', '文件'], ['share', '分享'], ['recycle', '回收站'], ['download', '下载']];
 let SETTINGS_KEYS_CACHE = null;
+let allowNavOnce = false;
 
 function cloneJson(value) {
   return value === undefined ? undefined : JSON.parse(JSON.stringify(value));

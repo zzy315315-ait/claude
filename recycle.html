@@ -74,6 +74,7 @@ html[data-theme="dark"] .topbar { background: rgba(20, 19, 15, .86); }
 .user-avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 800; font-size: 14px; }
 .user-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .user-chip .u-name { font-size: 13px; font-weight: 700; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-chip .u-uid { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
 .role-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
 .role-tag.super { background: var(--accent); border-color: var(--accent); color: #fff; }
 .role-tag.vice { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -269,7 +270,11 @@ footer { max-width: 1220px; margin: 0 auto; padding: 0 24px 34px; color: var(--i
   .brand-text b { font-size: 14.5px; }
   .brand-text small { font-size: 9.5px; }
   .user-chip { padding: 3px; }
-  .user-chip .u-name, .user-chip .role-tag { display: none; }
+  .user-chip .u-name, .user-chip .role-tag, .user-chip .u-uid { display: none; }
+  .topbar .btn, .btn.sm { min-height: 44px; }
+  .btn.icon-only { min-width: 44px; height: 44px; }
+  .main-tab, .subtab, .owner-chip, .g-toggle { min-height: 44px; }
+  .g-toggle { min-width: 44px; }
   .page { padding: 20px calc(14px + env(safe-area-inset-right)) 60px calc(14px + env(safe-area-inset-left)); }
   .page-head { gap: 10px; }
   .head-note { display: none; }
@@ -348,6 +353,7 @@ const SCOPE_LABEL = { admin: '管理员回收站', user: '用户回收站', pseu
 const REASON_LABEL = {
   admin_manual: '管理员手动彻底删除', admin_recycle_expired_7d: '管理员回收站到期（7 天）',
   user_recycle_expired_30d: '用户回收站到期（30 天）', space_low: '空间不足紧急清理',
+  user_recycle_expired_30d_to_admin: '用户回收站到期（30 天）转入管理员回收站',
   emergency: '空间紧急清理', admin_delete_forever: '管理员彻底删除'
 };
 const state = {
@@ -533,6 +539,17 @@ async function fetchProfile() {
 function roleOf() { return (state.profile && state.profile.role) || ''; }
 function isStaffAdmin() { return ['superadmin', 'vice_superadmin', 'admin'].indexOf(roleOf()) >= 0; }
 function isHigh() { return ['superadmin', 'vice_superadmin'].indexOf(roleOf()) >= 0; }
+function adminAllowed() {
+  if (!isStaffAdmin()) return false;
+  if (roleOf() !== 'superadmin') return true;
+  try {
+    const raw = sessionStorage.getItem('xfg_admin_verified');
+    if (!raw) return false;
+    const obj = JSON.parse(raw);
+    return !!(obj && Number(obj.until) > Date.now());
+  } catch (e) { return false; }
+}
+const SUPER_VERIFY_HINT = '「回收站管理」需要先在主站完成超管二次验证并从管理后台进入；这里显示的是你的个人回收站。';
 function displayName(p) { return (p && (p.nickname || p.account_name || p.username)) || '用户'; }
 function avatarHtml(p, cls) {
   const name = displayName(p || {});
@@ -590,7 +607,7 @@ function renderUserChip() {
   const p = state.profile;
   if (!p) { chip.hidden = true; chip.innerHTML = ''; return; }
   chip.hidden = false;
-  chip.innerHTML = avatarHtml(p, 'user-avatar') + '<span class="u-name">' + esc(displayName(p)) + '</span>' + roleTag(p.role);
+  chip.innerHTML = avatarHtml(p, 'user-avatar') + '<span class="u-name">' + esc(displayName(p)) + '</span><span class="u-uid">UID ' + esc(p.uid == null ? '—' : p.uid) + '</span>' + roleTag(p.role);
 }
 function renderLogin(message) {
   byId('userChip').hidden = true;
@@ -641,7 +658,7 @@ async function loadMine() {
   }
 }
 async function loadAdmin() {
-  if (!isStaffAdmin()) return;
+  if (!isStaffAdmin() || !adminAllowed()) return;
   const seq = ++state.adminSeq;
   state.loadingAdmin = true;
   state.adminError = '';
@@ -655,13 +672,23 @@ async function loadAdmin() {
       renderContent();
       return;
     }
-    const res = await rpc('recycle_admin_list', {
+    const rawRes = await rpc('recycle_admin_list', {
       p_scope: state.scope,
       p_owner_id: state.ownerId || null,
       p_include_pending: !!state.includePending,
       p_limit: 1000, p_offset: 0
     });
     if (seq !== state.adminSeq) return;
+    const raw = rawRes || {};
+    const superIds = {};
+    (raw.groups || []).forEach(function (g) { if (g.owner_role === 'superadmin') superIds[g.owner_id] = true; });
+    const files = (raw.files || []).filter(function (f) { return !superIds[f.owner_id]; });
+    const folders = (raw.folders || []).filter(function (f) { return !superIds[f.owner_id]; });
+    const groups = (raw.groups || []).filter(function (g) { return g.owner_role !== 'superadmin'; });
+    const res = Object.assign({}, raw, {
+      files: files, folders: folders, groups: groups, total: files.length,
+      total_bytes: files.reduce(function (s, x) { return s + (Number(x.size) || 0); }, 0)
+    });
     state.admin = res;
     if (!state.ownerId) state.adminGroups = res.groups || [];
     state.loadingAdmin = false;
@@ -713,6 +740,7 @@ function itemHtml(item, opts) {
   metaParts.push('<span class="m">' + icon(isFolder ? 'folder' : 'file') + esc(isFolder ? '文件夹' : fmtBytes(item.size)) + '</span>');
   metaParts.push('<span class="m">' + icon('clock') + '删除于 ' + esc(fmtTime(item.deleted_at)) + '</span>');
   if (rem.text) metaParts.push('<span class="chip ' + rem.cls + '">' + icon('clock') + esc(rem.text) + '</span>');
+  if (item.expires_at && !pending && !isFolder) metaParts.push('<span class="m">' + icon('clock') + '到期 ' + esc(fmtTime(item.expires_at)) + '</span>');
   if (pending) metaParts.push('<span class="chip warn">' + icon('broom') + '清理中</span>');
   const path = item.folder_path || (opts.admin ? '' : '');
   return '<div class="item' + (selected ? ' selected' : '') + '" data-item-key="' + esc(item.key) + '">'
@@ -732,13 +760,13 @@ function itemHtml(item, opts) {
 function renderContent() {
   if (!state.profile) return;
   const c = byId('content');
-  if (state.tab === 'admin' && isStaffAdmin()) { renderAdmin(c); return; }
+  if (state.tab === 'admin' && adminAllowed()) { renderAdmin(c); return; }
   const mine = state.mine;
   let html = '';
   if (state.pendingNotice) { html += '<div class="banner leaf">' + icon('info') + '<div>' + esc(state.pendingNotice) + '</div></div>'; }
   html += '<div class="main-tabs" role="tablist">'
     + '<button class="main-tab' + (state.tab === 'mine' ? ' active' : '') + '" type="button" role="tab" data-act="tab" data-tab="mine" aria-selected="' + (state.tab === 'mine') + '">' + icon('inbox') + '我的回收站</button>';
-  if (isStaffAdmin()) html += '<button class="main-tab' + (state.tab === 'admin' ? ' active' : '') + '" type="button" role="tab" data-act="tab" data-tab="admin" aria-selected="' + (state.tab === 'admin') + '">' + icon('shield') + '管理员回收站<span class="dot"></span></button>';
+  if (adminAllowed()) html += '<button class="main-tab' + (state.tab === 'admin' ? ' active' : '') + '" type="button" role="tab" data-act="tab" data-tab="admin" aria-selected="' + (state.tab === 'admin') + '">' + icon('shield') + '管理员回收站<span class="dot"></span></button>';
   html += '</div>';
 
   if (state.mineError && !mine) {
@@ -901,8 +929,9 @@ function renderAdminGroupsHtml(data) {
   // owner chips
   const chips = ['<button class="owner-chip' + (!state.ownerId ? ' active' : '') + '" type="button" data-act="owner" data-owner="">全部用户 <span class="mini">' + (state.adminGroups || []).length + '</span></button>'];
   (state.adminGroups || []).forEach(function (g) {
-    const nm = g.owner_nickname || g.owner_username || g.owner_account || '未知用户';
-    chips.push('<button class="owner-chip' + (state.ownerId === g.owner_id ? ' active' : '') + '" type="button" data-act="owner" data-owner="' + esc(g.owner_id) + '" title="UID ' + esc(g.owner_uid == null ? '—' : g.owner_uid) + '">' + esc(nm) + ' <span class="mini">' + (g.owner_uid == null ? '—' : g.owner_uid) + '</span></button>');
+    const guest = !g.owner_id || g.owner_id === 'unknown';
+    const nm = guest ? '访客上传' : (g.owner_nickname || g.owner_username || g.owner_account || '未命名用户');
+    chips.push('<button class="owner-chip' + (state.ownerId === g.owner_id ? ' active' : '') + '" type="button" data-act="owner" data-owner="' + esc(g.owner_id) + '" title="' + (guest ? '未登录访客上传到公共空间的文件' : 'UID ' + esc(g.owner_uid == null ? '—' : g.owner_uid)) + '">' + esc(nm) + ' <span class="mini">' + (guest ? '公共' : (g.owner_uid == null ? '—' : g.owner_uid)) + '</span></button>');
   });
   html += '<div class="panel"><div class="owner-chips">' + chips.join('') + '</div>'
     + '<div class="toolbar">'
@@ -925,13 +954,17 @@ function renderAdminGroupsHtml(data) {
     const gItems = byOwner[g.owner_id] || [];
     const collapsed = state.collapsed.has(g.owner_id);
     const p = { nickname: g.owner_nickname, username: g.owner_username, account_name: g.owner_account, avatar_url: g.avatar_url };
-    const display = g.owner_nickname || g.owner_username || g.owner_account || '未知用户';
+    const guest = !g.owner_id || g.owner_id === 'unknown';
+    const display = guest ? '公共上传空间（访客）' : (g.owner_nickname || g.owner_username || g.owner_account || '未命名用户');
+    const metaHtml = guest
+      ? '<span>来源 <b>未登录访客上传</b></span><span>UID <b>—</b></span><span>昵称 <b>未登记</b></span>'
+      : '<span>用户名 <b>' + esc(g.owner_username || g.owner_account || '—') + '</b></span><span>UID <b>' + esc(g.owner_uid == null ? '—' : g.owner_uid) + '</b></span><span>昵称 <b>' + esc(g.owner_nickname || '未设置') + '</b></span>';
     html += '<section class="group' + (collapsed ? ' collapsed' : '') + '" data-group="' + esc(g.owner_id) + '">'
       + '<div class="group-head">'
       + '<label class="chk" style="display:inline-flex"><input type="checkbox" data-gsel="' + esc(g.owner_id) + '" aria-label="选择该用户全部文件"></label>'
       + avatarHtml(p, 'g-avatar')
-      + '<div class="g-info"><div class="g-name"><span>' + esc(display) + '</span>' + roleTag(g.owner_role) + '</div>'
-      + '<div class="g-meta"><span>用户名 <b>' + esc(g.owner_username || g.owner_account || '—') + '</b></span><span>UID <b>' + esc(g.owner_uid == null ? '—' : g.owner_uid) + '</b></span><span>昵称 <b>' + esc(g.owner_nickname || '未设置') + '</b></span></div></div>'
+      + '<div class="g-info"><div class="g-name"><span>' + esc(display) + '</span>' + (guest ? '<span class="role-tag">访客 / 未登录</span>' : roleTag(g.owner_role)) + '</div>'
+      + '<div class="g-meta">' + metaHtml + '</div></div>'
       + '<div class="g-right"><span class="g-count">' + gItems.length + ' 项 · ' + esc(fmtBytes(gItems.reduce(function (s, x) { return s + (Number(x.size) || 0); }, 0))) + '</span>'
       + '<button class="g-toggle' + (collapsed ? '' : ' open') + '" type="button" data-act="toggle-group" data-owner="' + esc(g.owner_id) + '" aria-label="展开或收起" aria-expanded="' + (!collapsed) + '">' + icon('chevron') + '</button></div>'
       + '</div><div class="group-body list">' + gItems.map(function (it) { return itemHtml(it, { admin: true, busy: state.busy }); }).join('') + '</div></section>';
@@ -1185,7 +1218,7 @@ document.addEventListener('click', function (ev) {
   }
   if (act === 'tab') {
     const tab = el.getAttribute('data-tab');
-    if (tab === 'admin' && !isStaffAdmin()) { toast('需要管理员权限', 'error'); return; }
+    if (tab === 'admin' && !adminAllowed()) { toast(isStaffAdmin() ? '请先在主站通过超管二次验证并从管理后台进入' : '需要管理员权限', 'error'); return; }
     state.tab = tab;
     state.pendingNotice = '';
     if (tab === 'admin' && !state.admin && !state.loadingAdmin) { renderContent(); loadAdmin(); }
@@ -1375,13 +1408,13 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   const wantAdmin = params.get('tab') === 'admin';
   if (wantAdmin) {
-    if (isStaffAdmin()) state.tab = 'admin';
-    else { state.tab = 'mine'; state.pendingNotice = '你没有管理员回收站权限，已为你显示「我的回收站」。'; }
+    if (adminAllowed()) state.tab = 'admin';
+    else { state.tab = 'mine'; state.pendingNotice = isStaffAdmin() ? SUPER_VERIFY_HINT : '你没有管理员回收站权限，已为你显示「我的回收站」。'; }
   } else state.tab = 'mine';
   try { const s = await rpc('get_my_settings', {}); applyDisplay(s && s.settings ? s.settings.display : readDisplayCache()); } catch (e) { applyDisplay(readDisplayCache()); }
   renderContent();
   await loadMine();
-  if (state.tab === 'admin' && isStaffAdmin()) await loadAdmin();
+  if (state.tab === 'admin' && adminAllowed()) await loadAdmin();
   setInterval(async function () {
     if (!state.token) return;
     if (Date.now() > state.expiresAt - 90000 && state.refreshToken) await refreshSession();
