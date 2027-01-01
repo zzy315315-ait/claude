@@ -167,6 +167,9 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
 .nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 10px 10px; border: 0; border-left: 3px solid transparent; border-radius: 0; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; text-align: left; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .nav-btn:hover { background: var(--surface-2); color: var(--ink); }
+.nav-link { text-decoration: none; }
+.nav-link svg { flex: 0 0 auto; width: 15px; height: 15px; color: var(--ink-3); }
+.nav-link:hover svg { color: var(--accent-2); }
 .nav-btn.active { border-left-color: var(--accent); background: var(--surface-2); color: var(--ink); }
 .nav-count { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
 .storage { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 12px; line-height: 1.6; }
@@ -407,8 +410,9 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .mobile-bar button:active { background: var(--paper-2); color: var(--ink); }
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
+:root[data-theme="dark"] { --paper: #141310; --paper-2: #1f1d18; --surface: #1a1814; --surface-2: #24211b; --ink: #f2eee4; --ink-2: #c9c1b3; --ink-3: #9d9586; --line: #3b362d; --line-2: #554e40; --accent: #e36a3d; --accent-2: #f08a62; --leaf: #6fb08c; --warn: #d8a25e; --danger: #ff8175; --scrim: rgba(0, 0, 0, 0.72); --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #141310; --paper-2: #1f1d18; --surface: #1a1814; --surface-2: #24211b; --ink: #f2eee4; --ink-2: #c9c1b3; --ink-3: #9d9586; --line: #3b362d; --line-2: #554e40; --accent: #e36a3d; --accent-2: #f08a62; --leaf: #6fb08c; --warn: #d8a25e; --danger: #ff8175; --scrim: rgba(0, 0, 0, 0.72); --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
+  :root[data-theme="system"], :root:not([data-theme]) { --paper: #141310; --paper-2: #1f1d18; --surface: #1a1814; --surface-2: #24211b; --ink: #f2eee4; --ink-2: #c9c1b3; --ink-3: #9d9586; --line: #3b362d; --line-2: #554e40; --accent: #e36a3d; --accent-2: #f08a62; --leaf: #6fb08c; --warn: #d8a25e; --danger: #ff8175; --scrim: rgba(0, 0, 0, 0.72); --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
 }
 @media (prefers-reduced-motion: reduce) { .ad-track { animation: none; } }
 </style>
@@ -483,6 +487,375 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .xfer-meta { gap: 2px 12px; }
 }
 </style>
+<style>
+html[data-font="small"] { font-size: 15px; }
+html[data-font="medium"] { font-size: 16px; }
+html[data-font="large"] { font-size: 18px; }
+body { font-size: 1rem; }
+html[data-font] .view-title { font-size: clamp(1.75rem, 3vw, 2.375rem); }
+html[data-font] .hero-title { font-size: clamp(3.375rem, 8vw, 6.5rem); }
+html[data-font] .hero-lead { font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); }
+html[data-font] .btn { font-size: 0.875rem; }
+html[data-font] .btn-sm { font-size: 0.8125rem; }
+html[data-font] .nav-btn { font-size: 0.875rem; }
+html[data-font] .view-sub { font-size: 0.875rem; }
+html[data-font] .file-name { font-size: 0.875rem; }
+html[data-font] .file-size, html[data-font] .file-time { font-size: 0.6875rem; }
+html[data-font] .link-btn { font-size: 0.75rem; }
+html[data-font] .hint, html[data-font] .muted, html[data-font] .tiny { font-size: 0.75rem; }
+html[data-font] .field label { font-size: 0.8125rem; }
+html[data-font] .field input, html[data-font] .field select, html[data-font] .field textarea, html[data-font] .input, html[data-font] .select { font-size: max(16px, 0.875rem); }
+html[data-font] .home-banner p { font-size: 0.875rem; }
+html[data-font] .home-banner h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+html[data-font] .notice-bar { font-size: 0.8125rem; }
+html[data-font] .u-name { font-size: 0.9375rem; }
+html[data-font] .u-sub { font-size: 0.6875rem; }
+html[data-font] .msg-content { font-size: 0.875rem; }
+html[data-font] .chat-empty { font-size: 0.875rem; }
+html[data-font] .section-title { font-size: 1.125rem; }
+html[data-font] .storage { font-size: 0.75rem; }
+html[data-font] .user-name { font-size: 0.9375rem; }
+html[data-font] .modal-title { font-size: 1.5625rem; }
+html[data-font] .modal-sub { font-size: 0.8125rem; }
+html[data-font] .xfer-title { font-size: 1.625rem; }
+html[data-font] .xfer-sub { font-size: 0.8125rem; }
+html[data-font] .xfer-item-name { font-size: 0.875rem; }
+html[data-font] .xfer-meta { font-size: 0.6875rem; }
+html[data-font] .chat-input { font-size: max(16px, 0.875rem); }
+html[data-density="compact"] .file-row { padding-top: 7px; padding-bottom: 7px; }
+html[data-density="spacious"] .file-row { padding-top: 17px; padding-bottom: 17px; }
+html[data-density="compact"] .nav-btn { padding-top: 7px; padding-bottom: 7px; }
+html[data-density="spacious"] .nav-btn { padding-top: 12px; padding-bottom: 12px; }
+html[data-density="compact"] .user-row { padding-top: 8px; padding-bottom: 8px; }
+html[data-density="spacious"] .user-row { padding-top: 16px; padding-bottom: 16px; }
+html[data-density="compact"] .set-card-head { padding-top: 12px; padding-bottom: 8px; }
+html[data-density="compact"] .set-row { padding-top: 9px; padding-bottom: 9px; }
+html[data-density="spacious"] .set-row { padding-top: 16px; padding-bottom: 16px; }
+html[data-density="spacious"] .settings-body { gap: 18px; }
+@media (max-width: 640px) {
+  html[data-mobile-layout="grid"] .file-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 0; overflow: visible; }
+  html[data-mobile-layout="grid"] .file-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  html[data-mobile-layout="grid"] .file-row .file-kind { order: 0; }
+  html[data-mobile-layout="grid"] .file-row .file-check { order: 1; }
+  html[data-mobile-layout="grid"] .file-row .file-name { order: 2; flex: none; width: 100%; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html[data-mobile-layout="grid"] .file-row .file-actions { order: 3; width: 100%; justify-content: flex-start; }
+  html[data-mobile-layout="grid"] .file-row .file-actions .link-btn { padding: 5px 6px; }
+}
+.settings-backdrop { position: fixed; inset: 0; z-index: 82; display: flex; align-items: center; justify-content: center; padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.settings-shell { position: relative; display: grid; grid-template-columns: 248px minmax(0, 1fr); width: min(1180px, 100%); height: min(840px, calc(100dvh - 32px)); max-height: 100%; border: 1px solid var(--line-2); border-radius: 20px; background: var(--paper); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34), 0 2px 0 rgba(255, 255, 255, 0.05) inset; overflow: hidden; }
+.settings-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 20px 13px 14px; border-right: 1px solid var(--line); background: linear-gradient(178deg, var(--surface-2), var(--paper) 68%); }
+.settings-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
+.settings-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.settings-logo { display: grid; place-items: center; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: var(--paper); box-shadow: 0 6px 16px -6px rgba(207, 74, 35, 0.7); }
+.settings-logo svg { width: 21px; height: 21px; }
+.settings-brand b { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: 0.01em; }
+.settings-brand small { display: block; margin-top: 2px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; }
+.settings-user { display: flex; align-items: center; gap: 10px; margin: 2px 2px 0; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); min-width: 0; }
+.settings-user .set-avatar { width: 40px; height: 40px; border-radius: 11px; font-size: 17px; border-width: 0; }
+.settings-user-meta { min-width: 0; }
+.settings-user-name { font-size: 13px; font-weight: 700; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-user-sub { margin-top: 2px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.settings-nav { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 2px 0 4px; scrollbar-width: thin; }
+.settings-tab { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--ink-2); font-size: 13.5px; font-weight: 650; line-height: 1.3; text-align: left; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.settings-tab svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--ink-3); transition: color 0.15s ease; }
+.settings-tab:hover { background: var(--surface-2); color: var(--ink); }
+.settings-tab.active { border-color: rgba(207, 74, 35, 0.22); background: linear-gradient(90deg, rgba(207, 74, 35, 0.15), rgba(207, 74, 35, 0.025)); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+.settings-tab.active svg { color: var(--accent-2); }
+.settings-tab-dot { width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+.settings-side-foot { display: flex; flex-direction: column; gap: 8px; padding: 8px 2px 0; border-top: 1px solid var(--line); }
+.settings-side-note { margin: 0; color: var(--ink-3); font-size: 10.5px; line-height: 1.65; }
+.settings-side-foot .set-btn { width: 100%; justify-content: flex-start; min-height: 38px; padding: 7px 10px; font-size: 12px; }
+.settings-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--paper); }
+.settings-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 26px 13px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--surface-2), var(--paper)); }
+.settings-head-text { min-width: 0; }
+.settings-eyebrow { color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+.settings-eyebrow i { margin: 0 5px; font-style: normal; color: var(--accent); }
+.settings-title { margin: 5px 0 3px; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.settings-desc { margin: 0; max-width: 72ch; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.65; }
+.settings-head-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.settings-dirty-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-3); font-size: 11px; font-weight: 650; white-space: nowrap; }
+.settings-dirty-chip.dirty { border-color: rgba(207, 74, 35, 0.38); background: rgba(207, 74, 35, 0.09); color: var(--accent-2); }
+.settings-dirty-chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.settings-dirty-chip:not(.dirty) i { display: none; }
+.set-iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink-2); transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }
+.set-iconbtn:hover { border-color: var(--ink); color: var(--ink); background: var(--paper-2); }
+.set-iconbtn svg { width: 17px; height: 17px; }
+.set-close-mobile { display: none; }
+.settings-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 14px; padding: 18px 26px 24px; }
+.settings-foot { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 11px 26px calc(11px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.settings-foot-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.settings-foot-note { color: var(--ink-3); font-size: 11px; line-height: 1.55; }
+.settings-foot-error { color: var(--danger); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.settings-foot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.set-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.25; text-decoration: none; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+.set-btn svg { flex: 0 0 auto; width: 15px; height: 15px; }
+.set-btn:hover { border-color: var(--ink); background: var(--paper-2); }
+.set-btn:active { transform: translateY(1px); }
+.set-btn.primary { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+.set-btn.primary:hover { border-color: var(--accent-2); background: var(--accent-2); }
+.set-btn.ghost { border-color: transparent; background: transparent; color: var(--ink-2); }
+.set-btn.ghost:hover { background: var(--paper-2); color: var(--ink); }
+.set-btn.danger { border-color: rgba(179, 38, 30, 0.35); color: var(--danger); }
+.set-btn.danger:hover { border-color: var(--danger); background: rgba(179, 38, 30, 0.08); }
+.set-btn.sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.set-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.set-card { border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 1px 2px rgba(24, 23, 18, 0.04), 0 14px 34px -26px rgba(24, 23, 18, 0.4); overflow: hidden; }
+.set-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 15px 18px 10px; }
+.set-card-head-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.set-card-ico { display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; background: rgba(207, 74, 35, 0.1); color: var(--accent-2); }
+.set-card-ico svg { width: 17px; height: 17px; }
+.set-card-title { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 800; line-height: 1.35; letter-spacing: 0; }
+.set-card-sub { margin: 2px 0 0; color: var(--ink-3); font-size: 11.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.set-card-body { padding: 0 18px 16px; }
+.set-card > .set-card-body:first-child { padding-top: 16px; }
+.set-card-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; flex: 0 0 auto; }
+.set-tag { display: inline-flex; align-items: center; padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink-3); font-size: 10px; font-weight: 650; line-height: 1.75; white-space: nowrap; }
+.set-tag.live { border-color: rgba(47, 107, 79, 0.34); background: rgba(47, 107, 79, 0.08); color: var(--leaf); }
+.set-tag.client { border-color: rgba(154, 91, 22, 0.34); background: rgba(154, 91, 22, 0.08); color: var(--warn); }
+.set-tag.soon { border-style: dashed; }
+.set-tag.accent { border-color: rgba(207, 74, 35, 0.34); background: rgba(207, 74, 35, 0.08); color: var(--accent-2); }
+.set-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 12px 18px; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row-main { flex: 1 1 220px; min-width: 0; }
+.set-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink); font-size: 0.875rem; font-weight: 650; line-height: 1.45; }
+.set-row-desc { margin-top: 2px; color: var(--ink-3); font-size: 0.75rem; line-height: 1.62; overflow-wrap: anywhere; }
+.set-row-desc strong { color: var(--ink-2); font-weight: 650; }
+.set-row-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.set-row.wide .set-row-main { flex: 1 1 180px; }
+.set-row.wide .set-row-ctl { flex: 1 1 280px; }
+.set-toggle { position: relative; flex: 0 0 auto; width: 50px; height: 30px; padding: 0; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper-2); transition: background-color 0.18s ease, border-color 0.18s ease; }
+.set-toggle::after { content: ""; position: absolute; inset: -8px -4px; }
+.set-toggle span { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28); transition: transform 0.18s ease; }
+.set-toggle[aria-checked="true"] { border-color: var(--accent); background: var(--accent); }
+.set-toggle[aria-checked="true"] span { transform: translateX(20px); background: #fff; }
+.set-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); max-width: 100%; }
+.set-seg-btn { min-height: 34px; padding: 5px 11px; border: 0; border-radius: 7px; background: transparent; color: var(--ink-2); font-size: 0.75rem; font-weight: 650; line-height: 1.3; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+.set-seg-btn:hover { color: var(--ink); }
+.set-seg-btn[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(24, 23, 18, 0.18); }
+.set-seg-btn:disabled { opacity: 0.45; }
+.set-input { width: min(300px, 100%); min-height: 38px; padding: 8px 11px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 0.8125rem; line-height: 1.5; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.set-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(207, 74, 35, 0.13); outline: none; }
+.set-input::placeholder { color: var(--ink-3); opacity: 0.75; }
+.set-textarea { min-height: 88px; resize: vertical; }
+.set-row.wide .set-input { width: min(380px, 100%); }
+.set-range-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; width: 100%; min-width: 0; }
+.set-range { flex: 1 1 140px; width: auto; min-width: 96px; max-width: 230px; height: 32px; accent-color: var(--accent); cursor: pointer; }
+.set-num { width: 86px; min-height: 38px; padding: 7px 9px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 0.8125rem; text-align: right; }
+.set-num:focus { border-color: var(--accent); outline: none; }
+.set-unit { flex: 0 0 auto; color: var(--ink-3); font-size: 0.75rem; line-height: 1.4; }
+.set-banner { display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px; border: 1px dashed var(--line-2); border-radius: 12px; background: var(--surface-2); color: var(--ink-2); font-size: 0.75rem; line-height: 1.68; overflow-wrap: anywhere; }
+.set-banner svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; color: var(--accent-2); }
+.set-banner.warn { border-color: rgba(154, 91, 22, 0.48); background: rgba(154, 91, 22, 0.08); color: var(--warn); }
+.set-banner.warn svg { color: var(--warn); }
+.set-banner.ok { border-color: rgba(47, 107, 79, 0.42); background: rgba(47, 107, 79, 0.08); color: var(--leaf); }
+.set-banner.ok svg { color: var(--leaf); }
+.set-banner.danger { border-color: rgba(179, 38, 30, 0.45); background: rgba(179, 38, 30, 0.07); color: var(--danger); }
+.set-banner.danger svg { color: var(--danger); }
+.set-banner b { font-weight: 700; }
+.set-banner + .set-banner { margin-top: 8px; }
+.set-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 12px; max-width: 840px; padding: 2px 18px 16px; }
+.set-form .field { margin-bottom: 10px; min-width: 0; }
+.set-form .field.full { grid-column: 1 / -1; }
+.set-form .field input { background: var(--paper); }
+.set-form .btn-row { grid-column: 1 / -1; align-items: center; gap: 8px; margin-top: 2px; }
+.set-form .btn-row .hint { flex: 1 1 200px; }
+.set-empty { padding: 16px 18px 18px; color: var(--ink-3); font-size: 0.8125rem; line-height: 1.7; text-align: center; }
+.set-loading { display: flex; align-items: center; gap: 8px; padding: 16px 18px; color: var(--ink-3); font-size: 0.8125rem; }
+.set-spinner { width: 16px; height: 16px; flex: 0 0 auto; border: 2px solid var(--line-2); border-top-color: var(--accent); border-radius: 50%; animation: set-spin 0.8s linear infinite; }
+@keyframes set-spin { to { transform: rotate(360deg); } }
+.set-avatar { position: relative; display: grid; place-items: center; flex: 0 0 auto; overflow: hidden; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--font-display); font-weight: 800; }
+.set-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.set-profile-cover { position: relative; min-height: 190px; border: 1px solid var(--line); border-radius: 17px; overflow: hidden; background: linear-gradient(135deg, #3a2e24, #7a3b21 55%, #cf4a23); box-shadow: 0 18px 40px -28px rgba(24, 23, 18, 0.65); }
+.set-profile-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.92; }
+.set-profile-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 16, 12, 0.1) 0%, rgba(18, 16, 12, 0.28) 45%, rgba(18, 16, 12, 0.76) 100%); }
+.set-profile-inner { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 15px; min-height: 190px; padding: 60px 20px 17px; color: #fff; }
+.set-profile-inner .set-avatar { width: 76px; height: 76px; border: 3px solid rgba(255, 255, 255, 0.82); border-radius: 22px; font-size: 30px; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6); }
+.set-profile-name-wrap { min-width: 0; flex: 1 1 auto; }
+.set-profile-name { margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.15; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4); overflow-wrap: anywhere; }
+.set-profile-bio { margin: 5px 0 0; max-width: 62ch; color: rgba(255, 255, 255, 0.86); font-size: 0.8125rem; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.set-profile-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.set-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 10.5px; font-weight: 650; line-height: 1.7; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.set-chip.vip { border-color: rgba(255, 255, 255, 0.4); background: linear-gradient(135deg, #f6cd74, #e28c2f); color: #2a1a05; }
+.set-chip.plain { border-color: var(--line); background: var(--paper); color: var(--ink-2); }
+.set-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 9px; padding: 4px 18px 18px; }
+.set-info { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+.set-info-k { color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; }
+.set-info-v { margin-top: 3px; color: var(--ink); font-size: 0.8125rem; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.set-info-v small { margin-left: 4px; color: var(--ink-3); font-weight: 500; font-size: 10px; }
+.set-footnote { margin: 0; padding: 10px 18px 14px; color: var(--ink-3); font-size: 0.75rem; line-height: 1.65; border-top: 1px dashed var(--line); }
+.set-list { display: flex; flex-direction: column; }
+.set-list-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 11px 18px; border-top: 1px solid var(--line); }
+.set-list-main { flex: 1 1 200px; min-width: 0; }
+.set-list-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink); font-size: 0.8125rem; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.set-list-meta { margin-top: 3px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; }
+.set-list-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.set-status { display: inline-flex; align-items: center; padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink-3); font-size: 10px; font-weight: 650; line-height: 1.7; white-space: nowrap; }
+.set-status.on { border-color: rgba(47, 107, 79, 0.38); background: rgba(47, 107, 79, 0.08); color: var(--leaf); }
+.set-status.off { border-color: var(--line-2); color: var(--ink-3); }
+.set-status.warn { border-color: rgba(154, 91, 22, 0.4); background: rgba(154, 91, 22, 0.08); color: var(--warn); }
+.set-status.danger { border-color: rgba(179, 38, 30, 0.4); background: rgba(179, 38, 30, 0.07); color: var(--danger); }
+.set-inline-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 9px 10px; padding: 2px 18px 14px; }
+.set-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.set-field > span { color: var(--ink-3); font-size: 10.5px; font-weight: 600; line-height: 1.4; }
+.set-field input { min-height: 38px; padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 0.8125rem; }
+.set-field input:focus { border-color: var(--accent); outline: none; }
+.set-field.num input { width: 84px; }
+.set-field.note { flex: 1 1 200px; }
+.set-field.note input { width: 100%; }
+.set-inline-form > .set-btn { min-height: 38px; }
+.otp-code-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 2px 18px 14px; padding: 13px 14px; border: 1px dashed var(--accent); border-radius: 13px; background: rgba(207, 74, 35, 0.07); }
+.otp-code-wrap { min-width: 0; }
+.otp-code-label { color: var(--accent-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; }
+.otp-code { margin-top: 2px; font-family: var(--font-mono); font-size: 1.75rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
+.otp-code-meta { margin-top: 3px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+.otp-code-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.set-quota { padding: 4px 18px 18px; }
+.set-quota-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 14px; }
+.set-quota-num { font-family: var(--font-display); font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+.set-quota-num small { margin-left: 5px; color: var(--ink-3); font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; }
+.set-quota-sub { color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.6; text-align: right; }
+.set-meter { height: 11px; margin-top: 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.set-meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #e6a14a); transition: width 0.35s ease; }
+.set-meter.ok i { background: linear-gradient(90deg, var(--leaf), #74b997); }
+.set-meter.warn i { background: linear-gradient(90deg, var(--warn), #e0a24a); }
+.set-quota-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.6; }
+.set-server-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(142px, 1fr)); gap: 9px; padding: 4px 18px 18px; }
+.set-server { min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+.set-server-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; line-height: 1.5; }
+.set-server-head b { color: var(--ink-2); font-weight: 700; }
+.set-server .set-meter { height: 6px; margin-top: 6px; }
+.set-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; padding: 4px 18px 18px; }
+.set-stat { min-width: 0; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.set-stat-k { display: flex; align-items: center; gap: 5px; color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; line-height: 1.5; }
+.set-stat-k svg { width: 13px; height: 13px; }
+.set-stat-v { margin-top: 4px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+.set-stat-v small { margin-left: 3px; color: var(--ink-3); font-family: var(--font-body); font-size: 10.5px; font-weight: 600; }
+.set-stat-sub { margin-top: 3px; color: var(--ink-3); font-size: 10.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.set-checks { display: flex; flex-direction: column; gap: 6px; padding: 4px 18px 16px; }
+.set-check { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: 0.75rem; line-height: 1.6; }
+.set-check svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 2px; }
+.set-check.pass svg { color: var(--leaf); }
+.set-check.warn { border-color: rgba(154, 91, 22, 0.4); background: rgba(154, 91, 22, 0.06); }
+.set-check.warn svg { color: var(--warn); }
+.set-check.fail { border-color: rgba(179, 38, 30, 0.4); background: rgba(179, 38, 30, 0.06); }
+.set-check.fail svg { color: var(--danger); }
+.set-check b { display: block; font-weight: 700; color: var(--ink); }
+.set-check span { color: var(--ink-3); overflow-wrap: anywhere; }
+.set-logs { display: flex; flex-direction: column; }
+.set-log { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; padding: 9px 18px; border-top: 1px solid var(--line); font-size: 0.75rem; line-height: 1.6; }
+.set-log-time { flex: 0 0 auto; color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; white-space: nowrap; }
+.set-log-action { flex: 0 0 auto; color: var(--ink); font-weight: 700; }
+.set-log-detail { flex: 1 1 180px; min-width: 0; color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.set-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 18px 12px; }
+.set-chip-btn { min-height: 32px; padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 11.5px; font-weight: 650; line-height: 1.3; }
+.set-chip-btn:hover { border-color: var(--ink); color: var(--ink); }
+.set-chip-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.set-preview { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); overflow: hidden; box-shadow: 0 12px 30px -26px rgba(24, 23, 18, 0.5); }
+.set-preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 9px 14px; border-bottom: 1px dashed var(--line); color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; }
+.set-preview-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.set-preview-kind { display: grid; place-items: center; flex: 0 0 auto; width: 38px; height: 26px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); color: var(--ink-2); font-family: var(--font-mono); font-size: 9px; }
+.set-preview-name { flex: 1 1 auto; min-width: 0; font-size: 0.875rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-preview-meta { color: var(--ink-3); font-family: var(--font-mono); font-size: 0.6875rem; white-space: nowrap; }
+.set-preview-row + .set-preview-row { border-top: 1px solid var(--line); }
+.set-confirm-mask { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 16px; background: rgba(18, 16, 12, 0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.set-confirm { width: min(430px, 100%); padding: 18px; border: 1px solid var(--ink); border-radius: 17px; background: var(--surface); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36); }
+.set-confirm h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
+.set-confirm p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; }
+.set-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.set-link-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 3px 7px; border: 0; border-radius: 7px; background: transparent; color: var(--accent-2); font-size: 0.75rem; font-weight: 700; line-height: 1.3; text-decoration: underline; text-underline-offset: 3px; }
+.set-link-btn:hover { background: rgba(207, 74, 35, 0.08); }
+.set-link-btn.danger { color: var(--danger); }
+.set-link-btn svg { width: 13px; height: 13px; }
+.set-divider { height: 1px; margin: 0 18px; background: var(--line); }
+.settings-fallback { margin-bottom: 2px; }
+@media (max-width: 900px) {
+  .settings-backdrop { align-items: stretch; justify-content: stretch; padding: 0; }
+  .settings-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  .settings-side { gap: 7px; padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 7px calc(12px + env(safe-area-inset-left)); border-right: 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .settings-side-head { padding: 0 2px; }
+  .settings-brand b { font-size: 1rem; }
+  .settings-brand small { display: none; }
+  .settings-logo { width: 34px; height: 34px; border-radius: 10px; }
+  .set-close-mobile { display: inline-grid; }
+  .set-close-desktop { display: none; }
+  .settings-user { display: none; }
+  .settings-nav { flex-direction: row; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 4px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .settings-nav::-webkit-scrollbar { display: none; }
+  .settings-tab { flex: 0 0 auto; width: auto; min-height: 44px; padding: 8px 12px; border-radius: 999px; border-color: transparent; font-size: 0.8125rem; white-space: nowrap; }
+  .settings-tab.active { border-color: var(--accent); background: var(--accent); color: var(--paper); box-shadow: none; }
+  .settings-tab.active svg { color: var(--paper); }
+  .settings-tab-dot { background: var(--paper); }
+  .settings-side-foot { display: none; }
+  .settings-head { padding: 12px calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left)); }
+  .settings-title { font-size: 1.375rem; margin-top: 3px; }
+  .settings-desc { font-size: 0.75rem; }
+  .settings-body { padding: 13px calc(12px + env(safe-area-inset-right)) 18px calc(12px + env(safe-area-inset-left)); gap: 11px; }
+  .settings-foot { padding: 9px calc(12px + env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+  .settings-foot-note { display: none; }
+  .settings-foot-actions { width: 100%; justify-content: flex-end; }
+  .settings-foot-actions .set-btn { flex: 1 1 auto; min-height: 44px; }
+  .settings-foot-actions .set-btn.ghost { flex: 0 1 auto; }
+  .set-iconbtn { width: 44px; height: 44px; }
+  .set-toggle { width: 54px; height: 32px; }
+  .set-toggle span { width: 24px; height: 24px; }
+  .set-toggle[aria-checked="true"] span { transform: translateX(22px); }
+  .set-seg-btn { min-height: 44px; padding: 7px 12px; }
+  .set-btn { min-height: 44px; }
+  .set-btn.sm { min-height: 44px; }
+  .set-chip-btn { min-height: 44px; padding: 6px 12px; }
+  .set-link-btn { min-height: 44px; }
+  .set-close-mobile { width: 44px; height: 44px; }
+  .set-input, .set-num, .set-field input { min-height: 44px; font-size: 16px; }
+  .set-seg-btn, .set-link-btn { font-size: 0.8125rem; }
+  .set-link-btn { min-height: 40px; }
+  .set-row { padding: 11px 14px; gap: 7px 12px; }
+  .set-row.wide .set-row-ctl { flex: 1 1 100%; }
+  .set-row.wide .set-input { width: 100%; }
+  .set-card-head { padding: 13px 14px 9px; }
+  .set-card-body { padding: 0 14px 14px; }
+  .set-info-grid, .set-server-grid, .set-stat-grid, .set-checks { padding-left: 14px; padding-right: 14px; }
+  .set-quota { padding-left: 14px; padding-right: 14px; }
+  .set-footnote { padding-left: 14px; padding-right: 14px; }
+  .set-inline-form { padding-left: 14px; padding-right: 14px; }
+  .otp-code-panel { margin-left: 14px; margin-right: 14px; }
+  .set-list-item, .set-log { padding-left: 14px; padding-right: 14px; }
+  .set-chips { padding-left: 14px; padding-right: 14px; }
+  .set-preview-row { padding: 11px 13px; }
+  .set-profile-cover { min-height: 168px; border-radius: 15px; }
+  .set-profile-inner { min-height: 168px; padding: 50px 15px 14px; gap: 12px; }
+  .set-profile-inner .set-avatar { width: 62px; height: 62px; border-radius: 18px; font-size: 24px; }
+  .set-profile-bio { -webkit-line-clamp: 2; font-size: 0.75rem; }
+  .set-banner { padding: 10px 12px; }
+  .set-confirm { padding: 16px; }
+  .set-confirm-actions .set-btn { flex: 1 1 auto; min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .settings-dirty-chip { padding: 4px 8px; font-size: 10px; }
+  .settings-head { gap: 8px; }
+  .settings-eyebrow { font-size: 9.5px; }
+  .set-row-ctl { gap: 6px; }
+  .set-seg { width: 100%; }
+  .set-seg-btn { flex: 1 1 auto; }
+  .set-row:not(.wide) .set-row-ctl { flex: 0 0 auto; }
+  .set-range-wrap { gap: 6px; }
+  .set-range { max-width: none; }
+  .set-num { width: 78px; }
+  .set-field.note { flex-basis: 100%; }
+  .set-field.num input { width: 100%; }
+  .set-inline-form > .set-btn { flex: 1 1 100%; min-height: 44px; }
+  .otp-code { font-size: 1.5rem; }
+  .otp-code-actions { width: 100%; }
+  .otp-code-actions .set-btn { flex: 1 1 auto; }
+  .set-profile-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-top: 44px; }
+  .set-profile-name { font-size: 1.35rem; }
+  .set-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .set-info { padding: 8px 10px; }
+  .set-log-time { flex-basis: 100%; }
+  .set-log-detail { flex-basis: 100%; }
+  .set-quota-sub { text-align: left; }
+  .set-confirm-actions .set-btn { flex: 1 1 100%; }
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -533,6 +906,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
       <button class="nav-btn" type="button" data-nav="home">首页</button>
       <button class="nav-btn" type="button" data-nav="pool">未分类<span class="nav-count" id="poolCount"></span></button>
       <button class="nav-btn" type="button" data-nav="mine">我的云盘<span class="nav-count" id="myCount"></span></button>
+      <a class="nav-btn nav-link" href="recycle.html" aria-label="打开回收站"><span style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.4 7 7.3 20h9.4l.9-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg>回收站</span><span class="nav-count" aria-hidden="true">↗</span></a>
       <button class="nav-btn" type="button" data-nav="messages">消息</button>
       <button class="nav-btn" type="button" data-nav="friends">好友<span class="nav-count" id="friendReqCount"></span></button>
       <button class="nav-btn" type="button" data-nav="admin" id="adminNav" hidden>管理后台</button>
@@ -627,7 +1001,10 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
         <div>
           <h2 class="view-title">管理后台</h2>
         </div>
-        <button class="btn btn-sm" type="button" data-action="admin-refresh">刷新</button>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="recycle.html?tab=admin" aria-label="打开后台回收站">回收站管理</a>
+          <button class="btn btn-sm" type="button" data-action="admin-refresh">刷新</button>
+        </div>
       </div>
       <div id="adminTabs" class="admin-tabs"></div>
       <div id="adminBody"></div>
@@ -669,7 +1046,7 @@ const ACTION_LABELS = {
   download: '下载文件', create_folder: '新建文件夹', rename_folder: '重命名文件夹', delete_folder: '删除文件夹',
   create_share: '创建分享', revoke_share: '撤销分享', share_download: '分享下载', share_code_fail: '提取码错误',
   friend_request: '好友申请', friend_accept: '通过好友申请', friend_reject: '拒绝好友申请', friend_remove: '删除好友',
-  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户', otp_login: '一次性密码登录', otp_login_fail: '一次性密码登录失败', admin_share_revoke: '管理员撤销分享', admin_share_restore: '管理员恢复分享', admin_share_delete: '管理员删除分享', profile_update: '修改昵称'
+  message: '发送消息', role_update: '修改角色', admin_move_file: '管理员移动文件', admin_copy_file: '管理员复制文件', undo: '撤销操作', superadmin_2fa_ok: '超管2FA验证成功', superadmin_2fa_fail: '超管2FA验证失败', superadmin_2fa_change: '修改超管2FA密码', otp_create: '创建一次性密码', otp_revoke: '撤销一次性密码', vip_update: '设置VIP', user_block: '封禁用户', user_unblock: '解封用户', otp_login: '一次性密码登录', otp_login_fail: '一次性密码登录失败', admin_share_revoke: '管理员撤销分享', admin_share_restore: '管理员恢复分享', admin_share_delete: '管理员删除分享', profile_update: '修改资料', settings_update: '修改设置', my_otp_create: '生成一次性密码', my_otp_revoke: '撤销一次性密码', recycle_restore_file: '恢复回收站文件', recycle_restore_folder: '恢复回收站文件夹', recycle_delete_forever: '永久删除', recycle_empty_user: '清空回收站'
 };
 const state = {
   token: null, refreshToken: null, expiresAt: 0, userId: null, profile: null,
@@ -677,7 +1054,11 @@ const state = {
   selected: new Set(), tasks: [], uploading: false, downloads: [], downloading: false, transferOpen: false, transferTab: 'upload', downloadSet: new Set(), usage: null, usageReady: false,
   chatRoom: 'public', chatMessages: [], chatTimer: null, socialTimer: null, chatLoading: false,
   adminTab: 'overview', adminData: null, logFilter: { action: '', q: '' }, pickDest: 'pool', loggingOut: false,
-  refreshPromise: null, booted: false, email: null, uploadFolderId: null, superadminVerified: false, brandClicks: []
+  refreshPromise: null, booted: false, email: null, uploadFolderId: null, superadminVerified: false, brandClicks: [],
+  settings: null, settingsDefaults: null, settingsMeta: null, settingsLoadedAt: 0, settingsLoading: false, settingsLoadError: '',
+  settingsOpen: false, settingsCat: 'profile', settingsDraft: null, profileDraft: null, settingsData: null,
+  settingsSaving: false, settingsSaveError: '', settingsConfirm: null, settingsReturnFocus: null,
+  otpForm: { max: 1, hours: 24, note: '' }, otpLast: null, prevIncoming: 0
 };
 
 function roleOf() { return state.profile ? state.profile.role : ''; }
@@ -864,6 +1245,7 @@ async function refreshSession() {
   try { return await state.refreshPromise; } finally { state.refreshPromise = null; }
 }
 function clearAuth() {
+  if (state.settingsOpen) closeSettings(true);
   state.token = null;
   state.refreshToken = null;
   state.expiresAt = 0;
@@ -873,6 +1255,10 @@ function clearAuth() {
   state.uploadFolderId = null;
   state.superadminVerified = false;
   state.brandClicks = [];
+  state.settings = null; state.settingsDefaults = null; state.settingsMeta = null; state.settingsLoadedAt = 0;
+  state.settingsOpen = false; state.settingsDraft = null; state.profileDraft = null; state.settingsData = null;
+  state.settingsConfirm = null; state.otpLast = null; state.settingsSaving = false; state.settingsSaveError = '';
+  state.prevIncoming = -1;
   clearStoredSession();
 }
 function expireSession() {
@@ -1070,7 +1456,7 @@ function renderTopActions() {
   const transferBtn = '<button class="btn btn-sm transfer-btn" type="button" id="topTransferBtn" data-action="open-transfer">传输<span class="xfer-badge" id="topTransferBadge" hidden></span></button>';
   if (state.profile) {
     root.innerHTML = transferBtn + '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
-      + '<button class="btn btn-sm" type="button" data-action="open-password">设置</button>'
+      + '<button class="btn btn-sm" type="button" data-action="open-settings">设置</button>'
       + '<button class="btn btn-sm" type="button" data-action="logout">退出登录</button>';
   } else {
     root.innerHTML = transferBtn + '<button class="btn btn-sm" type="button" data-action="download-client">下载客户端</button>'
@@ -1085,9 +1471,9 @@ function renderMobileBar() {
   if (!state.profile) {
     root.innerHTML = '<button type="button" data-action="home">首页</button><button type="button" data-action="pick-pool">上传</button><button type="button" data-action="open-login">登录</button><button type="button" data-action="open-register">注册</button><button type="button" data-action="download-client">客户端</button>';
   } else if (isSpecial()) {
-    root.innerHTML = '<button type="button" data-action="home">后台</button><button type="button" data-action="open-password">设置</button><button type="button" data-action="logout">退出</button>';
+    root.innerHTML = '<button type="button" data-action="home">后台</button><button type="button" data-action="open-settings">设置</button><button type="button" data-action="logout">退出</button>';
   } else {
-    root.innerHTML = '<button type="button" data-nav="home">首页</button><button type="button" data-nav="pool">未分类</button><button type="button" data-nav="mine">云盘</button><button type="button" data-nav="messages">消息</button><button type="button" data-action="open-password">设置</button>'
+    root.innerHTML = '<button type="button" data-nav="home">首页</button><button type="button" data-nav="pool">未分类</button><button type="button" data-nav="mine">云盘</button><button type="button" data-nav="messages">消息</button><button type="button" data-action="open-settings">设置</button>'
       + (isStaff() ? '<button type="button" data-nav="admin">后台</button>' : '');
   }
 }
@@ -1113,7 +1499,7 @@ function renderNav() {
   const myCount = byId('myCount');
   if (myCount) myCount.textContent = String(myFiles().length);
   const reqCount = byId('friendReqCount');
-  if (reqCount) reqCount.textContent = state.incoming && state.incoming.length ? String(state.incoming.length) : '';
+  if (reqCount) reqCount.textContent = state.incoming && state.incoming.length && settingsBool('chat.red_dot', true) ? String(state.incoming.length) : '';
 }
 function poolFiles() {
   return (state.files || []).filter(function (f) { return f.owner_id === null && !f.deleted_at && !f.hidden; }).sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
@@ -1279,10 +1665,12 @@ function renderCurrentTable() {
   updateSelectedText();
 }
 function openModal(html) {
+  if (state.settingsOpen) closeSettings(true);
   byId('modalRoot').innerHTML = html;
   syncBodyOverflow();
 }
 function closeModal() {
+  if (state.settingsOpen) { closeSettings(); return; }
   byId('modalRoot').innerHTML = '';
   syncBodyOverflow();
 }
@@ -1537,7 +1925,7 @@ function stopTimers() {
 function startChatPolling() {
   if (state.chatTimer) clearInterval(state.chatTimer);
   state.chatTimer = setInterval(function () {
-    if (state.view === 'messages' && state.profile && !document.hidden) refreshChat();
+    if (state.view === 'messages' && state.profile && (!document.hidden || settingsBool('chat.desktop_notify', false))) refreshChat();
   }, 2500);
 }
 function startSocialPolling() {
@@ -1586,21 +1974,37 @@ async function loadSocial() {
   state.outgoing = [];
   const map = {};
   state.profiles.forEach(function (p) { map[p.id] = p; });
+  const seenFriend = {};
+  const seenIncoming = {};
+  const seenOutgoing = {};
   (state.friendships || []).forEach(function (f) {
+    if (!f || (f.requester_id !== me && f.addressee_id !== me)) return;
     if (f.status === 'accepted') {
       const other = f.requester_id === me ? f.addressee_id : f.requester_id;
-      if (map[other]) state.friendList.push({ friendshipId: f.id, user: map[other] });
+      if (other && other !== me && map[other] && !seenFriend[other]) { seenFriend[other] = true; state.friendList.push({ friendshipId: f.id, user: map[other] }); }
     } else if (f.status === 'pending' && f.addressee_id === me) {
-      if (map[f.requester_id]) state.incoming.push({ friendshipId: f.id, user: map[f.requester_id] });
+      const other = f.requester_id;
+      if (other && other !== me && map[other] && !seenIncoming[other]) { seenIncoming[other] = true; state.incoming.push({ friendshipId: f.id, user: map[other] }); }
     } else if (f.status === 'pending' && f.requester_id === me) {
-      if (map[f.addressee_id]) state.outgoing.push({ friendshipId: f.id, user: map[f.addressee_id] });
+      const other = f.addressee_id;
+      if (other && other !== me && map[other] && !seenOutgoing[other]) { seenOutgoing[other] = true; state.outgoing.push({ friendshipId: f.id, user: map[other] }); }
     }
+  });
+  state.friendList.sort(function (a, b) {
+    return String(a.user.username || '').localeCompare(String(b.user.username || ''), 'zh-CN') || (Number(a.user.uid) || 0) - (Number(b.user.uid) || 0);
   });
   if (state.chatRoom !== 'public' && !state.friendList.some(function (x) { return x.user.id === state.chatRoom; })) state.chatRoom = 'public';
   const reqCount = byId('friendReqCount');
-  if (reqCount) reqCount.textContent = state.incoming.length ? String(state.incoming.length) : '';
+  if (reqCount) reqCount.textContent = state.incoming.length && settingsBool('chat.red_dot', true) ? String(state.incoming.length) : '';
+  const incomingNow = state.incoming.length;
+  if (state.prevIncoming >= 0 && incomingNow > state.prevIncoming && settingsBool('chat.friend_request_notify', true)) {
+    toast('收到新的好友申请', 'info');
+    if (settingsBool('chat.sound', true)) playChatSound();
+  }
+  state.prevIncoming = incomingNow;
 }
 async function enterApp() {
+  await loadSettings();
   showApp();
   startSocialPolling();
   if (isSpecial()) { await switchView('admin'); return; }
@@ -1701,8 +2105,12 @@ async function refreshChat() {
     const oldLast = state.chatMessages.length ? state.chatMessages[state.chatMessages.length - 1].id : null;
     const newLast = list.length ? list[list.length - 1].id : null;
     if (list.length !== state.chatMessages.length || oldLast !== newLast) {
+      const seen = {};
+      state.chatMessages.forEach(function (m) { seen[String(m.id)] = true; });
+      const fresh = list.filter(function (m) { return !seen[String(m.id)] && !m.mine; });
       state.chatMessages = list;
       renderChatThread();
+      if (fresh.length) notifyChatIncoming(fresh);
     }
   } catch (err) {}
 }
@@ -3263,7 +3671,8 @@ function openAdminVip(id, name) {
 }
 async function onBeforeUnload(event) {
   if (state.loggingOut) return;
-  if (state.profile || activeUploads() || activeDownloads()) {
+  const warnOnClose = state.settings ? state.settings.transfer.close_confirm !== false : true;
+  if ((warnOnClose && state.profile) || activeUploads() || activeDownloads()) {
     event.preventDefault();
     event.returnValue = '';
     return '';
@@ -3290,6 +3699,9 @@ function findFolder(folderId) {
 }
 async function handleAction(action, el) {
   if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'close-settings') { closeSettings(); return; }
+  if (action === 'open-settings') { openSettings(el.dataset.cat || null); return; }
+  if (action === 'settings-go-admin') { closeSettings(true); await switchView('admin'); return; }
   if (action === 'open-transfer') { openTransfer(el.dataset.tab || 'upload'); return; }
   if (action === 'close-transfer') { closeTransfer(); return; }
   if (action === 'transfer-tab') {
@@ -3353,7 +3765,7 @@ async function handleAction(action, el) {
   if (action === 'rename-folder') { const f = findFolder(el.dataset.id); if (f) openRenameFolder(f); return; }
   if (action === 'delete-folder') { const f = findFolder(el.dataset.id); if (f) openDeleteFolder(f); return; }
   if (action === 'logout') { await doLogout(); return; }
-  if (action === 'open-password') { openPasswordModal(); return; }
+  if (action === 'open-password') { openSettings('security'); return; }
   if (action === 'chat-attach') { if (state.profile) openChatAttach(); return; }
   if (action === 'chat-send-file') {
     if (!state.profile) return;
@@ -3511,8 +3923,18 @@ function onChange(event) {
 }
 function onKey(event) {
   if (event.key === 'Escape') {
+    if (state.settingsConfirm) { state.settingsConfirm = null; renderSettings(true); return; }
     if (state.transferOpen) { closeTransfer(); return; }
     if (byId('modalRoot').innerHTML) closeModal();
+    return;
+  }
+  if (event.key === 'Tab' && state.settingsOpen) trapSettingsFocus(event);
+  if (state.settingsOpen && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].indexOf(event.key) >= 0) {
+    const tab = event.target && event.target.closest ? event.target.closest('.settings-tab') : null;
+    if (tab) {
+      event.preventDefault();
+      stepSettingsTab(event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1);
+    }
   }
 }
 function bindEvents() {
@@ -3521,6 +3943,14 @@ function bindEvents() {
   document.addEventListener('keydown', onKey);
   window.addEventListener('beforeunload', onBeforeUnload);
   window.addEventListener('pagehide', onPageHide);
+  const modalRoot = byId('modalRoot');
+  if (modalRoot) {
+    modalRoot.addEventListener('click', onSettingsClick);
+    modalRoot.addEventListener('input', onSettingsInput);
+    modalRoot.addEventListener('change', onSettingsChange);
+    modalRoot.addEventListener('submit', onSettingsSubmit);
+    modalRoot.addEventListener('error', onSettingsMediaError, true);
+  }
   const picker = byId('filePicker');
   if (picker) {
     picker.addEventListener('change', function () {
@@ -3549,6 +3979,1488 @@ function bindEvents() {
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); onChatSubmit(event); }
   });
 }
+const SETTINGS_CACHE_KEY = 'xfg_display_v1';
+const SETTINGS_CATS = [
+  { id: 'profile', label: '个人资料', icon: 'user', desc: '头像、昵称、个人简介与主页背景；保存后侧栏、欢迎语与后台显示同步刷新。' },
+  { id: 'security', label: '安全', icon: 'shield', desc: '修改密码、超管双重验证、自助一次性密码、登录保护与安全入口。' },
+  { id: 'download', label: '下载', icon: 'download', desc: '下载目录、线程、限速与完成后的行为偏好。' },
+  { id: 'upload', label: '上传', icon: 'upload', desc: '上传目录、分片大小（VIP）、并发、重试、冲突与压缩偏好。' },
+  { id: 'transfer', label: '传输与任务', icon: 'transfer', desc: '传输列表显示、任务确认、完成保留与本地定位；可随时打开传输列表。' },
+  { id: 'chat', label: '聊天与通知', icon: 'chat', desc: '消息提醒、红点、声音、桌面通知与聊天安全提示。' },
+  { id: 'privacy', label: '隐私', icon: 'privacy', desc: '动态、在线状态、最近活跃、好友列表、主页与分享的可见范围。' },
+  { id: 'storage', label: '存储与容量', icon: 'storage', desc: '当前容量与配额、回收站与聊天文件占用、刷新与异常检测。' },
+  { id: 'display', label: '客户端与显示', icon: 'display', desc: '主题、字号、密度、手机布局与客户端功能偏好；外观即时生效。' },
+  { id: 'logs', label: '日志与数据', icon: 'logs', desc: '个人操作日志、记录入口、数据导出与本地缓存清理。' }
+];
+const SETTING_POLICY_FALLBACK = {
+  log_retention_days: 1095,
+  user_trash_retention_days: 30,
+  admin_trash_retention_days: 7,
+  admin_trash_urgent_clean_days: 3,
+  admin_trash_urgent_clean_priority_days: 10,
+  chat_file_retention_days: 30,
+  chat_file_quota_mb: 500
+};
+const SETTINGS_FALLBACK = {
+  security: { login_alert: true, login_verify_method: 'password', sensitive_op_2fa: false },
+  download: { default_dir: '', temp_dir: '', threads: 32, browser_write: true, auto_open: false, auto_locate: false, resume: true, speed_limit_kb: 0, concurrency: 3 },
+  upload: { default_dir: '', chunk_size_mb: 45, concurrency: 3, auto_organize: false, name_conflict: 'rename', compress: false, remember_zip_password: false, retry_count: 3 },
+  transfer: { list_view: 'unified', active_hint: true, close_confirm: true, confirm_pause: false, confirm_cancel: true, confirm_delete: true, done_retention_hours: 168, locate_method: 'explorer' },
+  chat: { notify: true, red_dot: true, sound: true, desktop_notify: false, chat_file_cleanup_hint: true, friend_request_notify: true, friend_delete_approval_notify: true, recall_hint: true, external_link_hint: true },
+  privacy: { post_visibility: 'public', show_online: true, show_last_active: true, friend_list_visibility: 'friends', profile_visibility: 'public', chat_history_hint: true, share_permission: 'public', vault_protection: true },
+  storage: { capacity_refresh: 'auto', low_space_hint: true, capacity_anomaly_hint: true },
+  client: { autostart: false, context_menu: true, mount: false, plugins: true },
+  display: { theme: 'system', dark: false, font_size: 'medium', density: 'comfortable', mobile_layout: 'auto', language: 'zh-CN' },
+  logs: { export_format: 'json', temp_clean_reminder: true, auto_clean_cache: false }
+};
+const LOG_FILTERS = [['all', '全部'], ['login', '登录'], ['settings', '设置'], ['file', '文件'], ['share', '分享'], ['recycle', '回收站'], ['download', '下载']];
+let SETTINGS_KEYS_CACHE = null;
+
+function cloneJson(value) {
+  return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
+}
+function pathGet(obj, path) {
+  return String(path).split('.').reduce(function (cur, key) { return cur == null ? undefined : cur[key]; }, obj);
+}
+function pathSet(obj, path, value) {
+  const parts = String(path).split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    if (cur[parts[i]] == null || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+    cur = cur[parts[i]];
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+function flattenSettingsKeys() {
+  if (SETTINGS_KEYS_CACHE) return SETTINGS_KEYS_CACHE.slice();
+  const keys = [];
+  Object.keys(SETTINGS_FALLBACK).forEach(function (cat) {
+    Object.keys(SETTINGS_FALLBACK[cat]).forEach(function (key) { keys.push(cat + '.' + key); });
+  });
+  SETTINGS_KEYS_CACHE = keys;
+  return keys.slice();
+}
+function settingsBool(path, fallback) {
+  const value = pathGet(state.settings || {}, path);
+  return typeof value === 'boolean' ? value : fallback;
+}
+function readDisplayCache() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch (err) { return null; }
+}
+function writeDisplayCache(display) {
+  if (!display) return;
+  try {
+    localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify({
+      theme: display.theme || 'system', dark: !!display.dark, font_size: display.font_size || 'medium',
+      density: display.density || 'comfortable', mobile_layout: display.mobile_layout || 'auto', language: display.language || 'zh-CN'
+    }));
+  } catch (err) {}
+}
+function resolvedTheme(theme) {
+  if (theme === 'dark' || theme === 'light') return theme;
+  try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (err) { return 'light'; }
+}
+function refreshThemeChrome() {
+  const theme = document.documentElement.getAttribute('data-theme') || 'system';
+  const resolved = resolvedTheme(theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#141310' : '#f2eee5');
+  if (document.body) document.body.classList.toggle('theme-dark', resolved === 'dark');
+}
+function applyDisplayPrefs(display) {
+  const d = display || {};
+  const theme = ['light', 'dark', 'system'].indexOf(d.theme) >= 0 ? d.theme : 'system';
+  const font = ['small', 'medium', 'large'].indexOf(d.font_size) >= 0 ? d.font_size : 'medium';
+  const density = ['compact', 'comfortable', 'spacious'].indexOf(d.density) >= 0 ? d.density : 'comfortable';
+  const mobile = ['auto', 'list', 'grid'].indexOf(d.mobile_layout) >= 0 ? d.mobile_layout : 'auto';
+  const lang = d.language === 'en' ? 'en' : 'zh-CN';
+  const html = document.documentElement;
+  html.setAttribute('data-theme', theme);
+  html.setAttribute('data-font', font);
+  html.setAttribute('data-density', density);
+  html.setAttribute('data-mobile-layout', mobile);
+  html.setAttribute('lang', lang);
+  refreshThemeChrome();
+}
+function setIcon(name) {
+  const paths = {
+    user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.5 3.4-5.4 7.2-5.4s6.5 1.9 7.2 5.4"/>',
+    shield: '<path d="M12 3.2 5 6v5.2c0 4.2 2.8 7.6 7 9.6 4.2-2 7-5.4 7-9.6V6l-7-2.8Z"/><path d="m9 12 2.1 2.1L15 10"/>',
+    download: '<path d="M12 4v10"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M5 19h14"/>',
+    upload: '<path d="M12 15V5"/><path d="m7.5 9 4.5-4.5L16.5 9"/><path d="M5 19h14"/>',
+    transfer: '<path d="M4 8h13"/><path d="m13 4 4 4-4 4"/><path d="M20 16H7"/><path d="m11 12-4 4 4 4"/>',
+    chat: '<path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 17 15h-5l-4.2 3.4V15H7a2.5 2.5 0 0 1-2.5-2.5v-6Z"/>',
+    privacy: '<path d="M12 4.5c4.6 0 7.7 3 8.5 7.5-.8 4.5-3.9 7.5-8.5 7.5S4.3 16.5 3.5 12C4.3 7.5 7.4 4.5 12 4.5Z"/><circle cx="12" cy="12" r="2.6"/>',
+    storage: '<ellipse cx="12" cy="6.2" rx="7" ry="2.7"/><path d="M5 6.2v5.6c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.2"/><path d="M5 11.8v5.6c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-5.6"/>',
+    display: '<rect x="3.5" y="4.5" width="17" height="12" rx="2.2"/><path d="M8.5 20h7"/><path d="M12 16.5V20"/>',
+    logs: '<path d="M6.5 3.8h8l3.5 3.4v12A1.8 1.8 0 0 1 16.2 21H6.5a1.8 1.8 0 0 1-1.8-1.8V5.6a1.8 1.8 0 0 1 1.8-1.8Z"/><path d="M14.5 3.8v3.5H18"/><path d="M8.2 11.5h6"/><path d="M8.2 15h6"/>',
+    gear: '<circle cx="12" cy="12" r="3.1"/><path d="M12 3.6v2.2"/><path d="M12 18.2v2.2"/><path d="m5.7 5.7 1.6 1.6"/><path d="m16.7 16.7 1.6 1.6"/><path d="M3.6 12h2.2"/><path d="M18.2 12h2.2"/><path d="m5.7 18.3 1.6-1.6"/><path d="m16.7 7.3 1.6-1.6"/>',
+    close: '<path d="m6 6 12 12"/><path d="m18 6-12 12"/>',
+    key: '<circle cx="8.2" cy="15.6" r="3.6"/><path d="m10.8 13 8-8"/><path d="m15.6 8.2 2.4 2.4"/><path d="m13.2 10.6 2 2"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.4 7 7.3 20h9.4l.9-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.1" fill="currentColor" stroke="none"/>',
+    refresh: '<path d="M19 12a7 7 0 0 1-12.2 4.7"/><path d="M5 12a7 7 0 0 1 12.2-4.7"/><path d="M17.5 3.6v4h-4"/><path d="M6.5 20.4v-4h4"/>',
+    sparkle: '<path d="m12 3.8 1.7 4.8 4.8 1.7-4.8 1.7L12 16.8l-1.7-4.8L5.5 10.3l4.8-1.7L12 3.8Z"/><path d="m18.4 15.4.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z"/>',
+    check: '<path d="m5 12.6 4.4 4.4L19 7.4"/>',
+    alert: '<path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 10.6V16"/><circle cx="12" cy="7.9" r=".7" fill="currentColor" stroke="none"/>',
+    copy: '<rect x="8.5" y="8.5" width="10" height="11" rx="2"/><path d="M15.5 8.5V6.4A1.9 1.9 0 0 0 13.6 4.5H6.4A1.9 1.9 0 0 0 4.5 6.4v8.2a1.9 1.9 0 0 0 1.9 1.9h2.1"/>',
+    bell: '<path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 5 2 6 2 6H4.5s2-1 2-6Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/>',
+    cloud: '<path d="M7 18.5a4 4 0 0 1-.6-7.9A5.4 5.4 0 0 1 17 9.4a4.5 4.5 0 0 1 .4 9.1H7Z"/>',
+    eye: '<path d="M3.5 12C4.3 7.5 7.4 4.5 12 4.5s7.7 3 8.5 7.5c-.8 4.5-3.9 7.5-8.5 7.5S4.3 16.5 3.5 12Z"/><circle cx="12" cy="12" r="2.6"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || paths.info) + '</svg>';
+}
+function setTag(tag) {
+  const labels = { live: '网页端生效', client: '客户端生效', pref: '偏好保存', soon: '即将上线' };
+  if (!tag) return '';
+  return '<span class="set-tag ' + tag + '">' + esc(labels[tag] || tag) + '</span>';
+}
+function setInfo(k, v) {
+  return '<div class="set-info"><div class="set-info-k">' + esc(k) + '</div><div class="set-info-v">' + v + '</div></div>';
+}
+function setBanner(text, kind, icon) {
+  return '<div class="set-banner' + (kind ? ' ' + kind : '') + '">' + setIcon(icon || 'info') + '<div>' + text + '</div></div>';
+}
+function setCard(icon, title, sub, body, tags) {
+  return '<section class="set-card"><div class="set-card-head"><div class="set-card-head-main">' + (icon ? '<span class="set-card-ico">' + setIcon(icon) + '</span>' : '') + '<div><h3 class="set-card-title">' + esc(title) + '</h3>' + (sub ? '<p class="set-card-sub">' + sub + '</p>' : '') + '</div></div>' + (tags ? '<div class="set-card-tags">' + tags + '</div>' : '') + '</div>' + body + '</section>';
+}
+function setRow(title, desc, control, opts) {
+  const o = opts || {};
+  return '<div class="set-row' + (o.wide ? ' wide' : '') + '"><div class="set-row-main"><div class="set-row-title">' + esc(title) + (o.tag ? setTag(o.tag) : '') + '</div>' + (desc ? '<div class="set-row-desc">' + desc + '</div>' : '') + '</div><div class="set-row-ctl">' + control + '</div></div>';
+}
+function setToggle(path, title) {
+  const on = path === 'display.dark' ? resolvedTheme(pathGet(state.settingsDraft, 'display.theme')) === 'dark' : pathGet(state.settingsDraft, path) === true;
+  return '<button class="set-toggle" type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(title) + '" data-set-bool="' + esc(path) + '"><span></span></button>';
+}
+function setToggleRow(path, title, desc, opts) {
+  return setRow(title, desc, setToggle(path, title), opts);
+}
+function setSeg(path, options, label) {
+  const cur = pathGet(state.settingsDraft, path);
+  return '<div class="set-seg" role="group" aria-label="' + esc(label || '') + '">' + options.map(function (o) {
+    return '<button class="set-seg-btn" type="button" data-set-seg="' + esc(path) + '" data-value="' + esc(o[0]) + '" aria-pressed="' + (String(cur) === String(o[0]) ? 'true' : 'false') + '">' + esc(o[1]) + '</button>';
+  }).join('') + '</div>';
+}
+function setSegRow(path, title, desc, options, opts) {
+  return setRow(title, desc, setSeg(path, options, title), Object.assign({ wide: true }, opts || {}));
+}
+function setNum(path, cfg) {
+  const raw = pathGet(state.settingsDraft, path);
+  const num = Number(raw);
+  const value = isFinite(num) ? num : cfg.min;
+  return '<div class="set-range-wrap"><input class="set-range" type="range" min="' + cfg.min + '" max="' + cfg.max + '" step="' + (cfg.step || 1) + '" value="' + value + '" data-set-range="' + esc(path) + '" aria-label="' + esc(cfg.label || '') + '"><input class="set-num" type="number" inputmode="numeric" min="' + cfg.min + '" max="' + cfg.max + '" step="' + (cfg.step || 1) + '" value="' + value + '" data-set-num="' + esc(path) + '" aria-label="' + esc((cfg.label || '') + ' 数值') + '"><span class="set-unit">' + esc(cfg.unit || '') + '</span></div>';
+}
+function setRangeRow(path, title, desc, cfg, opts) {
+  return setRow(title, desc, setNum(path, cfg), Object.assign({ wide: true }, opts || {}));
+}
+function setTextRow(path, title, desc, cfg) {
+  const c = cfg || {};
+  const raw = pathGet(state.settingsDraft, path);
+  const value = raw == null ? '' : String(raw);
+  const input = c.multiline
+    ? '<textarea class="set-input set-textarea" data-set-text="' + esc(path) + '" maxlength="' + (c.max || 500) + '" placeholder="' + esc(c.placeholder || '') + '" aria-label="' + esc(title) + '">' + esc(value) + '</textarea>'
+    : '<input class="set-input" type="text" data-set-text="' + esc(path) + '" maxlength="' + (c.max || 500) + '" value="' + esc(value) + '" placeholder="' + esc(c.placeholder || '') + '" aria-label="' + esc(title) + '" autocomplete="off" spellcheck="false">';
+  return setRow(title, desc, input, { wide: true, tag: c.tag });
+}
+function safeBgUrl(raw) {
+  const value = String(raw || '').trim();
+  if (!/^https?:\/\//i.test(value)) return '';
+  return value.replace(/["'\\()\s<>]/g, function (ch) { return encodeURIComponent(ch); });
+}
+function setAvatarHtml(p) {
+  const name = displayName(p);
+  const avatar = p && p.avatar_url ? String(p.avatar_url).trim() : '';
+  return '<span class="set-avatar" aria-hidden="true"><span>' + esc(avatarOf(name)) + '</span>' + (avatar ? '<img src="' + esc(avatar) + '" alt="" data-set-avatar-img>' : '') + '</span>';
+}
+function profileVipInfo(p) {
+  if (!p) return { vip: false, label: '未开通', forever: false, until: null };
+  const active = !!p.vip_forever || p.role === 'superadmin' || (p.vip_until && new Date(p.vip_until).getTime() > Date.now());
+  if (!active) return { vip: false, label: '未开通', forever: false, until: null };
+  const staffVip = p.role === 'superadmin' || p.role === 'vice_superadmin' || p.role === 'admin' || p.role === 'special_admin';
+  return { vip: true, label: staffVip ? 'SVIP' : 'VIP', forever: !!p.vip_forever || p.role === 'superadmin', until: p.vip_until || null };
+}
+function profileDraftFromProfile() {
+  const p = state.profile || {};
+  return { nickname: p.nickname || '', avatar_url: p.avatar_url || '', bio: p.bio || '', background_url: p.background_url || '' };
+}
+function normalizeSettingValue(path, value) {
+  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'number') return Math.round(value);
+  return value;
+}
+function settingValuesDiffer(path, draftVal, savedVal) {
+  if (path === 'display.dark') return false;
+  if (typeof draftVal === 'string' || typeof savedVal === 'string') return String(draftVal == null ? '' : draftVal).trim() !== String(savedVal == null ? '' : savedVal).trim();
+  return JSON.stringify(draftVal) !== JSON.stringify(savedVal);
+}
+function settingsDirtyList() {
+  if (!state.settingsOpen || !state.settingsDraft || !state.settings) return [];
+  const keys = (state.settingsMeta && Array.isArray(state.settingsMeta.writable_keys) && state.settingsMeta.writable_keys.length) ? state.settingsMeta.writable_keys : flattenSettingsKeys();
+  const list = [];
+  keys.forEach(function (path) {
+    if (path === 'display.dark') return;
+    const draftVal = pathGet(state.settingsDraft, path);
+    const savedVal = pathGet(state.settings, path);
+    if (settingValuesDiffer(path, draftVal, savedVal)) list.push({ kind: 'pref', cat: path.split('.')[0], path: path, value: normalizeSettingValue(path, draftVal) });
+  });
+  const pd = state.profileDraft || {};
+  const p = state.profile || {};
+  const fields = [['nickname', p.nickname || ''], ['avatar_url', p.avatar_url || ''], ['bio', p.bio || ''], ['background_url', p.background_url || '']];
+  fields.forEach(function (row) {
+    const field = row[0];
+    const draftVal = String(pd[field] == null ? '' : pd[field]).trim();
+    const savedVal = String(row[1] == null ? '' : row[1]).trim();
+    if (draftVal !== savedVal) list.push({ kind: 'profile', cat: 'profile', path: 'profile.' + field, field: field, value: draftVal });
+  });
+  return list;
+}
+function deviceHints() {
+  const ua = navigator.userAgent || '';
+  return { ios: /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), mobile: /Android|Mobile/i.test(ua) };
+}
+function freshSettingsData() {
+  return {
+    otp: { state: 'loading', rows: [], error: '' },
+    vault: { state: 'loading', data: null, error: '' },
+    recycle: { state: 'loading', data: null, error: '' },
+    drive: { state: 'loading', data: null, error: '' },
+    chatUsage: { state: 'loading', data: null, error: '' },
+    logs: { state: 'idle', rows: [], error: '', denied: false, loadedAt: 0 },
+    logFilter: 'all', usageRefreshing: false, usageAt: 0, diag: null
+  };
+}
+function renderProfileCategory() {
+  const p = state.profile || {};
+  const pd = state.profileDraft || profileDraftFromProfile();
+  const vip = profileVipInfo(p);
+  const name = String(pd.nickname || '').trim() || p.username || '用户';
+  const bio = String(pd.bio || '').trim();
+  const bgUrl = safeBgUrl(pd.background_url);
+  const cover = '<section class="set-profile-cover" id="setProfileCover"><div class="set-profile-bg" id="setProfileBg"' + (bgUrl ? ' style="background-image:url(&quot;' + esc(bgUrl) + '&quot;)"' : ' hidden') + '></div><div class="set-profile-inner"><span id="setProfileAvatar">' + setAvatarHtml({ nickname: name, avatar_url: String(pd.avatar_url || '').trim() }) + '</span><div class="set-profile-name-wrap"><h3 class="set-profile-name" id="setProfileName">' + esc(name) + '</h3><p class="set-profile-bio" id="setProfileBio">' + esc(bio || '还没有填写个人简介。') + '</p><div class="set-profile-chips"><span class="set-chip">' + esc(roleLabel(p.role)) + '</span>' + (vip.vip ? '<span class="set-chip vip">' + esc(vip.label) + ' · ' + esc(vip.forever ? '永久' : ('至 ' + fmtWhen(vip.until))) + '</span>' : '') + '<span class="set-chip">' + esc(uidText(p)) + '</span>' + (p.blocked ? '<span class="set-chip">已封禁</span>' : '') + '</div></div></div></section>';
+  const nameInput = '<input class="set-input" type="text" data-set-profile="nickname" maxlength="40" value="' + esc(pd.nickname || '') + '" placeholder="' + esc(p.username || '') + '" aria-label="昵称" autocomplete="off">';
+  const avatarInput = '<input class="set-input" type="url" data-set-profile="avatar_url" maxlength="2048" value="' + esc(pd.avatar_url || '') + '" placeholder="https://… 头像图片地址，留空使用默认头像" aria-label="头像 URL" autocomplete="off" spellcheck="false">';
+  const bgInput = '<input class="set-input" type="url" data-set-profile="background_url" maxlength="2048" value="' + esc(pd.background_url || '') + '" placeholder="https://… 主页背景图片地址，留空使用默认背景" aria-label="主页背景 URL" autocomplete="off" spellcheck="false">';
+  const bioInput = '<textarea class="set-input set-textarea" data-set-profile="bio" maxlength="500" placeholder="用一两句话介绍自己（最多 500 字）" aria-label="个人简介">' + esc(pd.bio || '') + '</textarea>';
+  const editCard = setCard('user', '资料与预览', '头像与背景链接仅支持 http / https，留空即恢复默认；昵称 1-40 个字符，简介最多 500 字。保存后侧栏、后台与资料卡立即刷新。', setRow('昵称', '显示在侧栏、欢迎语、后台与个人主页；登录账号名不变。', nameInput, { wide: true }) + setRow('头像地址', '填写一张图片的 http(s) 地址；留空显示默认首字头像。上方预览会随输入即时更新。', avatarInput, { wide: true }) + setRow('主页背景地址', '个人主页顶部背景图；留空使用品牌渐变背景。', bgInput, { wide: true }) + setRow('个人简介', '最多 500 个字符，支持换行；会显示在资料卡与个人主页。', bioInput, { wide: true }), setTag('live'));
+  const tiles = setInfo('登录账号', esc(p.username || '—')) + setInfo('账号名', esc(p.account_name || p.username || '—')) + setInfo('UID', esc(uidText(p))) + setInfo('注册时间', esc(p.created_at ? fmtFull(p.created_at) : '—')) + setInfo('角色', esc(roleLabel(p.role))) + setInfo('VIP 状态', vip.vip ? esc(vip.label) + (vip.forever ? ' · 永久' : ' · 至 ' + esc(fmtWhen(vip.until))) : '未开通') + setInfo('绑定邮箱', esc(state.email || '—') + ' <small>已绑定</small>') + setInfo('账号状态', p.blocked ? '<span class="set-status danger">已封禁</span>' : '<span class="set-status on">正常</span>');
+  const infoCard = setCard('shield', '账号信息', '账号标识、注册时间与身份状态由系统管理，只读展示。', '<div class="set-info-grid">' + tiles + '</div><p class="set-footnote">头像、简介与背景通过 update_my_profile 保存，昵称通过 update_my_nickname 保存；账号名、UID 与注册时间不可在此修改。绑定邮箱当前只读，解绑/更换入口即将上线。</p>', '');
+  return cover + editCard + infoCard;
+}
+function renderOtpSection() {
+  const st = (state.settingsData && state.settingsData.otp) || { state: 'loading', rows: [], error: '' };
+  const f = state.otpForm || { max: 1, hours: 24, note: '' };
+  let body = '';
+  if (state.otpLast) {
+    body += '<div class="otp-code-panel" role="status"><div class="otp-code-wrap"><div class="otp-code-label">新的登录一次性密码 · 仅显示这一次</div><div class="otp-code" id="otpCodeValue">' + esc(state.otpLast.code) + '</div><div class="otp-code-meta">最多使用 ' + esc(String(state.otpLast.max_uses)) + ' 次 · 有效期至 ' + esc(fmtFull(state.otpLast.expires_at)) + ' · 关闭设置后不再显示</div></div><div class="otp-code-actions"><button class="set-btn sm primary" type="button" data-set-otp="copy">' + setIcon('copy') + '复制密码</button><button class="set-btn sm" type="button" data-set-otp="dismiss">我已保存</button></div></div>';
+  }
+  body += '<div class="set-inline-form" role="group" aria-label="生成一次性密码"><label class="set-field num"><span>可用次数（1-50）</span><input type="number" inputmode="numeric" min="1" max="50" step="1" value="' + esc(String(f.max == null ? 1 : f.max)) + '" data-set-otp-field="max" aria-label="可用次数"></label><label class="set-field num"><span>有效期小时（1-720）</span><input type="number" inputmode="numeric" min="1" max="720" step="1" value="' + esc(String(f.hours == null ? 24 : f.hours)) + '" data-set-otp-field="hours" aria-label="有效期小时"></label><label class="set-field note"><span>备注（可选）</span><input type="text" maxlength="80" value="' + esc(f.note || '') + '" data-set-otp-field="note" placeholder="例如：给同学的临时登录" aria-label="备注"></label><button class="set-btn primary" type="button" data-set-otp="create">' + setIcon('key') + '生成一次性密码</button></div>';
+  body += '<p class="set-footnote">用于登录页的「一次性密码」入口；最多同时保留 5 个有效密码。密码只显示一次，请当场保管；可在下方列表查看状态或撤销。</p>';
+  if (st.state === 'loading' || st.state === 'idle') body += '<div class="set-loading"><span class="set-spinner"></span>正在读取我的一次性密码…</div>';
+  else if (st.state === 'error') body += setBanner('读取一次性密码失败：' + esc(st.error || '请稍后重试'), 'warn', 'alert') + '<div class="set-card-body" style="padding-top:0"><button class="set-btn sm" type="button" data-set-otp="reload">重试</button></div>';
+  else if (!st.rows || !st.rows.length) body += '<div class="set-empty">还没有一次性密码。生成一个用于临时登录，用完可随时撤销。</div>';
+  else {
+    body += '<div class="set-list">' + st.rows.map(function (o) {
+      const active = o.status === '有效';
+      const cls = active ? 'on' : ((o.status === '已过期' || o.status === '已撤销') ? 'off' : 'warn');
+      const meta = '已用 ' + esc(String(o.used_count || 0)) + ' / ' + esc(String(o.max_uses || 0)) + ' 次 · 到期 ' + esc(o.expires_at ? fmtFull(o.expires_at) : '永久') + ' · 创建 ' + esc(fmtFull(o.created_at));
+      return '<div class="set-list-item"><div class="set-list-main"><div class="set-list-title">' + esc(o.note || '未填写备注') + '<span class="set-status ' + cls + '">' + esc(o.status || '') + '</span></div><div class="set-list-meta">' + meta + (o.last_used_at ? ' · 最近使用 ' + esc(fmtFull(o.last_used_at)) : '') + '</div></div>' + (active ? '<div class="set-list-actions"><button class="set-btn sm danger" type="button" data-set-otp="revoke" data-id="' + esc(o.id) + '">撤销</button></div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  return setCard('key', '自助一次性密码', '在登录页用一次性密码代替密码登录；每个密码只显示一次，可设置可用次数、有效期与备注。', body, setTag('live'));
+}
+function renderRecycleSection() {
+  const r = (state.settingsData && state.settingsData.recycle) || { state: 'loading' };
+  const policy = (state.settingsMeta && state.settingsMeta.policy) || SETTING_POLICY_FALLBACK;
+  let body = '';
+  if (r.state === 'loading' || r.state === 'idle') body += '<div class="set-loading"><span class="set-spinner"></span>正在读取回收站占用…</div>';
+  else if (r.state === 'error') body += '<div class="set-card-body" style="padding-top:0">' + setBanner('回收站概览读取失败：' + esc(r.error || '请稍后重试') + '，仍可打开回收站页面查看。', 'warn', 'alert') + '</div>';
+  else {
+    const rd = r.data || {};
+    body += '<div class="set-info-grid">' + setInfo('回收站文件', esc(String(rd.total_files || 0)) + ' 个') + setInfo('占用空间', esc(fmtBytes(rd.total_bytes || 0))) + setInfo('保留期限', '删除后保留 ' + esc(String(rd.retention_days || policy.user_trash_retention_days || 30)) + ' 天') + setInfo('管理员回收站', '再保留 ' + esc(String(policy.admin_trash_retention_days || 7)) + ' 天') + '</div>';
+  }
+  body += '<div class="set-card-body" style="padding-top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><a class="set-btn primary" href="recycle.html">' + setIcon('trash') + '打开回收站</a>' + (isStaff() ? '<a class="set-btn" href="recycle.html?tab=admin">' + setIcon('shield') + '管理员回收站</a>' : '') + '<span class="hint">回收站内文件默认保留 ' + esc(String(policy.user_trash_retention_days || 30)) + ' 天；彻底删除后会转入管理员回收站再保留 ' + esc(String(policy.admin_trash_retention_days || 7)) + ' 天，期间管理员可恢复。</span></div>';
+  return setCard('trash', '回收站', '删除的文件先进入回收站可恢复；到期自动清理。', body, setTag('live'));
+}
+function renderVaultSection() {
+  const v = (state.settingsData && state.settingsData.vault) || { state: 'loading' };
+  let body = '';
+  if (v.state === 'loading' || v.state === 'idle') body += '<div class="set-loading"><span class="set-spinner"></span>正在读取私密保险箱状态…</div>';
+  else if (v.state === 'error') body += '<div class="set-card-body" style="padding-top:0">' + setBanner('保险箱状态读取失败：' + esc(v.error || '请稍后重试'), 'warn', 'alert') + '<div style="margin-top:8px"><button class="set-btn sm" type="button" data-set-action="vault-reload">重试</button></div></div>';
+  else {
+    const vd = v.data || {};
+    const modes = { off: '未开启', both: '每次解锁都需要', sensitive: '敏感操作时需要' };
+    body += '<div class="set-info-grid">' + setInfo('保险箱密码', vd.has_password ? '<span class="set-status on">已设置</span>' : '<span class="set-status off">未设置</span>') + setInfo('保险箱二次验证', esc(modes[vd.twofa_mode] || vd.twofa_mode || '未开启')) + setInfo('保险箱文件', esc(String(vd.file_count || 0)) + ' 个') + setInfo('占用空间', esc(fmtBytes(vd.total_bytes || 0))) + '</div>';
+  }
+  body += '<div class="set-card-body" style="padding-top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><button class="set-btn" type="button" data-set-action="vault">' + setIcon('lock') + '打开保险箱</button><span class="hint">保险箱独立管理页面即将上线；此处只读展示真实状态，不会修改你的保险箱密码或二次验证设置。</span></div>';
+  return setCard('lock', '私密保险箱', '保险箱密码、二次验证与加密存储能力已由后端提供，管理入口即将开放。', body, setTag('soon'));
+}
+function renderSecurityCategory() {
+  const p = state.profile || {};
+  let html = '';
+  html += p.blocked ? setBanner('<b>账号已被封禁</b>：封禁期间无法登录，分享链接失效；如有疑问请联系管理员。', 'danger', 'alert') : setBanner('账号状态正常 · 当前登录：' + esc(state.email || p.username || '') + '。修改密码与敏感操作会校验当前凭据。', 'ok', 'shield');
+  let pwBody = '<form id="passwordForm" class="set-form" autocomplete="off"><div class="field"><label for="pwCurrent">当前密码</label><input id="pwCurrent" type="password" autocomplete="current-password" maxlength="128" required></div><div class="field"><label for="pwNew">新密码</label><input id="pwNew" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></div><div class="field"><label for="pwConfirm">确认新密码</label><input id="pwConfirm" type="password" autocomplete="new-password" maxlength="72" required></div><p class="form-error" id="pwError" hidden></p><div class="btn-row"><button class="set-btn primary" type="submit" id="pwSubmit">保存新密码</button><p class="hint">新密码至少 6 位；先验证当前密码，修改后请使用新密码登录。</p></div></form>';
+  if (isSuper()) pwBody += '<div class="set-row"><div class="set-row-main"><div class="set-row-title">后台双重验证密码</div><div class="set-row-desc">进入管理后台前需要验证的超管双重验证密码；仅超管可修改。</div></div><div class="set-row-ctl"><button class="set-btn" type="button" data-action="open-2fa-change">修改双重验证密码</button></div></div>';
+  html += setCard('key', '修改密码', '验证当前密码后设置新密码；不会在此处保存或展示任何密码。', pwBody, setTag('live'));
+  html += renderOtpSection();
+  const prefBody = setSegRow('security.login_verify_method', '登录验证方式', '登录页仍保留密码与一次性密码两种入口；此偏好供登录模块与客户端读取。', [['password', '密码优先'], ['otp', '一次性密码优先']], { tag: 'pref' }) + setToggleRow('security.login_alert', '异地 / 新设备登录提醒', '在新设备或异地登录时提醒你；通知由登录模块执行。', { tag: 'pref' }) + setToggleRow('security.sensitive_op_2fa', '敏感操作二次验证', '修改密码、删除等敏感操作前要求二次验证；由对应安全模块执行。', { tag: 'pref' });
+  html += setCard('shield', '安全偏好', '这些偏好会同步到你的账号，由登录与安全模块读取后生效。', prefBody, '');
+  html += renderRecycleSection();
+  html += renderVaultSection();
+  const devBody = setRow('当前设备', '本浏览器 · ' + esc(state.email || p.username || '') + ' · 当前会话', '<button class="set-btn sm" type="button" data-action="logout">退出当前登录</button>', { tag: 'live' }) + setRow('登录设备列表', '查看所有已登录设备并单独下线；需要后端会话设备管理能力。', '<span class="set-tag soon">即将上线</span>', { tag: 'soon' }) + setRow('退出所有设备', '一键让其他设备上的登录失效；当前仅支持退出本机。', '<button class="set-btn sm" type="button" disabled>退出所有设备（即将上线）</button>', { tag: 'soon' }) + setRow('账号被盗申诉', '发现异常登录或账号被盗时，可联系管理员冻结账号并核查日志。', '<span class="set-tag soon">入口即将上线</span>', { tag: 'soon' });
+  html += setCard('privacy', '登录设备与账号保护', '账号封禁状态会显示在页面顶部；设备管理入口将在后续版本开放。', devBody, '');
+  return html;
+}
+function renderDownloadCategory() {
+  const dev = deviceHints();
+  let html = dev.ios
+    ? setBanner('检测到 iOS / iPadOS 浏览器：网页端无法写入自定义目录，下载将由浏览器接管；目录、自动打开/定位等仅在 Windows 客户端生效。', 'warn', 'info')
+    : setBanner('网页端下载由浏览器保存；下载目录、临时目录、自动打开/定位、断点续传、限速与并发属于 Windows 客户端能力，偏好会保存到你的账号，客户端上线后读取。', '', 'info');
+  const loc = setCard('download', '保存位置', '默认下载目录与临时目录；留空表示使用系统默认。', setTextRow('download.default_dir', '默认下载目录', 'Windows 客户端默认下载文件夹；留空 = 系统默认。', { placeholder: '例如 D:\\Downloads', max: 500, tag: 'client' }) + setTextRow('download.temp_dir', '自定义临时目录', '分片合并前的临时文件位置；留空 = 系统临时文件夹。', { placeholder: '例如 D:\\Temp', max: 500, tag: 'client' }), setTag('client'));
+  const perf = setCard('transfer', '下载性能', '多线程下载与不限速属于 VIP 能力；非 VIP 的数值仅保存。浏览器写入不受限速影响。', setRangeRow('download.threads', '多线程数量', '范围 1-64，默认 32；多线程下载为 VIP 能力，客户端按 VIP 强制。', { min: 1, max: 64, step: 1, unit: '线程', label: '多线程数量' }, { tag: 'client' }) + setRangeRow('download.speed_limit_kb', '下载限速', '0 = 不限速；单位 KB/s，范围 0-1048576。VIP 不限速；浏览器写入不限速。', { min: 0, max: 1048576, step: 256, unit: 'KB/s', label: '下载限速' }, { tag: 'client' }) + setRangeRow('download.concurrency', '下载任务并发数', '同时下载的文件数，范围 1-16，默认 3；多文件并发为 VIP 能力。', { min: 1, max: 16, step: 1, unit: '个', label: '下载任务并发数' }, { tag: 'client' }), '');
+  const behavior = setCard('shield', '下载行为', '完成后的动作与断点续传由客户端执行；网页端保存偏好。', setToggleRow('download.browser_write', '浏览器写入下载', '允许客户端接管浏览器下载（登录后下载分享文件时可用）；当前网页端仍由浏览器保存。', { tag: 'client' }) + setToggleRow('download.auto_open', '下载完成后自动打开', '客户端下载完成后自动打开文件。', { tag: 'client' }) + setToggleRow('download.auto_locate', '下载完成后自动定位', '客户端下载完成后在文件管理器中定位文件。', { tag: 'client' }) + setToggleRow('download.resume', '断点续传', '网络中断或暂停后从已下载位置继续；客户端能力。', { tag: 'client' }), '');
+  return html + loc + perf + behavior;
+}
+function renderUploadCategory() {
+  const vip = !!(state.settingsMeta && state.settingsMeta.vip);
+  const chunk = vip
+    ? setRangeRow('upload.chunk_size_mb', '分片大小', '范围 0-45 MB；0 = 自动。VIP 可自定义 1-44 MB，实际分片由 Windows 客户端与上传模块使用。', { min: 0, max: 45, step: 1, unit: 'MB', label: '分片大小' }, { tag: 'client' })
+    : setSegRow('upload.chunk_size_mb', '分片大小', '非 VIP 仅允许 45 MB（默认）或 0（自动）；自定义 1-44 MB 需要 VIP。网页端上传固定 45 MB 自动分片。', [['45', '45 MB（默认）'], ['0', '自动']], { tag: 'client' });
+  const vipBanner = setBanner(vip ? '你当前是 <b>VIP</b>：可自定义 1-45 MB 分片；服务端会校验分片上限。' : '你当前不是 VIP：分片大小只能选择 <b>45 MB（默认）</b> 或 <b>0（自动）</b>，自定义 1-44 MB 会被服务端拒绝。', vip ? 'ok' : '', 'sparkle');
+  const target = setCard('upload', '上传位置与分片', '默认上传目录与分片大小。', setTextRow('upload.default_dir', '默认上传目录', '客户端默认上传到的目录；留空 = 当前目录。', { placeholder: '例如 D:\\Uploads', max: 500, tag: 'client' }) + chunk, '');
+  const perf = setCard('transfer', '上传性能与重试', '并发与失败重试由客户端/上传模块读取；网页端上传当前自动分片并使用默认队列。', setRangeRow('upload.concurrency', '上传并发数量', '同时上传的文件数，范围 1-16，默认 3。', { min: 1, max: 16, step: 1, unit: '个', label: '上传并发数量' }, { tag: 'client' }) + setRangeRow('upload.retry_count', '上传失败重试次数', '网络错误时自动重试次数，范围 0-10，默认 3。', { min: 0, max: 10, step: 1, unit: '次', label: '上传失败重试次数' }, { tag: 'client' }), '');
+  const behavior = setCard('shield', '上传行为与压缩', '压缩与冲突策略为偏好；为防止静默覆盖，网页端上传遇到同名文件仍按「改名」处理。', setToggleRow('upload.auto_organize', '上传完成后自动整理', '按类型/目录自动整理上传完成的文件；客户端能力。', { tag: 'client' }) + setSegRow('upload.name_conflict', '文件名冲突处理', 'rename = 自动改名；overwrite = 覆盖（仅保存偏好）；skip = 跳过。当前上传流程不会静默覆盖，overwrite 需后续显式支持。', [['rename', '自动改名'], ['overwrite', '覆盖（偏好）'], ['skip', '跳过']], { tag: 'pref' }) + setToggleRow('upload.compress', '上传压缩（ZIP）', '上传前自动打包压缩；客户端能力。', { tag: 'client' }) + setToggleRow('upload.remember_zip_password', '记住压缩密码', '仅保存开关，不保存密码本身。', { tag: 'client' }), '');
+  return vipBanner + target + perf + behavior;
+}
+function renderTransferCategory() {
+  const upCount = state.tasks.filter(function (t) { return uploadActiveStatus(t.status); }).length;
+  const downCount = state.downloads.filter(function (t) { return downloadActiveStatus(t.status); }).length;
+  let html = setBanner('网页端的传输任务只保存在当前页面内存中：刷新或关闭页面会清空任务列表，进行中的上传/下载会中断。已完成任务保留时间、任务确认方式与本地定位由 Windows 客户端执行。', '', 'info');
+  const liveCard = setCard('transfer', '传输列表', '查看当前上传与下载任务；任务进行中请勿关闭窗口。', '<div class="set-info-grid">' + setInfo('进行中上传', esc(String(upCount)) + ' 个') + setInfo('进行中下载', esc(String(downCount)) + ' 个') + setInfo('进行中合计', esc(String(upCount + downCount)) + ' 个') + '</div><div class="set-card-body" style="padding-top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><button class="set-btn primary" type="button" data-action="open-transfer" data-tab="upload">' + setIcon('upload') + '打开上传列表</button><button class="set-btn" type="button" data-action="open-transfer" data-tab="download">' + setIcon('download') + '打开下载列表</button><span class="hint">传输面板会覆盖在设置页上方，关闭后回到设置。</span></div>', setTag('live'));
+  const displayCard = setCard('display', '显示与任务确认', '传输列表的显示与任务确认偏好；标注「偏好保存」的项目由客户端读取，网页端当前固定为上传/下载分栏。', setSegRow('transfer.list_view', '传输列表显示方式', 'unified = 合并显示；split = 按上传、下载分开显示。网页端当前为上/下载分栏。', [['unified', '合并显示'], ['split', '分栏显示']], { tag: 'pref' }) + setToggleRow('transfer.active_hint', '进行中任务提示', '上传/下载开始时提示并可直接打开传输列表；由客户端/任务模块读取。', { tag: 'pref' }) + setToggleRow('transfer.close_confirm', '关闭浏览器时提醒', '开启时，已登录状态下关闭页面会弹出浏览器确认；关闭后仅在仍有上传/下载任务时提醒。', { tag: 'live' }) + setToggleRow('transfer.confirm_pause', '暂停任务需确认', '客户端暂停任务前弹出确认。', { tag: 'pref' }) + setToggleRow('transfer.confirm_cancel', '取消任务需确认', '客户端取消任务前弹出确认。', { tag: 'pref' }) + setToggleRow('transfer.confirm_delete', '删除任务需确认', '客户端删除任务前弹出确认。', { tag: 'pref' }), '');
+  const doneCard = setCard('logs', '完成与定位', '已完成任务保留时长与本地文件定位方式。', setRangeRow('transfer.done_retention_hours', '已完成任务保留时间', '范围 0-8760 小时；0 = 不自动清理（永久保留），默认 168 小时（7 天）。客户端能力。', { min: 0, max: 8760, step: 1, unit: '小时', label: '已完成任务保留时间' }, { tag: 'client' }) + setSegRow('transfer.locate_method', '本地文件定位方式', 'explorer = 资源管理器高亮；open_folder = 打开所在文件夹；copy_path = 复制路径。', [['explorer', '资源管理器高亮'], ['open_folder', '打开所在文件夹'], ['copy_path', '复制路径']], { tag: 'client' }), '');
+  return html + liveCard + displayCard + doneCard;
+}
+function renderChatCategory() {
+  const perm = typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+  const permText = perm === 'granted' ? '浏览器通知权限：已授权' : perm === 'denied' ? '浏览器通知权限：已拒绝（需在浏览器设置中允许）' : perm === 'unsupported' ? '当前浏览器不支持系统通知' : '浏览器通知权限：尚未授权（开启开关时会申请）';
+  const notify = setCard('chat', '消息与提醒', '声音提醒在打开消息页时生效；桌面通知需要浏览器授权，并在页面位于后台时弹出；红点与好友申请提示即时生效。', setToggleRow('chat.notify', '消息通知总开关', '关闭后不播放消息声音、不弹桌面通知。', { tag: 'live' }) + setToggleRow('chat.red_dot', '红点提示', '关闭后隐藏好友申请数量红点。', { tag: 'live' }) + setToggleRow('chat.sound', '声音提醒', '收到新消息时播放提示音。', { tag: 'live' }) + setToggleRow('chat.desktop_notify', '桌面通知', '页面在后台时收到新消息弹出系统通知；需浏览器授权。' + (perm === 'denied' ? ' 当前权限已被拒绝。' : ''), { tag: 'live' }), '');
+  const behavior = setCard('bell', '聊天行为与安全提示', '这些提醒偏好会保存到账号，由聊天模块在对应场景读取。', setToggleRow('chat.chat_file_cleanup_hint', '聊天文件清理提醒', '聊天文件保留 30 天后清理，展示相应提醒；清理规则由服务端执行。', { tag: 'pref' }) + setToggleRow('chat.friend_request_notify', '好友申请通知', '收到新的好友申请时提示。', { tag: 'live' }) + setToggleRow('chat.friend_delete_approval_notify', '超管好友删除审批通知', '超管好友删除审批结果提醒；审批流程由后台模块读取。', { tag: 'pref' }) + setToggleRow('chat.recall_hint', '消息撤回提示', '消息被撤回时的提示；超管群聊撤回不保留可见记录（系统固定规则）。', { tag: 'pref' }) + setToggleRow('chat.external_link_hint', '外链安全提示', '访问外部链接前提醒确认；当前聊天消息以纯文本显示，不会自动跳转外链。', { tag: 'pref' }), '');
+  return setBanner('通知与红点开关保存后立即影响网页端行为；标注「偏好保存」的项目需要对应模块读取偏好后生效。' + permText + '。', '', 'info') + notify + behavior;
+}
+function renderPrivacyCategory() {
+  const card1 = setCard('privacy', '动态与主页', '控制谁能看到你的动态、主页与好友列表。', setSegRow('privacy.post_visibility', '个人动态可见范围', 'public = 所有人；friends = 仅好友。', [['public', '所有人'], ['friends', '仅好友']], { tag: 'pref' }) + setSegRow('privacy.profile_visibility', '个人主页访问权限', 'public = 所有人；friends = 仅好友；private = 仅自己。', [['public', '所有人'], ['friends', '仅好友'], ['private', '仅自己']], { tag: 'pref' }) + setSegRow('privacy.friend_list_visibility', '好友列表可见范围', 'public = 所有人；friends = 仅好友；private = 仅自己。', [['public', '所有人'], ['friends', '仅好友'], ['private', '仅自己']], { tag: 'pref' }), '');
+  const card2 = setCard('shield', '在线状态与分享', '在线/活跃展示、聊天提示、分享权限与保险箱保护。', setToggleRow('privacy.show_online', '显示在线状态', '关闭后不在好友列表中展示在线状态（由在线状态模块读取）。', { tag: 'pref' }) + setToggleRow('privacy.show_last_active', '显示最近活跃时间', '关闭后不展示最近活跃时间；超管对管理员的限制为系统固定规则。', { tag: 'pref' }) + setToggleRow('privacy.chat_history_hint', '聊天记录保存提示', '展示聊天记录保存说明；记录保存策略本身固定。', { tag: 'pref' }) + setSegRow('privacy.share_permission', '文件分享权限', 'public = 凭链接/提取码任何人可访问；friends = 仅好友；private = 仅自己（关闭分享）。', [['public', '所有人'], ['friends', '仅好友'], ['private', '仅自己']], { tag: 'pref' }) + setToggleRow('privacy.vault_protection', '私密保险箱保护', '开启保险箱保护偏好；不替代保险箱密码与二次验证。', { tag: 'pref' }), '');
+  return setBanner('隐私偏好会保存到你的账号；标注「偏好保存」的项目由对应业务模块读取后执行，当前版本尚未在所有模块强制生效（如分享链接、在线状态与主页可见性）。', '', 'info') + card1 + card2;
+}
+function renderStorageCategory() {
+  const staff = isStaff();
+  const d = state.settingsData || freshSettingsData();
+  const policy = (state.settingsMeta && state.settingsMeta.policy) || SETTING_POLICY_FALLBACK;
+  const usage = state.usage || {};
+  const drive = d.drive && d.drive.data ? d.drive.data : null;
+  const recycle = d.recycle && d.recycle.data ? d.recycle.data : null;
+  const chatUse = d.chatUsage && d.chatUsage.data ? d.chatUsage.data : null;
+  const lowHint = pathGet(state.settingsDraft, 'storage.low_space_hint') !== false;
+  const anomalyHint = pathGet(state.settingsDraft, 'storage.capacity_anomaly_hint') !== false;
+  let used = 0;
+  let total = 0;
+  if (staff) { used = Number(usage.used) || 0; total = TOTAL_CAPACITY; }
+  else if (drive) { used = Number(drive.used_bytes) || 0; total = drive.quota_bytes != null ? Number(drive.quota_bytes) : (Number(state.profile && state.profile.quota_bytes) || 0); }
+  const ratio = total > 0 ? Math.min(100, Math.max(0, (used / total) * 100)) : 0;
+  let html = '';
+  if (lowHint && total > 0 && ratio >= 85) html += setBanner('<b>存储空间不足</b>：已使用 ' + ratio.toFixed(0) + '%，请及时清理回收站或大文件；空间不足时上传会失败。', 'warn', 'alert');
+  if (anomalyHint && usage.ready && Number(usage.serversReady || 0) < CONFIG.servers.length) html += setBanner('<b>容量数据不完整</b>：仅读取到 ' + esc(String(usage.serversReady || 0)) + ' / ' + CONFIG.servers.length + ' 台服务器容量，可尝试刷新或运行容量检测。', 'warn', 'alert');
+  if (anomalyHint && d.diag && d.diag.checks && d.diag.checks.some(function (c) { return c.level === 'fail'; })) html += setBanner('<b>容量检测发现异常</b>：请查看下方检测结果；如仍无法恢复请联系管理员。', 'danger', 'alert');
+  let quotaInner = '';
+  if (staff) {
+    const serversReady = Number(usage.serversReady) || 0;
+    quotaInner = '<div class="set-quota"><div class="set-quota-top"><div><div class="set-quota-num">' + esc(fmtBytes(used)) + '<small>/ ' + esc(fmtBytes(total)) + '</small></div><div class="set-quota-meta"><span>服务器总容量 · 6 台 × 1 GB</span><span>已响应 ' + esc(String(serversReady)) + ' / ' + CONFIG.servers.length + ' 台</span></div></div><div class="set-quota-sub">' + (usage.ready ? '已用 ' + ratio.toFixed(2) + '% · 剩余 ' + esc(fmtBytes(Math.max(0, total - used))) : '容量读取中或失败') + '<br>最近刷新 ' + esc(d.usageAt ? fmtWhen(d.usageAt) : '—') + '</div></div><div class="set-meter' + (ratio >= 85 ? ' warn' : '') + '" role="img" aria-label="服务器容量已使用 ' + ratio.toFixed(1) + '%"><i style="width:' + ratio.toFixed(2) + '%"></i></div></div>';
+    quotaInner += '<div class="set-server-grid">' + CONFIG.servers.map(function (srv) {
+      const su = Number((usage.usedByServer || {})[srv.id]) || 0;
+      const sp = Math.min(100, (su / srv.capacity) * 100);
+      return '<div class="set-server"><div class="set-server-head"><b>服务器 ' + srv.id + '</b><span>' + esc(fmtBytes(su)) + ' / 1 GB</span></div><div class="set-meter' + (sp >= 85 ? ' warn' : '') + '"><i style="width:' + sp.toFixed(2) + '%"></i></div></div>';
+    }).join('') + '</div>';
+  } else if (!drive) {
+    quotaInner = '<div class="set-loading"><span class="set-spinner"></span>正在读取我的云空间…</div>';
+  } else {
+    const quota = drive.quota_bytes != null ? Number(drive.quota_bytes) : (Number(state.profile && state.profile.quota_bytes) || 0);
+    const remaining = drive.remaining_bytes != null ? Number(drive.remaining_bytes) : Math.max(0, quota - used);
+    quotaInner = '<div class="set-quota"><div class="set-quota-top"><div><div class="set-quota-num">' + esc(fmtBytes(used)) + '<small>/ ' + (quota > 0 ? esc(fmtBytes(quota)) : '不限') + '</small></div><div class="set-quota-meta"><span>我的云盘配额</span><span>剩余 ' + esc(fmtBytes(remaining)) + '</span><span>隐藏 ' + esc(fmtBytes(drive.hidden_bytes || 0)) + '</span></div></div><div class="set-quota-sub">' + (quota > 0 ? '已用 ' + ratio.toFixed(2) + '%' : '当前角色不限个人配额') + '<br>数据来自 my_drive_usage</div></div><div class="set-meter' + (ratio >= 85 ? ' warn' : '') + '" role="img" aria-label="云盘配额已使用 ' + ratio.toFixed(1) + '%"><i style="width:' + ratio.toFixed(2) + '%"></i></div></div>';
+  }
+  html += setCard('storage', staff ? '服务器总容量' : '我的云空间', staff ? '管理员视角显示 6 台存储服务器总用量（每台 1 GB）；普通用户显示自己的云盘配额。' : '显示你的云盘配额与已用空间；回收站与隐藏文件单独统计。', quotaInner + '<div class="set-card-body" style="padding-top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><button class="set-btn primary" type="button" data-set-usage="refresh"' + (d.usageRefreshing ? ' disabled' : '') + '>' + setIcon('refresh') + (d.usageRefreshing ? '刷新中…' : '刷新容量') + '</button><button class="set-btn" type="button" data-set-usage="diag">' + setIcon('sparkle') + '运行容量检测</button><span class="hint">容量数据来自 6 台存储服务器（cloud_usage）与 my_drive_usage。</span></div>', setTag('live'));
+  const statRecycle = recycle ? (recycle.total_files || 0) + ' 个' : '—';
+  const dist = setCard('trash', '回收站与聊天文件', '回收站与聊天文件公共容量单独统计，不计入你的云盘已用空间。', '<div class="set-stat-grid"><div class="set-stat"><div class="set-stat-k">' + setIcon('trash') + '回收站</div><div class="set-stat-v">' + esc(statRecycle) + '</div><div class="set-stat-sub">' + (recycle ? esc(fmtBytes(recycle.total_bytes || 0)) + ' · 保留 ' + esc(String(recycle.retention_days || policy.user_trash_retention_days || 30)) + ' 天' : '读取中…') + '</div></div><div class="set-stat"><div class="set-stat-k">' + setIcon('chat') + '聊天文件公共容量</div><div class="set-stat-v">' + (chatUse ? esc(fmtBytes(chatUse.used_bytes || 0)) + '<small>/ ' + esc(fmtBytes(chatUse.limit_bytes || 0)) + '</small>' : '—') + '</div><div class="set-stat-sub">' + (chatUse ? '活跃 ' + esc(String(chatUse.active_files || 0)) + ' 个 · 清理期 ' + esc(String(chatUse.retention_days || policy.chat_file_retention_days || 30)) + ' 天 · 待清理 ' + esc(String(chatUse.due_files || 0)) + ' 个' : '读取中…') + '</div></div><div class="set-stat"><div class="set-stat-k">' + setIcon('storage') + '我的云盘</div><div class="set-stat-v">' + (drive ? esc(fmtBytes(drive.used_bytes || 0)) : '—') + '</div><div class="set-stat-sub">' + (drive ? '已用空间 · 回收站 ' + esc(fmtBytes(drive.recycled_bytes || 0)) + ' · 隐藏 ' + esc(fmtBytes(drive.hidden_bytes || 0)) : '读取中…') + '</div></div></div><div class="set-card-body" style="padding-top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><a class="set-btn primary" href="recycle.html">' + setIcon('trash') + '打开回收站</a><button class="set-btn" type="button" data-set-cat="security">查看回收站概览</button><span class="hint">回收站页面含恢复、彻底删除与清空；彻底删除后转入管理员回收站保留 7 天。</span></div>', '');
+  html += dist;
+  const rules = '<ul class="rule-list" style="padding:4px 18px 16px 38px"><li>用户回收站：删除后在回收站保留 <b>' + esc(String(policy.user_trash_retention_days || 30)) + '</b> 天，到期自动清理。</li><li>管理员回收站：彻底删除/清空/到期清理后转入管理员回收站，再保留 <b>' + esc(String(policy.admin_trash_retention_days || 7)) + '</b> 天，期间管理员可恢复。</li><li>紧急清理：' + esc(String(policy.admin_trash_urgent_clean_days || 3)) + ' 天前的内容可被紧急清理；优先清理 ' + esc(String(policy.admin_trash_urgent_clean_priority_days || 10)) + ' 天前的文件。</li><li>聊天文件：公共容量上限 <b>' + esc(String(policy.chat_file_quota_mb || 500)) + ' MB</b>，文件保留 <b>' + esc(String(policy.chat_file_retention_days || 30)) + '</b> 天。</li><li>操作日志：保留 <b>' + esc(String(policy.log_retention_days || 1095)) + '</b> 天（3 年），为系统固定规则。</li></ul>';
+  html += setCard('logs', '自动清理规则', '以下为系统固定规则，不可在设置中修改；完整清理记录与后台回收站请前往回收站页面。', rules, '');
+  let diagHtml = '<div class="set-checks">';
+  if (d.diag) {
+    diagHtml += d.diag.checks.map(function (c) { return '<div class="set-check ' + c.level + '">' + setIcon(c.level === 'pass' ? 'check' : 'alert') + '<div><b>' + esc(c.title) + '</b><span>' + esc(c.detail) + '</span></div></div>'; }).join('') + '<p class="hint">检测时间：' + esc(fmtFull(d.diag.at)) + '。检测为只读，不修改任何文件。</p>';
+  } else {
+    diagHtml += '<p class="hint">点击「运行容量检测」检查存储节点连通性、各服务器容量、个人配额、回收站与聊天文件公共容量，并给出异常提示。</p>';
+  }
+  diagHtml += '</div>';
+  html += setCard('shield', '容量异常检测', '检测为只读诊断；不会清理或移动文件。', diagHtml, setTag('live'));
+  const prefBody = setSegRow('storage.capacity_refresh', '容量刷新方式', 'auto = 打开设置页或刷新页面时读取最新容量；manual = 主要依赖「刷新容量」按钮。', [['auto', '自动刷新'], ['manual', '仅手动']], { tag: 'pref' }) + setToggleRow('storage.low_space_hint', '存储空间不足提示', '已用超过 85% 时在存储页显示提醒。', { tag: 'live' }) + setToggleRow('storage.capacity_anomaly_hint', '容量异常检测与提示', '容量数据不完整或检测异常时在存储页显示提醒。', { tag: 'live' });
+  html += setCard('display', '容量提示偏好', '这些提示开关即时影响设置中心存储页的显示。', prefBody, '');
+  return html;
+}
+function logMatchesFilter(row, filter) {
+  if (filter === 'all') return true;
+  const action = String(row && row.action || '');
+  if (filter === 'login') return ['login', 'logout', 'leave', 'otp_login', 'otp_login_fail', 'superadmin_2fa_ok', 'superadmin_2fa_fail', 'superadmin_login'].indexOf(action) >= 0 || action.indexOf('superadmin_login') === 0;
+  if (filter === 'settings') return action === 'settings_update' || action === 'profile_update' || action.indexOf('my_otp_') === 0 || action.indexOf('vault_') === 0;
+  if (filter === 'file') return /^(upload|download|claim|delete_|rename_|move_|hide_|unhide_|create_folder|admin_|fixed_|repo_)/.test(action);
+  if (filter === 'share') return action.indexOf('share') >= 0;
+  if (filter === 'recycle') return action.indexOf('recycle') === 0;
+  if (filter === 'download') return action.indexOf('download') >= 0;
+  return true;
+}
+function renderLogsCategory() {
+  const d = state.settingsData || freshSettingsData();
+  const policy = (state.settingsMeta && state.settingsMeta.policy) || SETTING_POLICY_FALLBACK;
+  const staff = isStaff();
+  const logs = d.logs || { state: 'idle', rows: [], denied: false, error: '' };
+  const filter = d.logFilter || 'all';
+  const stats = localCacheStats();
+  let html = '';
+  html += setCard('logs', '数据导出', '导出我的账号资料与当前生效的设置，便于备份或迁移。', setSegRow('logs.export_format', '导出格式', 'json = 结构化备份；csv = 表格（分类/设置项/值，并附带资料字段）。', [['json', 'JSON'], ['csv', 'CSV']], { tag: 'live' }) + '<div class="set-card-body" style="padding-top:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><button class="set-btn primary" type="button" data-set-logs="export">' + setIcon('download') + '导出我的数据</button><span class="hint">导出内容不包含密码、令牌、OTP、聊天记录或文件内容；使用已保存的设置。</span></div>', '');
+  html += setCard('display', '缓存与本地文件', '清理浏览器本地缓存与本地临时文件偏好。', '<div class="set-info-grid">' + setInfo('本地缓存', esc(String(stats.count)) + ' 项') + setInfo('占用', esc(fmtBytes(stats.bytes))) + setInfo('登录会话', '保留') + '</div>' + setRow('清理本地缓存', '仅清理以 xfg_ 开头的本地缓存（如显示偏好缓存），不会退出登录，也不会清理 sessionStorage 中的登录会话。', '<button class="set-btn sm" type="button" data-set-logs="clean-cache">清理本地缓存</button>', { tag: 'live' }) + setToggleRow('logs.auto_clean_cache', '自动清理缓存', '启动时自动清理非必要的本地缓存（保留显示偏好缓存以避免主题闪烁）；网页端已支持，客户端可读取同一偏好。', { tag: 'live' }) + setToggleRow('logs.temp_clean_reminder', '本地临时文件清理提醒', '客户端提醒清理下载/上传产生的临时文件；客户端暂未做，仅保存偏好。', { tag: 'client' }), '');
+  let logsBody = '';
+  if (staff) logsBody += '<div class="set-chips" role="group" aria-label="日志筛选">' + LOG_FILTERS.map(function (f) { return '<button class="set-chip-btn" type="button" data-set-log-filter="' + f[0] + '" aria-pressed="' + (filter === f[0] ? 'true' : 'false') + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>';
+  if (!staff) {
+    logsBody += setBanner('个人操作日志当前仅对管理员角色开放读取（审计日志受行级权限保护）。你可以导出个人设置与资料，或联系管理员查询操作记录。', '', 'info');
+  } else if (logs.state === 'loading' || logs.state === 'idle') {
+    logsBody += '<div class="set-loading"><span class="set-spinner"></span>正在读取我的操作日志…</div>';
+  } else if (logs.denied || logs.state === 'error') {
+    logsBody += '<div class="set-card-body" style="padding-top:0">' + setBanner(logs.denied ? '当前账号没有读取审计日志的权限；请联系管理员在后台查看。' : ('读取操作日志失败：' + esc(logs.error || '请稍后重试')), 'warn', 'alert') + '<div style="margin-top:8px"><button class="set-btn sm" type="button" data-set-logs="reload">重试</button></div></div>';
+  } else {
+    const rows = (logs.rows || []).filter(function (row) { return logMatchesFilter(row, filter); });
+    if (!rows.length) logsBody += '<div class="set-empty">' + (filter === 'all' ? '还没有个人操作记录。' : '当前筛选条件下没有记录。') + '</div>';
+    else {
+      logsBody += '<div class="set-logs">' + rows.slice(0, 60).map(function (log) {
+        const detail = String(logDetailText(log.detail) || '').slice(0, 200);
+        return '<div class="set-log"><span class="set-log-time">' + esc(fmtFull(log.created_at)) + '</span><span class="set-log-action">' + esc(actionLabel(log.action)) + '</span><span class="set-log-detail">' + esc(detail || '—') + '</span></div>';
+      }).join('') + '</div>';
+      if ((logs.rows || []).length >= 80) logsBody += '<p class="set-footnote">仅显示最近 80 条个人记录；更早的记录请前往管理后台审计查看。</p>';
+    }
+  }
+  logsBody += '<p class="set-footnote">日志保留期：' + esc(String(policy.log_retention_days || 1095)) + ' 天（3 年，系统固定规则）。日志由服务端记录，精确到秒。</p>';
+  html += setCard('logs', '个人操作日志', '我自己的登录、设置、文件、分享与回收站操作记录。', logsBody, staff ? setTag('live') : setTag('soon'));
+  const entryRows = setRow('分享记录', '查看我创建的分享链接、取消分享与分享下载记录；完整分享管理沿用现有页面。', '<button class="set-btn sm" type="button" data-action="open-share-manager">打开分享管理</button>', { tag: 'live' }) + setRow('登录记录', '登录、退出、一次性密码登录与超管 2FA 验证会写入审计日志；具备审计权限的账号可在上方筛选登录记录。', '<button class="set-btn sm" type="button" data-set-log-filter="login">筛选登录记录</button>', {}) + setRow('下载记录', '下载操作会写入审计日志；个人下载明细入口尚未开放，管理员可在后台审计查看。', '<button class="set-btn sm" type="button" data-set-log-filter="download">筛选下载记录</button>', {}) + setRow('回收站记录', '回收站中的删除、恢复与彻底删除记录；打开回收站可管理文件。', '<span class="set-list-actions"><button class="set-btn sm" type="button" data-set-log-filter="recycle">筛选回收站操作</button><a class="set-btn sm" href="recycle.html">打开回收站</a></span>', {}) + (staff ? setRow('后台审计', '管理员可在管理后台查看全部操作日志、下载、分享、回收站与清理记录。', '<button class="set-btn sm" type="button" data-action="settings-go-admin">去后台审计</button>', { tag: 'live' }) : '');
+  html += setCard('shield', '记录入口', '下载、分享、回收站与登录记录的快捷入口；能接入的入口已直接打开对应功能。', entryRows, '');
+  html += setCard('key', '偏好维护', '恢复全部默认只影响 10 类设置偏好，不影响资料、密码、OTP、文件与回收站。', setRow('恢复全部默认设置', '把 10 类偏好恢复为默认值；昵称、头像、简介、密码、2FA、OTP、回收站与保险箱设置不受影响。', '<button class="set-btn danger" type="button" data-set-action="reset-all">恢复全部默认</button>', {}), '');
+  return html;
+}
+function renderDisplayCategory() {
+  let html = setBanner('主题、字体大小、列表密度、手机布局与语言会立即预览并作用于整个页面；保存后刷新浏览器仍会保持。', '', 'info');
+  html += '<div class="set-preview"><div class="set-preview-head"><span>实时预览</span><span>字体 / 密度 / 主题随上方选择即时变化</span></div><div class="set-preview-row"><span class="set-preview-kind">PDF</span><span class="set-preview-name">示例文件 · 课程资料整理.pdf</span><span class="set-preview-meta">2.4 MB</span></div><div class="set-preview-row"><span class="set-preview-kind">DOC</span><span class="set-preview-name">小组作业说明.docx</span><span class="set-preview-meta">86 KB</span></div></div>';
+  html += setCard('display', '外观与主题', '选择浅色、深色或跟随系统；深色模式开关与主题联动。', setSegRow('display.theme', '主题模式', '浅色 / 深色 / 跟随系统。', [['light', '浅色'], ['dark', '深色'], ['system', '跟随系统']], { tag: 'live' }) + setToggleRow('display.dark', '深色模式', '当前外观实际是否为深色；切换会同时更新主题模式。', { tag: 'live' }), '');
+  html += setCard('logs', '字体与布局', '字体大小、列表密度与手机端布局。', setSegRow('display.font_size', '字体大小', '全局文字大小：小 / 中 / 大。', [['small', '小'], ['medium', '中'], ['large', '大']], { tag: 'live' }) + setSegRow('display.density', '列表密度', '文件与设置列表的行距：紧凑 / 舒适 / 宽松。', [['compact', '紧凑'], ['comfortable', '舒适'], ['spacious', '宽松']], { tag: 'live' }) + setSegRow('display.mobile_layout', '手机端布局偏好', 'auto = 跟随响应式；list = 列表；grid = 双列卡片（仅影响手机宽度下的文件列表）。', [['auto', '自动'], ['list', '列表'], ['grid', '双列卡片']], { tag: 'live' }) + setSegRow('display.language', '语言', '简体中文 / English；英文界面文案翻译尚未完成，当前切换会保存偏好并更新页面语言标记。', [['zh-CN', '简体中文'], ['en', 'English']], { tag: 'pref' }), '');
+  html += setCard('sparkle', '客户端功能', '以下为 Windows 客户端能力。客户端暂未上线，开关只会保存到你的账号，当前网页端不会执行。', setToggleRow('client.autostart', '开机自启', '打开电脑后自动启动小飞棍网盘客户端。', { tag: 'client' }) + setToggleRow('client.context_menu', '右键菜单', '在资源管理器右键菜单中加入上传/同步入口。', { tag: 'client' }) + setToggleRow('client.mount', '云盘挂载', '把云盘挂载为本地磁盘；默认关闭。', { tag: 'client' }) + setToggleRow('client.plugins', '插件系统', '允许安装与管理客户端插件。', { tag: 'client' }), setTag('soon'));
+  return html;
+}
+function renderSettingsCategory(catId) {
+  let html = '';
+  if (state.settingsLoadError) html += setBanner('<b>设置服务暂时不可用</b>：' + esc(state.settingsLoadError) + '。当前展示为本地默认值，保存修改可能失败。', 'warn', 'alert') + '<div class="settings-fallback"><button class="set-btn sm" type="button" data-set-action="reload-settings">重新读取设置</button></div>';
+  if (catId === 'profile') return html + renderProfileCategory();
+  if (catId === 'security') return html + renderSecurityCategory();
+  if (catId === 'download') return html + renderDownloadCategory();
+  if (catId === 'upload') return html + renderUploadCategory();
+  if (catId === 'transfer') return html + renderTransferCategory();
+  if (catId === 'chat') return html + renderChatCategory();
+  if (catId === 'privacy') return html + renderPrivacyCategory();
+  if (catId === 'storage') return html + renderStorageCategory();
+  if (catId === 'display') return html + renderDisplayCategory();
+  if (catId === 'logs') return html + renderLogsCategory();
+  return html;
+}
+function settingsShellHtml() {
+  const profile = state.profile || {};
+  const dirty = settingsDirtyList();
+  const dirtyCats = {};
+  dirty.forEach(function (d) { dirtyCats[d.cat] = true; });
+  let catIndex = 0;
+  SETTINGS_CATS.forEach(function (c, i) { if (c.id === state.settingsCat) catIndex = i; });
+  const cat = SETTINGS_CATS[catIndex];
+  const catDirty = dirty.filter(function (d) { return d.cat === cat.id; }).length;
+  const vip = profileVipInfo(profile);
+  const nav = SETTINGS_CATS.map(function (c) {
+    const active = c.id === cat.id;
+    return '<button class="settings-tab' + (active ? ' active' : '') + '" type="button" role="tab" id="settingsTab-' + c.id + '" aria-selected="' + (active ? 'true' : 'false') + '" aria-controls="settingsBody" tabindex="' + (active ? '0' : '-1') + '" data-set-cat="' + c.id + '">' + setIcon(c.icon) + '<span>' + esc(c.label) + '</span>' + (dirtyCats[c.id] ? '<i class="settings-tab-dot" aria-label="有未保存修改"></i>' : '') + '</button>';
+  }).join('');
+  const side = '<aside class="settings-side"><div class="settings-side-head"><div class="settings-brand"><span class="settings-logo">' + setIcon('gear') + '</span><span><b>设置中心</b><small>XIAOFEIGUN CLOUD</small></span></div><button class="set-iconbtn set-close-mobile" type="button" data-action="close-settings" aria-label="关闭设置">' + setIcon('close') + '</button></div><div class="settings-user">' + setAvatarHtml(profile) + '<div class="settings-user-meta"><div class="settings-user-name">' + esc(displayName(profile)) + '</div><div class="settings-user-sub">' + esc(uidText(profile)) + ' · ' + esc(roleLabel(profile.role)) + (vip.vip ? ' · ' + esc(vip.label) : '') + '</div></div></div><nav class="settings-nav" role="tablist" aria-label="设置分类" aria-orientation="vertical">' + nav + '</nav><div class="settings-side-foot"><button class="set-btn danger" type="button" data-set-action="reset-all">' + setIcon('refresh') + '恢复全部默认</button><p class="settings-side-note">偏好会同步到你的账号；标注「网页端生效」的项目保存后立即生效。</p></div></aside>';
+  const head = '<header class="settings-head"><div class="settings-head-text"><div class="settings-eyebrow">设置中心<i>/</i>第 ' + (catIndex + 1) + ' / ' + SETTINGS_CATS.length + ' 类</div><h2 class="settings-title" id="settingsTitle">' + esc(cat.label) + '</h2><p class="settings-desc">' + esc(cat.desc) + '</p></div><div class="settings-head-actions"><span class="settings-dirty-chip' + (dirty.length ? ' dirty' : '') + '" id="settingsDirtyChip"><i></i>' + (dirty.length ? esc(dirty.length + ' 项未保存') : '已是最新') + '</span><button class="set-iconbtn set-close-desktop" type="button" data-action="close-settings" aria-label="关闭设置">' + setIcon('close') + '</button></div></header>';
+  const footNote = dirty.length ? (catDirty ? '当前分类有 ' + catDirty + ' 项未保存' : '当前分类没有未保存修改，其他分类有 ' + (dirty.length - catDirty) + ' 项') : '所有修改已保存；标注「网页端生效」的设置会立即更新界面。';
+  const restoreLabel = cat.id === 'profile' ? '还原资料修改' : '恢复本类默认';
+  const saveBtn = '<button class="set-btn primary" type="button" data-set-action="save"' + (state.settingsSaving || !catDirty ? ' disabled' : '') + '>' + (state.settingsSaving ? '保存中…' : '保存本类修改' + (catDirty ? '（' + catDirty + '）' : '')) + '</button>';
+  const saveAllBtn = dirty.length > catDirty ? '<button class="set-btn" type="button" data-set-action="save-all"' + (state.settingsSaving ? ' disabled' : '') + '>保存全部（' + dirty.length + '）</button>' : '';
+  const foot = '<footer class="settings-foot"><div class="settings-foot-info">' + (state.settingsSaveError ? '<div class="settings-foot-error" role="alert">' + esc(state.settingsSaveError) + '</div>' : '') + '<div class="settings-foot-note" id="settingsFootNote">' + esc(footNote) + '</div></div><div class="settings-foot-actions"><button class="set-btn ghost" type="button" data-set-action="reset-cat"' + (state.settingsSaving ? ' disabled' : '') + '>' + esc(restoreLabel) + '</button>' + saveBtn + saveAllBtn + '</div></footer>';
+  const body = '<div class="settings-body" id="settingsBody" role="tabpanel" aria-labelledby="settingsTab-' + cat.id + '" tabindex="-1">' + renderSettingsCategory(cat.id) + '</div>';
+  let confirm = '';
+  if (state.settingsConfirm) {
+    const c = state.settingsConfirm;
+    confirm = '<div class="set-confirm-mask" role="alertdialog" aria-modal="true" aria-labelledby="setConfirmTitle"><div class="set-confirm"><h3 id="setConfirmTitle" tabindex="-1">' + esc(c.title) + '</h3><p>' + esc(c.text) + '</p><div class="set-confirm-actions"><button class="set-btn" type="button" data-set-confirm="cancel"' + (c.busy ? ' disabled' : '') + '>取消</button><button class="set-btn ' + (c.danger ? 'danger' : 'primary') + '" type="button" data-set-confirm="ok"' + (c.busy ? ' disabled' : '') + '>' + (c.busy ? '处理中…' : esc(c.okLabel || '确认')) + '</button></div></div></div>';
+  }
+  return '<div class="settings-backdrop"><div class="settings-shell" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">' + side + '<main class="settings-main">' + head + body + foot + '</main>' + confirm + '</div></div>';
+}
+function renderSettings(preserveScroll) {
+  if (!state.settingsOpen) return;
+  const root = byId('modalRoot');
+  if (!root) return;
+  const oldBody = byId('settingsBody');
+  const scrollTop = oldBody ? oldBody.scrollTop : 0;
+  const active = document.activeElement;
+  let restore = null;
+  if (active && root.contains(active) && active.getAttribute) {
+    if (active.id) restore = { type: 'id', value: active.id };
+    else if (active.getAttribute('data-set-bool')) restore = { type: 'bool', value: active.getAttribute('data-set-bool') };
+    else if (active.getAttribute('data-set-seg')) restore = { type: 'seg', path: active.getAttribute('data-set-seg'), value: active.getAttribute('data-value') };
+    else if (active.getAttribute('data-set-action')) restore = { type: 'action', value: active.getAttribute('data-set-action') };
+    else if (active.getAttribute('data-set-cat')) restore = { type: 'cat', value: active.getAttribute('data-set-cat') };
+  }
+  root.innerHTML = settingsShellHtml();
+  const newBody = byId('settingsBody');
+  if (preserveScroll && newBody) newBody.scrollTop = scrollTop;
+  if (restore) {
+    let node = null;
+    if (restore.type === 'id') node = byId(restore.value);
+    else if (restore.type === 'bool') node = root.querySelector('[data-set-bool="' + restore.value + '"]');
+    else if (restore.type === 'seg') node = root.querySelector('[data-set-seg="' + restore.path + '"][data-value="' + restore.value + '"]');
+    else if (restore.type === 'action') node = root.querySelector('[data-set-action="' + restore.value + '"]');
+    else if (restore.type === 'cat') node = root.querySelector('[data-set-cat="' + restore.value + '"]');
+    if (node && node.focus) { try { node.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  if (state.settingsConfirm && !state.settingsConfirm.busy) {
+    const ok = root.querySelector('[data-set-confirm="ok"]');
+    if (ok) { try { ok.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  syncBodyOverflow();
+}
+function storeSettingsResponse(res) {
+  state.settings = cloneJson(res.settings);
+  state.settingsDefaults = cloneJson(res.defaults || SETTINGS_FALLBACK);
+  state.settingsMeta = {
+    vip: !!res.vip,
+    role: res.role || (state.profile && state.profile.role) || '',
+    writable_keys: Array.isArray(res.writable_keys) && res.writable_keys.length ? res.writable_keys : flattenSettingsKeys(),
+    policy: res.policy || SETTING_POLICY_FALLBACK,
+    overrides: res.overrides || {},
+    updated_at: res.updated_at || null
+  };
+  state.settingsLoadedAt = Date.now();
+}
+async function loadSettings() {
+  if (!state.profile) return null;
+  if (state.settingsLoading) return state.settings;
+  state.settingsLoading = true;
+  try {
+    const res = await rpc('get_my_settings', {});
+    if (!res || !res.settings) throw new Error('设置服务返回异常');
+    storeSettingsResponse(res);
+    state.settingsLoadError = '';
+    writeDisplayCache(res.settings.display);
+    if (state.settingsOpen && state.settingsDraft) {
+      if (settingsDirtyList().length === 0) state.settingsDraft = cloneJson(state.settings);
+      applyDisplayPrefs(state.settingsDraft.display);
+    } else {
+      applyDisplayPrefs(res.settings.display);
+    }
+    if (res.settings.logs && res.settings.logs.auto_clean_cache === true) { try { cleanLocalCaches(false); } catch (err) {} }
+  } catch (err) {
+    state.settingsLoadError = errorMessage(err);
+    if (!state.settings) {
+      const fallback = cloneJson(SETTINGS_FALLBACK);
+      const cached = readDisplayCache();
+      if (cached) {
+        ['theme', 'dark', 'font_size', 'density', 'mobile_layout', 'language'].forEach(function (key) { if (cached[key] !== undefined) fallback.display[key] = cached[key]; });
+        if (!cached.theme && cached.dark) fallback.display.theme = 'dark';
+      }
+      state.settings = fallback;
+      state.settingsDefaults = cloneJson(SETTINGS_FALLBACK);
+      state.settingsMeta = { vip: false, role: (state.profile && state.profile.role) || '', writable_keys: flattenSettingsKeys(), policy: SETTING_POLICY_FALLBACK, overrides: {}, updated_at: null };
+      applyDisplayPrefs(fallback.display);
+    }
+  } finally {
+    state.settingsLoading = false;
+  }
+  return state.settings;
+}
+async function openSettings(cat) {
+  if (!state.profile) return;
+  const wanted = SETTINGS_CATS.some(function (c) { return c.id === cat; }) ? cat : null;
+  if (state.settingsOpen) { await switchSettingsCat(wanted || state.settingsCat); return; }
+  state.settingsReturnFocus = document.activeElement && document.activeElement.focus ? document.activeElement : null;
+  if (!state.settings) {
+    state.settings = cloneJson(SETTINGS_FALLBACK);
+    state.settingsDefaults = cloneJson(SETTINGS_FALLBACK);
+    state.settingsMeta = { vip: false, role: (state.profile && state.profile.role) || '', writable_keys: flattenSettingsKeys(), policy: SETTING_POLICY_FALLBACK, overrides: {}, updated_at: null };
+  }
+  state.settingsOpen = true;
+  state.settingsCat = wanted || 'profile';
+  state.settingsDraft = cloneJson(state.settings);
+  state.profileDraft = profileDraftFromProfile();
+  state.settingsData = freshSettingsData();
+  state.settingsSaving = false;
+  state.settingsSaveError = '';
+  state.settingsConfirm = null;
+  state.otpLast = null;
+  state.otpForm = { max: 1, hours: 24, note: '' };
+  renderSettings();
+  focusSettingsTab(state.settingsCat);
+  await loadSettings();
+  if (!state.settingsOpen) return;
+  if (settingsDirtyList().length === 0) {
+    state.settingsDraft = cloneJson(state.settings);
+    state.profileDraft = profileDraftFromProfile();
+  }
+  renderSettings(true);
+  await loadCategoryData(state.settingsCat, true);
+  if (!state.settingsOpen) return;
+  renderSettings(true);
+  focusSettingsTab(state.settingsCat);
+}
+function closeSettings(quiet) {
+  if (!state.settingsOpen) return;
+  const dirtyCount = settingsDirtyList().length;
+  state.settingsOpen = false;
+  state.settingsConfirm = null;
+  state.settingsSaveError = '';
+  state.otpLast = null;
+  state.otpForm = { max: 1, hours: 24, note: '' };
+  const savedDisplay = state.settings ? state.settings.display : readDisplayCache();
+  applyDisplayPrefs(savedDisplay || undefined);
+  state.settingsDraft = null;
+  state.profileDraft = null;
+  state.settingsData = null;
+  const root = byId('modalRoot');
+  if (root) root.innerHTML = '';
+  syncBodyOverflow();
+  const back = state.settingsReturnFocus;
+  state.settingsReturnFocus = null;
+  if (back && back.focus && document.body.contains(back)) { try { back.focus({ preventScroll: true }); } catch (err) {} }
+  if (!quiet && dirtyCount > 0) toast('已关闭设置，未保存的修改已放弃', 'info');
+}
+function focusSettingsTab(cat) {
+  const node = byId('settingsTab-' + cat);
+  if (node && node.focus) { try { node.focus({ preventScroll: true }); } catch (err) {} }
+}
+async function switchSettingsCat(cat) {
+  if (!state.settingsOpen || !SETTINGS_CATS.some(function (c) { return c.id === cat; })) return;
+  if (state.settingsCat === cat && state.settingsData) { focusSettingsTab(cat); return; }
+  if (cat !== 'security') state.otpLast = null;
+  state.settingsCat = cat;
+  state.settingsConfirm = null;
+  state.settingsSaveError = '';
+  renderSettings();
+  focusSettingsTab(cat);
+  await loadCategoryData(cat, false);
+  if (state.settingsOpen && state.settingsCat === cat) { renderSettings(true); focusSettingsTab(cat); }
+}
+function stepSettingsTab(delta) {
+  let index = 0;
+  SETTINGS_CATS.forEach(function (c, i) { if (c.id === state.settingsCat) index = i; });
+  const next = (index + delta + SETTINGS_CATS.length) % SETTINGS_CATS.length;
+  switchSettingsCat(SETTINGS_CATS[next].id);
+}
+async function loadCategoryData(cat, force) {
+  if (!state.settingsData) return;
+  if (cat === 'security') {
+    await Promise.allSettled([loadOtpList(), loadVaultStatus(), loadRecycleSummary(force)]);
+  } else if (cat === 'storage') {
+    await loadStorageData(force);
+  } else if (cat === 'logs') {
+    await loadLogsData(force);
+  }
+}
+async function loadOtpList() {
+  if (!state.settingsData) return;
+  const prevRows = state.settingsData.otp && state.settingsData.otp.rows ? state.settingsData.otp.rows : [];
+  state.settingsData.otp = { state: 'loading', rows: prevRows, error: '' };
+  try {
+    const rows = await rpc('my_list_otps', {});
+    if (!state.settingsData) return;
+    state.settingsData.otp = { state: 'ok', rows: Array.isArray(rows) ? rows : [], error: '' };
+  } catch (err) {
+    if (!state.settingsData) return;
+    state.settingsData.otp = { state: 'error', rows: prevRows, error: errorMessage(err) };
+  }
+}
+async function loadVaultStatus() {
+  if (!state.settingsData) return;
+  const prev = state.settingsData.vault || { state: 'loading', data: null, error: '' };
+  if (!prev.data) state.settingsData.vault = { state: 'loading', data: null, error: '' };
+  try {
+    const data = await rpc('vault_status', {});
+    if (!state.settingsData) return;
+    state.settingsData.vault = { state: 'ok', data: data || null, error: '' };
+  } catch (err) {
+    if (!state.settingsData) return;
+    state.settingsData.vault = { state: 'error', data: null, error: errorMessage(err) };
+  }
+}
+async function loadRecycleSummary(force) {
+  if (!state.settingsData) return;
+  const prev = state.settingsData.recycle;
+  if (prev && prev.data && !force) return;
+  if (!prev || !prev.data) state.settingsData.recycle = { state: 'loading', data: null, error: '' };
+  try {
+    const data = await rpc('recycle_list_user', { p_limit: 1, p_offset: 0 });
+    if (!state.settingsData) return;
+    state.settingsData.recycle = { state: 'ok', data: data || null, error: '' };
+  } catch (err) {
+    if (!state.settingsData) return;
+    state.settingsData.recycle = { state: 'error', data: null, error: errorMessage(err) };
+  }
+}
+async function loadDriveUsage() {
+  if (!state.settingsData) return;
+  if (!state.settingsData.drive || !state.settingsData.drive.data) state.settingsData.drive = { state: 'loading', data: null, error: '' };
+  try {
+    const data = await rpc('my_drive_usage', {});
+    if (!state.settingsData) return;
+    state.settingsData.drive = { state: 'ok', data: data || null, error: '' };
+  } catch (err) {
+    if (!state.settingsData) return;
+    state.settingsData.drive = { state: 'error', data: null, error: errorMessage(err) };
+  }
+}
+async function loadChatUsage() {
+  if (!state.settingsData) return;
+  if (!state.settingsData.chatUsage || !state.settingsData.chatUsage.data) state.settingsData.chatUsage = { state: 'loading', data: null, error: '' };
+  try {
+    const data = await rpc('chat_storage_usage', {});
+    if (!state.settingsData) return;
+    state.settingsData.chatUsage = { state: 'ok', data: data || null, error: '' };
+  } catch (err) {
+    if (!state.settingsData) return;
+    state.settingsData.chatUsage = { state: 'error', data: null, error: errorMessage(err) };
+  }
+}
+async function loadLogsData() {
+  if (!state.settingsData) return;
+  const prevRows = state.settingsData.logs && state.settingsData.logs.rows ? state.settingsData.logs.rows : [];
+  state.settingsData.logs = { state: 'loading', rows: prevRows, error: '', denied: false, loadedAt: 0 };
+  if (!isStaff()) {
+    state.settingsData.logs = { state: 'denied', rows: [], error: '', denied: true, loadedAt: Date.now() };
+    return;
+  }
+  try {
+    const rows = await restGet('audit_logs', 'select=*&actor_id=eq.' + encodeURIComponent(state.profile.id) + '&order=created_at.desc&limit=80');
+    if (!state.settingsData) return;
+    state.settingsData.logs = { state: 'ok', rows: rows || [], error: '', denied: false, loadedAt: Date.now() };
+  } catch (err) {
+    if (!state.settingsData) return;
+    const msg = errorMessage(err);
+    const status = err && err.status;
+    state.settingsData.logs = { state: 'error', rows: [], error: msg, denied: status === 401 || status === 403 || /permission|denied|row-level/i.test(msg), loadedAt: 0 };
+  }
+}
+async function loadStorageData(force) {
+  if (!state.settingsData) return;
+  state.settingsData.usageRefreshing = true;
+  if (!state.settingsData.drive || !state.settingsData.drive.data) state.settingsData.drive = { state: 'loading', data: null, error: '' };
+  if (!state.settingsData.chatUsage || !state.settingsData.chatUsage.data) state.settingsData.chatUsage = { state: 'loading', data: null, error: '' };
+  if (!state.settingsData.recycle || !state.settingsData.recycle.data) state.settingsData.recycle = { state: 'loading', data: null, error: '' };
+  if (force) state.settingsData.diag = null;
+  const jobs = [loadDriveUsage(), loadChatUsage(), loadRecycleSummary(true)];
+  jobs.push((async function () {
+    try { if (force || !state.usage || !state.usage.ready) await loadUsage(); } catch (err) {}
+  })());
+  await Promise.allSettled(jobs);
+  if (!state.settingsData) return;
+  state.settingsData.usageAt = Date.now();
+  state.settingsData.usageRefreshing = false;
+}
+function updateSettingsDirtyUI() {
+  if (!state.settingsOpen) return;
+  const all = settingsDirtyList();
+  const current = state.settingsCat;
+  const catDirty = all.filter(function (d) { return d.cat === current; }).length;
+  const chip = byId('settingsDirtyChip');
+  if (chip) {
+    chip.className = 'settings-dirty-chip' + (all.length ? ' dirty' : '');
+    chip.innerHTML = '<i></i>' + (all.length ? esc(all.length + ' 项未保存') : '已是最新');
+  }
+  const saveBtn = document.querySelector('[data-set-action="save"]');
+  if (saveBtn) {
+    saveBtn.disabled = state.settingsSaving || catDirty === 0;
+    saveBtn.textContent = state.settingsSaving ? '保存中…' : ('保存本类修改' + (catDirty ? '（' + catDirty + '）' : ''));
+  }
+  const saveAllBtn = document.querySelector('[data-set-action="save-all"]');
+  if (saveAllBtn) {
+    saveAllBtn.disabled = state.settingsSaving || (all.length - catDirty) === 0;
+    saveAllBtn.textContent = '保存全部（' + all.length + '）';
+  }
+  const tab = document.querySelector('[data-set-cat="' + current + '"]');
+  if (tab) {
+    const dot = tab.querySelector('.settings-tab-dot');
+    if (catDirty > 0 && !dot) { const i = document.createElement('i'); i.className = 'settings-tab-dot'; i.setAttribute('aria-label', '有未保存修改'); tab.appendChild(i); }
+    else if (catDirty === 0 && dot) dot.remove();
+  }
+  const note = byId('settingsFootNote');
+  if (note) note.textContent = all.length ? (catDirty ? ('当前分类有 ' + catDirty + ' 项未保存') : ('当前分类没有未保存修改，其他分类有 ' + (all.length - catDirty) + ' 项')) : '所有修改已保存；标注「网页端生效」的设置会立即更新界面。';
+}
+function requestNotifyPermission() {
+  if (typeof Notification === 'undefined') { toast('当前浏览器不支持桌面通知', 'error'); return; }
+  if (Notification.permission === 'granted') return;
+  if (Notification.permission === 'denied') { toast('浏览器已拒绝通知权限，请在浏览器设置中允许', 'error'); return; }
+  try {
+    Notification.requestPermission().then(function (perm) {
+      if (perm === 'granted') toast('桌面通知已授权', 'success');
+      else toast('未授权桌面通知：偏好可保存，但不会弹出系统通知', 'info');
+    }).catch(function () {});
+  } catch (err) {}
+}
+function setDisplayTheme(theme) {
+  if (!state.settingsDraft) return;
+  const value = ['light', 'dark', 'system'].indexOf(theme) >= 0 ? theme : 'system';
+  pathSet(state.settingsDraft, 'display.theme', value);
+  pathSet(state.settingsDraft, 'display.dark', value === 'dark');
+  applyDisplayPrefs(state.settingsDraft.display);
+  const segs = document.querySelectorAll('[data-set-seg="display.theme"]');
+  for (let i = 0; i < segs.length; i += 1) segs[i].setAttribute('aria-pressed', segs[i].getAttribute('data-value') === value ? 'true' : 'false');
+  const darkBtn = document.querySelector('[data-set-bool="display.dark"]');
+  if (darkBtn) darkBtn.setAttribute('aria-checked', resolvedTheme(value) === 'dark' ? 'true' : 'false');
+  updateSettingsDirtyUI();
+}
+function toggleSettingsBool(btn) {
+  if (!state.settingsDraft || !btn) return;
+  const path = btn.getAttribute('data-set-bool');
+  if (!path) return;
+  const next = btn.getAttribute('aria-checked') !== 'true';
+  if (path === 'display.dark') { setDisplayTheme(next ? 'dark' : 'light'); return; }
+  pathSet(state.settingsDraft, path, next);
+  btn.setAttribute('aria-checked', next ? 'true' : 'false');
+  if (path === 'chat.desktop_notify' && next) requestNotifyPermission();
+  if (path === 'storage.low_space_hint' || path === 'storage.capacity_anomaly_hint') { renderSettings(true); return; }
+  updateSettingsDirtyUI();
+}
+function chooseSettingsSeg(btn) {
+  if (!state.settingsDraft || !btn) return;
+  const path = btn.getAttribute('data-set-seg');
+  if (!path) return;
+  let value = btn.getAttribute('data-value');
+  if (path === 'upload.chunk_size_mb') value = Number(value);
+  if (path === 'display.theme') { setDisplayTheme(String(value)); return; }
+  pathSet(state.settingsDraft, path, value);
+  const group = btn.parentNode;
+  if (group) {
+    const buttons = group.querySelectorAll('[data-set-seg]');
+    for (let i = 0; i < buttons.length; i += 1) buttons[i].setAttribute('aria-pressed', buttons[i] === btn ? 'true' : 'false');
+  }
+  if (path.indexOf('display.') === 0) applyDisplayPrefs(state.settingsDraft.display);
+  updateSettingsDirtyUI();
+}
+function updateProfilePreview() {
+  const pd = state.profileDraft || {};
+  const p = state.profile || {};
+  const name = String(pd.nickname || '').trim() || p.username || '用户';
+  const nameNode = byId('setProfileName');
+  if (nameNode) nameNode.textContent = name;
+  const bioNode = byId('setProfileBio');
+  if (bioNode) bioNode.textContent = String(pd.bio || '').trim() || '还没有填写个人简介。';
+  const avatarNode = byId('setProfileAvatar');
+  if (avatarNode) avatarNode.innerHTML = setAvatarHtml({ nickname: name, avatar_url: String(pd.avatar_url || '').trim() });
+  const bgNode = byId('setProfileBg');
+  if (bgNode) {
+    const url = safeBgUrl(pd.background_url);
+    if (url) { bgNode.style.backgroundImage = 'url("' + url + '")'; bgNode.hidden = false; }
+    else { bgNode.style.backgroundImage = ''; bgNode.hidden = true; }
+  }
+}
+function onSettingsInput(event) {
+  if (!state.settingsOpen || !state.settingsDraft) return;
+  const t = event.target;
+  if (!t || !t.getAttribute) return;
+  const rangePath = t.getAttribute('data-set-range');
+  if (rangePath !== null) {
+    const value = Number(t.value);
+    pathSet(state.settingsDraft, rangePath, value);
+    const num = document.querySelector('[data-set-num="' + rangePath + '"]');
+    if (num) num.value = String(value);
+    updateSettingsDirtyUI();
+    return;
+  }
+  const numPath = t.getAttribute('data-set-num');
+  if (numPath !== null) {
+    if (t.value !== '') {
+      const value = Number(t.value);
+      if (isFinite(value) && value >= Number(t.min) && value <= Number(t.max)) {
+        pathSet(state.settingsDraft, numPath, Math.round(value));
+        const range = document.querySelector('[data-set-range="' + numPath + '"]');
+        if (range) range.value = String(Math.round(value));
+        updateSettingsDirtyUI();
+      }
+    }
+    return;
+  }
+  const textPath = t.getAttribute('data-set-text');
+  if (textPath !== null) { pathSet(state.settingsDraft, textPath, t.value); updateSettingsDirtyUI(); return; }
+  const profileField = t.getAttribute('data-set-profile');
+  if (profileField !== null) {
+    if (!state.profileDraft) state.profileDraft = profileDraftFromProfile();
+    state.profileDraft[profileField] = t.value;
+    updateProfilePreview();
+    updateSettingsDirtyUI();
+    return;
+  }
+  const otpField = t.getAttribute('data-set-otp-field');
+  if (otpField !== null) {
+    if (!state.otpForm) state.otpForm = { max: 1, hours: 24, note: '' };
+    state.otpForm[otpField] = otpField === 'note' ? t.value : Number(t.value);
+  }
+}
+function onSettingsChange(event) {
+  if (!state.settingsOpen) return;
+  const t = event.target;
+  if (!t || !t.getAttribute) return;
+  if (t.getAttribute('data-set-num') !== null) {
+    const path = t.getAttribute('data-set-num');
+    const min = Number(t.min);
+    const max = Number(t.max);
+    let value = Math.round(Number(t.value));
+    if (!isFinite(value)) value = pathGet(state.settingsDraft, path) || min;
+    value = Math.min(max, Math.max(min, value));
+    t.value = String(value);
+    pathSet(state.settingsDraft, path, value);
+    const range = document.querySelector('[data-set-range="' + path + '"]');
+    if (range) range.value = String(value);
+    updateSettingsDirtyUI();
+    return;
+  }
+  const otpField = t.getAttribute('data-set-otp-field');
+  if (otpField === 'max' || otpField === 'hours') {
+    const min = Number(t.min);
+    const max = Number(t.max);
+    let value = Math.round(Number(t.value));
+    if (!isFinite(value)) value = min;
+    value = Math.min(max, Math.max(min, value));
+    t.value = String(value);
+    if (!state.otpForm) state.otpForm = { max: 1, hours: 24, note: '' };
+    state.otpForm[otpField] = value;
+  }
+}
+function onSettingsMediaError(event) {
+  const t = event.target;
+  if (t && t.tagName === 'IMG') t.hidden = true;
+}
+async function onSettingsSubmit(event) {
+  if (event.target && event.target.id === 'passwordForm') {
+    event.preventDefault();
+    await submitPasswordChange();
+  }
+}
+async function submitPasswordChange() {
+  const err = byId('pwError');
+  if (!err) return;
+  err.hidden = true;
+  const current = byId('pwCurrent').value;
+  const next = byId('pwNew').value;
+  const confirm = byId('pwConfirm').value;
+  if (!current) { err.textContent = '请输入当前密码'; err.hidden = false; return; }
+  if (next.length < 6) { err.textContent = '新密码至少 6 位'; err.hidden = false; return; }
+  if (next !== confirm) { err.textContent = '两次输入的新密码不一致'; err.hidden = false; return; }
+  const btn = byId('pwSubmit');
+  btn.disabled = true;
+  btn.textContent = '保存中…';
+  try {
+    if (!state.email) {
+      const ur = await authFetch('/auth/v1/user', { headers: { Accept: 'application/json' } });
+      if (ur.ok) { const u = await ur.json(); state.email = u.email || null; }
+    }
+    if (!state.email) throw new Error('无法验证当前账号');
+    const verified = await loginRequest(state.email, current);
+    applyAuth(verified);
+    const res = await fetch(PRIMARY.url + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: PRIMARY.key, Authorization: 'Bearer ' + state.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: next })
+    });
+    let rb = null;
+    try { rb = await res.json(); } catch (e) {}
+    if (!res.ok) throw new Error((rb && (rb.msg || rb.message || rb.error_description || rb.error)) || '修改密码失败');
+    ['pwCurrent', 'pwNew', 'pwConfirm'].forEach(function (id) { const node = byId(id); if (node) node.value = ''; });
+    toast('密码已修改，请使用新密码登录', 'success');
+  } catch (e) {
+    const msg = errorMessage(e);
+    err.textContent = /invalid|credentials|incorrect/i.test(msg) ? '当前密码不正确' : msg;
+    err.hidden = false;
+  } finally {
+    const b = byId('pwSubmit');
+    if (b) { b.disabled = false; b.textContent = '保存新密码'; }
+  }
+}
+async function onSettingsClick(event) {
+  if (!state.settingsOpen) return;
+  const t = event.target;
+  if (!t || !t.closest) return;
+  if (t.classList && t.classList.contains('settings-backdrop')) { closeSettings(); return; }
+  const catBtn = t.closest('[data-set-cat]');
+  if (catBtn) { event.preventDefault(); await switchSettingsCat(catBtn.getAttribute('data-set-cat')); return; }
+  const boolBtn = t.closest('[data-set-bool]');
+  if (boolBtn) { event.preventDefault(); toggleSettingsBool(boolBtn); return; }
+  const segBtn = t.closest('[data-set-seg]');
+  if (segBtn) { event.preventDefault(); chooseSettingsSeg(segBtn); return; }
+  const confirmBtn = t.closest('[data-set-confirm]');
+  if (confirmBtn) { event.preventDefault(); await handleSettingsConfirm(confirmBtn.getAttribute('data-set-confirm')); return; }
+  const actionBtn = t.closest('[data-set-action]');
+  if (actionBtn) { event.preventDefault(); await handleSettingsAction(actionBtn.getAttribute('data-set-action'), actionBtn); return; }
+  const otpBtn = t.closest('[data-set-otp]');
+  if (otpBtn) { event.preventDefault(); await handleOtpAction(otpBtn.getAttribute('data-set-otp'), otpBtn); return; }
+  const usageBtn = t.closest('[data-set-usage]');
+  if (usageBtn) { event.preventDefault(); await handleUsageAction(usageBtn.getAttribute('data-set-usage'), usageBtn); return; }
+  const logsBtn = t.closest('[data-set-logs]');
+  if (logsBtn) { event.preventDefault(); await handleLogsAction(logsBtn.getAttribute('data-set-logs'), logsBtn); return; }
+  const filterBtn = t.closest('[data-set-log-filter]');
+  if (filterBtn) {
+    event.preventDefault();
+    if (!state.settingsData) return;
+    state.settingsData.logFilter = filterBtn.getAttribute('data-set-log-filter') || 'all';
+    renderSettings(true);
+  }
+}
+function trapSettingsFocus(event) {
+  const scope = document.querySelector(state.settingsConfirm ? '.set-confirm' : '.settings-shell');
+  if (!scope) return;
+  const nodes = Array.prototype.slice.call(scope.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (n) { return n.getClientRects().length > 0; });
+  if (!nodes.length) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  if (!scope.contains(document.activeElement)) { event.preventDefault(); first.focus(); return; }
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+function requestResetCurrent() {
+  const cat = state.settingsCat;
+  const meta = SETTINGS_CATS.filter(function (c) { return c.id === cat; })[0] || SETTINGS_CATS[0];
+  if (cat === 'profile') {
+    state.profileDraft = profileDraftFromProfile();
+    state.settingsConfirm = null;
+    renderSettings(true);
+    toast('资料修改已还原', 'info');
+    return;
+  }
+  state.settingsConfirm = {
+    title: '恢复「' + meta.label + '」默认设置',
+    text: '该分类的偏好将恢复为默认值；其他分类未保存的修改不会丢失，资料、密码、OTP 与文件不受影响。',
+    okLabel: '恢复默认',
+    danger: false,
+    run: async function () {
+      const res = await rpc('reset_my_settings', { p_keys: [cat] });
+      if (!res || !res.settings) throw new Error('设置服务返回异常');
+      const prev = state.settingsDraft || cloneJson(state.settings);
+      storeSettingsResponse(res);
+      if (state.settingsDraft) {
+        prev[cat] = cloneJson(res.settings[cat]);
+        state.settingsDraft = prev;
+        applyDisplayPrefs(state.settingsDraft.display);
+      }
+      writeDisplayCache(res.settings.display);
+      state.settingsConfirm = null;
+      toast('已恢复「' + meta.label + '」默认设置', 'success');
+    }
+  };
+  renderSettings(true);
+}
+function requestResetAll() {
+  state.settingsConfirm = {
+    title: '恢复全部默认设置',
+    text: '10 类偏好将恢复为默认值；昵称、头像、简介、密码、双重验证、OTP、回收站、保险箱与文件不受影响。其他分类未保存的修改会被放弃（资料修改保留）。',
+    okLabel: '恢复全部默认',
+    danger: true,
+    run: async function () {
+      const res = await rpc('reset_my_settings', { p_keys: ['*'] });
+      if (!res || !res.settings) throw new Error('设置服务返回异常');
+      storeSettingsResponse(res);
+      state.settingsDraft = cloneJson(state.settings);
+      writeDisplayCache(res.settings.display);
+      applyDisplayPrefs(res.settings.display);
+      state.settingsConfirm = null;
+      toast('已恢复全部默认设置', 'success');
+    }
+  };
+  renderSettings(true);
+}
+async function handleSettingsConfirm(choice) {
+  const current = state.settingsConfirm;
+  if (!current || current.busy) return;
+  if (choice !== 'ok') { state.settingsConfirm = null; renderSettings(true); return; }
+  state.settingsConfirm = Object.assign({}, current, { busy: true });
+  renderSettings(true);
+  let ok = false;
+  try {
+    await current.run();
+    ok = true;
+  } catch (err) {
+    state.settingsConfirm = null;
+    toast(errorMessage(err), 'error');
+  }
+  if (state.settingsOpen) {
+    state.settingsConfirm = null;
+    if (ok) { try { await loadCategoryData(state.settingsCat, false); } catch (err) {} }
+    renderSettings(true);
+  }
+}
+async function handleSettingsAction(action, btn) {
+  if (action === 'save') { await saveSettings('current'); return; }
+  if (action === 'save-all') { await saveSettings('all'); return; }
+  if (action === 'reset-cat') { requestResetCurrent(); return; }
+  if (action === 'reset-all') { requestResetAll(); return; }
+  if (action === 'vault') { toast('私密保险箱独立管理页面即将上线；当前已展示真实保险箱状态，密码与二次验证设置不受影响。', 'info'); return; }
+  if (action === 'vault-reload') { await loadVaultStatus(); if (state.settingsOpen) renderSettings(true); return; }
+  if (action === 'reload-settings') {
+    const hadDirty = settingsDirtyList().length;
+    await loadSettings();
+    if (state.settingsOpen && hadDirty === 0) { state.settingsDraft = cloneJson(state.settings); state.profileDraft = profileDraftFromProfile(); }
+    if (state.settingsOpen) {
+      renderSettings(true);
+      toast(state.settingsLoadError ? ('重新读取失败：' + state.settingsLoadError) : '设置已重新读取', state.settingsLoadError ? 'error' : 'success');
+    }
+  }
+}
+function mergeDraftAfterPrefSave(prevDraft, newSettings, savedPaths) {
+  const out = cloneJson(newSettings);
+  if (!prevDraft) return out;
+  const keys = (state.settingsMeta && Array.isArray(state.settingsMeta.writable_keys) && state.settingsMeta.writable_keys.length) ? state.settingsMeta.writable_keys : flattenSettingsKeys();
+  keys.forEach(function (path) {
+    if (path === 'display.dark' || path === 'display.theme') return;
+    if (savedPaths[path]) return;
+    const value = pathGet(prevDraft, path);
+    if (value !== undefined) pathSet(out, path, cloneJson(value));
+  });
+  if (!savedPaths['display.theme']) {
+    out.display.theme = prevDraft.display.theme;
+    out.display.dark = prevDraft.display.dark;
+  }
+  return out;
+}
+async function saveSettings(scope) {
+  if (state.settingsSaving || !state.settingsOpen) return;
+  const all = settingsDirtyList();
+  const current = state.settingsCat;
+  const items = scope === 'all' ? all : all.filter(function (d) { return d.cat === current; });
+  if (!items.length) { toast('没有需要保存的修改', 'info'); return; }
+  const prefItems = items.filter(function (d) { return d.kind === 'pref'; });
+  let profItems = items.filter(function (d) { return d.kind === 'profile'; });
+  if (profItems.length) {
+    const nickname = profItems.filter(function (d) { return d.field === 'nickname'; })[0];
+    if (nickname && (!nickname.value || nickname.value.length > 40)) { state.settingsSaveError = '昵称长度需在 1-40 个字符之间'; toast(state.settingsSaveError, 'error'); renderSettings(true); return; }
+    const bio = profItems.filter(function (d) { return d.field === 'bio'; })[0];
+    if (bio && bio.value.length > 500) { state.settingsSaveError = '个人简介不能超过 500 个字符'; toast(state.settingsSaveError, 'error'); renderSettings(true); return; }
+    for (let i = 0; i < profItems.length; i += 1) {
+      const item = profItems[i];
+      if ((item.field === 'avatar_url' || item.field === 'background_url') && item.value && !/^https?:\/\//i.test(item.value)) {
+        state.settingsSaveError = (item.field === 'avatar_url' ? '头像' : '主页背景') + '链接仅支持 http 或 https 协议';
+        toast(state.settingsSaveError, 'error');
+        renderSettings(true);
+        return;
+      }
+    }
+  }
+  state.settingsSaving = true;
+  state.settingsSaveError = '';
+  updateSettingsDirtyUI();
+  const prevDraft = state.settingsDraft ? cloneJson(state.settingsDraft) : null;
+  let savedCount = 0;
+  try {
+    if (prefItems.length) {
+      const patch = {};
+      prefItems.forEach(function (d) { patch[d.path] = d.value; });
+      const res = await rpc('update_my_settings', { p_patch: patch });
+      if (!res || !res.settings) throw new Error('设置服务返回异常');
+      const savedPaths = {};
+      prefItems.forEach(function (d) { savedPaths[d.path] = true; });
+      storeSettingsResponse(res);
+      if (state.settingsDraft) state.settingsDraft = mergeDraftAfterPrefSave(prevDraft, res.settings, savedPaths);
+      let displaySaved = false;
+      Object.keys(savedPaths).forEach(function (path) { if (path.indexOf('display.') === 0) displaySaved = true; });
+      if (displaySaved) writeDisplayCache(res.settings.display);
+      savedCount += prefItems.length;
+    }
+    if (profItems.length) {
+      const p = state.profile;
+      profItems = profItems.filter(function (d) {
+        const savedVal = d.field === 'nickname' ? (p.nickname || '') : (p[d.field] || '');
+        return String(d.value || '').trim() !== String(savedVal || '').trim();
+      });
+      const nickname = profItems.filter(function (d) { return d.field === 'nickname'; })[0];
+      if (nickname) {
+        const res = await rpc('update_my_nickname', { p_nickname: nickname.value });
+        p.nickname = res && res.nickname ? res.nickname : nickname.value;
+        if (state.profileDraft) state.profileDraft.nickname = p.nickname;
+        savedCount += 1;
+      }
+      const profileItems = profItems.filter(function (d) { return d.field !== 'nickname'; });
+      if (profileItems.length) {
+        const pd = state.profileDraft || profileDraftFromProfile();
+        let resp;
+        try {
+          resp = await rpc('update_my_profile', { p_avatar_url: String(pd.avatar_url || '').trim() || null, p_bio: String(pd.bio || '').trim() || null, p_background_url: String(pd.background_url || '').trim() || null });
+        } catch (err) {
+          const msg = errorMessage(err);
+          if (/could not find|PGRST202|function .* does not exist|schema cache/i.test(msg)) throw new Error('资料服务暂不可用，请稍后重试');
+          throw err;
+        }
+        p.avatar_url = resp && resp.avatar_url != null ? resp.avatar_url : (String(pd.avatar_url || '').trim() || null);
+        p.bio = resp && resp.bio != null ? resp.bio : (String(pd.bio || '').trim() || null);
+        p.background_url = resp && resp.background_url != null ? resp.background_url : (String(pd.background_url || '').trim() || null);
+        state.profileDraft = profileDraftFromProfile();
+        savedCount += profileItems.length;
+      }
+    }
+    if (savedCount) {
+      applyDisplayPrefs(state.settingsDraft ? state.settingsDraft.display : (state.settings && state.settings.display));
+      applyPreferenceEffects();
+      renderSideUser();
+      renderTopActions();
+      renderMobileBar();
+      if (state.view === 'admin' && isStaff() && !isSpecial()) {
+        try { await loadAdminData(); renderAdminBody(); } catch (err) {}
+      }
+      toast('设置已保存：' + savedCount + ' 项', 'success');
+    }
+  } catch (err) {
+    state.settingsSaveError = errorMessage(err);
+    toast(state.settingsSaveError, 'error');
+  } finally {
+    state.settingsSaving = false;
+    if (state.settingsOpen) renderSettings(true);
+  }
+}
+function applyPreferenceEffects() {
+  const redDot = settingsBool('chat.red_dot', true);
+  const reqCount = byId('friendReqCount');
+  if (reqCount) reqCount.textContent = redDot && state.incoming && state.incoming.length ? String(state.incoming.length) : '';
+  if (settingsBool('logs.auto_clean_cache', false)) { try { cleanLocalCaches(false); } catch (err) {} }
+}
+async function handleOtpAction(action, btn) {
+  if (action === 'create') {
+    const f = state.otpForm || {};
+    const maxUses = Math.round(Number(f.max));
+    const hours = Math.round(Number(f.hours));
+    const note = String(f.note || '').trim();
+    if (!isFinite(maxUses) || maxUses < 1 || maxUses > 50) { toast('可用次数需在 1-50 之间', 'error'); return; }
+    if (!isFinite(hours) || hours < 1 || hours > 720) { toast('有效期小时需在 1-720 之间', 'error'); return; }
+    if (btn) { btn.disabled = true; btn.textContent = '生成中…'; }
+    try {
+      const created = await rpc('my_create_otp', { p_max_uses: maxUses, p_hours: hours, p_note: note || null });
+      if (!created || !created.code) throw new Error('一次性密码生成失败');
+      state.otpLast = { code: created.code, max_uses: created.max_uses, expires_at: created.expires_at, note: note };
+      if (!state.otpForm) state.otpForm = { max: 1, hours: 24, note: '' };
+      state.otpForm.note = '';
+      await loadOtpList();
+      toast('一次性密码已生成，仅显示这一次', 'success');
+    } catch (err) { toast(errorMessage(err), 'error'); }
+    if (state.settingsOpen) renderSettings(true);
+    return;
+  }
+  if (action === 'copy') {
+    if (state.otpLast && state.otpLast.code) copyText(state.otpLast.code, '一次性密码已复制');
+    return;
+  }
+  if (action === 'dismiss') {
+    state.otpLast = null;
+    if (state.settingsOpen) renderSettings(true);
+    return;
+  }
+  if (action === 'reload') {
+    await loadOtpList();
+    if (state.settingsOpen) renderSettings(true);
+    return;
+  }
+  if (action === 'revoke') {
+    const id = btn ? btn.getAttribute('data-id') : '';
+    if (!id) return;
+    if (btn) { btn.disabled = true; btn.textContent = '撤销中…'; }
+    try {
+      await rpc('my_revoke_otp', { p_id: id });
+      toast('一次性密码已撤销', 'success');
+      await loadOtpList();
+    } catch (err) { toast(errorMessage(err), 'error'); }
+    if (state.settingsOpen) renderSettings(true);
+  }
+}
+function runCapacityDiagnostics() {
+  if (!state.settingsData) return;
+  const checks = [];
+  const u = state.usage || {};
+  const policy = (state.settingsMeta && state.settingsMeta.policy) || SETTING_POLICY_FALLBACK;
+  const ready = Number(u.serversReady) || 0;
+  checks.push({ level: ready === CONFIG.servers.length ? 'pass' : (ready > 0 ? 'warn' : 'fail'), title: '存储节点连通性', detail: '已读取 ' + ready + ' / ' + CONFIG.servers.length + ' 台服务器容量' });
+  CONFIG.servers.forEach(function (srv) {
+    const known = (u.usedByServer || {})[srv.id] != null;
+    const used = Number((u.usedByServer || {})[srv.id]) || 0;
+    checks.push({ level: !known ? 'warn' : (used > srv.capacity ? 'fail' : 'pass'), title: '服务器 ' + srv.id + ' 容量', detail: known ? (fmtBytes(used) + ' / ' + fmtBytes(srv.capacity) + (used > srv.capacity ? ' · 超出容量' : ' · 正常')) : '未读取到该服务器容量' });
+  });
+  const drive = state.settingsData.drive && state.settingsData.drive.data ? state.settingsData.drive.data : null;
+  if (drive) {
+    if (drive.quota_bytes != null) {
+      const over = Number(drive.used_bytes) > Number(drive.quota_bytes);
+      checks.push({ level: over ? 'fail' : 'pass', title: '个人云盘配额', detail: fmtBytes(drive.used_bytes) + ' / ' + fmtBytes(drive.quota_bytes) + (over ? ' · 超出配额' : ' · 正常') });
+    } else {
+      checks.push({ level: 'pass', title: '个人云盘配额', detail: '已用 ' + fmtBytes(drive.used_bytes) + '；当前角色不限个人配额' });
+    }
+  } else {
+    checks.push({ level: 'warn', title: '个人云盘配额', detail: '未能读取 my_drive_usage' });
+  }
+  const chat = state.settingsData.chatUsage && state.settingsData.chatUsage.data ? state.settingsData.chatUsage.data : null;
+  if (chat) checks.push({ level: Number(chat.used_bytes) > Number(chat.limit_bytes) ? 'fail' : 'pass', title: '聊天文件公共容量', detail: fmtBytes(chat.used_bytes) + ' / ' + fmtBytes(chat.limit_bytes) + ' · 待清理 ' + (chat.due_files || 0) + ' 个' });
+  else checks.push({ level: 'warn', title: '聊天文件公共容量', detail: '未能读取 chat_storage_usage' });
+  const rec = state.settingsData.recycle && state.settingsData.recycle.data ? state.settingsData.recycle.data : null;
+  if (rec) checks.push({ level: 'pass', title: '回收站', detail: (rec.total_files || 0) + ' 个文件 · ' + fmtBytes(rec.total_bytes || 0) + ' · 保留 ' + (rec.retention_days || 30) + ' 天' });
+  else checks.push({ level: 'warn', title: '回收站', detail: '未能读取 recycle_list_user' });
+  checks.push({ level: 'pass', title: '固定清理规则', detail: '用户回收站 ' + (policy.user_trash_retention_days || 30) + ' 天；管理员回收站 ' + (policy.admin_trash_retention_days || 7) + ' 天；聊天文件 ' + (policy.chat_file_retention_days || 30) + ' 天' });
+  state.settingsData.diag = { at: Date.now(), checks: checks };
+}
+async function handleUsageAction(action) {
+  if (!state.settingsData || state.settingsData.usageRefreshing) return;
+  state.settingsData.usageRefreshing = true;
+  renderSettings(true);
+  try {
+    await loadStorageData(true);
+    if (action === 'diag' && state.settingsData) runCapacityDiagnostics();
+  } catch (err) { toast(errorMessage(err), 'error'); }
+  if (!state.settingsOpen) return;
+  renderSettings(true);
+  if (action === 'diag') toast('容量检测完成', 'success');
+  else {
+    const okDrive = state.settingsData && state.settingsData.drive && state.settingsData.drive.state === 'ok';
+    if (state.usageReady || okDrive) toast('容量已刷新', 'success');
+    else toast('容量读取失败，请稍后重试', 'error');
+  }
+}
+function localCacheStats() {
+  try {
+    let count = 0;
+    let bytes = 0;
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key && key.indexOf('xfg_') === 0) {
+        const value = localStorage.getItem(key) || '';
+        count += 1;
+        bytes += (key.length + value.length) * 2;
+      }
+    }
+    return { count: count, bytes: bytes };
+  } catch (err) { return { count: 0, bytes: 0 }; }
+}
+function cleanLocalCaches(includeDisplay) {
+  let removed = 0;
+  let bytes = 0;
+  try {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key && key.indexOf('xfg_') === 0) keys.push(key);
+    }
+    keys.forEach(function (key) {
+      if (!includeDisplay && key === SETTINGS_CACHE_KEY) return;
+      try {
+        const value = localStorage.getItem(key) || '';
+        localStorage.removeItem(key);
+        removed += 1;
+        bytes += (key.length + value.length) * 2;
+      } catch (err) {}
+    });
+  } catch (err) {}
+  return { removed: removed, bytes: bytes };
+}
+function csvCell(value) {
+  const text = value == null ? '' : (typeof value === 'object' ? JSON.stringify(value) : String(value));
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+function exportMyData() {
+  const p = state.profile || {};
+  const saved = state.settings || SETTINGS_FALLBACK;
+  const format = state.settingsDraft && state.settingsDraft.logs && state.settingsDraft.logs.export_format === 'csv' ? 'csv' : 'json';
+  const now = new Date();
+  const pad = function (n) { return String(n).padStart(2, '0'); };
+  const stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes());
+  const meta = state.settingsMeta || {};
+  const payload = {
+    exported_at: now.toISOString(), product: '小飞棍网盘', format_version: 1,
+    account: { id: p.id || null, uid: p.uid != null ? p.uid : null, username: p.username || null, account_name: p.account_name || null, nickname: p.nickname || null, role: p.role || null, role_label: roleLabel(p.role), email: state.email || null, created_at: p.created_at || null, vip_forever: !!p.vip_forever, vip_until: p.vip_until || null, blocked: !!p.blocked },
+    profile: { avatar_url: p.avatar_url || null, bio: p.bio || null, background_url: p.background_url || null },
+    settings: saved, overrides: meta.overrides || {}, policy: meta.policy || SETTING_POLICY_FALLBACK
+  };
+  if (format === 'csv') {
+    const rows = [['分类', '设置项', '当前值']];
+    Object.keys(saved).forEach(function (cat) {
+      const group = saved[cat] || {};
+      Object.keys(group).forEach(function (key) { rows.push([cat, key, group[key]]); });
+    });
+    rows.push(['account', 'username', payload.account.username || '']);
+    rows.push(['account', 'uid', payload.account.uid == null ? '' : payload.account.uid]);
+    rows.push(['account', 'nickname', payload.account.nickname || '']);
+    rows.push(['account', 'role', payload.account.role_label || payload.account.role || '']);
+    rows.push(['account', 'email', payload.account.email || '']);
+    rows.push(['account', 'created_at', payload.account.created_at || '']);
+    rows.push(['account', 'vip', payload.account.vip_forever ? '永久' : (payload.account.vip_until || '未开通')]);
+    rows.push(['profile', 'avatar_url', payload.profile.avatar_url || '']);
+    rows.push(['profile', 'bio', payload.profile.bio || '']);
+    rows.push(['profile', 'background_url', payload.profile.background_url || '']);
+    const csv = '\ufeff' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+    saveBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'xiaofeigun-settings-' + stamp + '.csv');
+  } else {
+    saveBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'xiaofeigun-settings-' + stamp + '.json');
+  }
+  toast('已导出我的设置与资料（' + format.toUpperCase() + '）', 'success');
+}
+async function handleLogsAction(action) {
+  if (action === 'export') { exportMyData(); return; }
+  if (action === 'clean-cache') {
+    const res = cleanLocalCaches(true);
+    toast(res.removed ? ('已清理 ' + res.removed + ' 项本地缓存（约 ' + fmtBytes(res.bytes) + '）') : '没有可清理的本地缓存', res.removed ? 'success' : 'info');
+    if (state.settingsOpen) renderSettings(true);
+    return;
+  }
+  if (action === 'reload') {
+    await loadLogsData();
+    if (state.settingsOpen) renderSettings(true);
+  }
+}
+let chatAudioCtx = null;
+function playChatSound() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!chatAudioCtx) chatAudioCtx = new Ctx();
+    const osc = chatAudioCtx.createOscillator();
+    const gain = chatAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    gain.gain.value = 0.045;
+    osc.connect(gain);
+    gain.connect(chatAudioCtx.destination);
+    osc.start();
+    osc.stop(chatAudioCtx.currentTime + 0.12);
+  } catch (err) {}
+}
+function notifyChatIncoming(fresh) {
+  if (!fresh || !fresh.length) return;
+  if (!settingsBool('chat.notify', true)) return;
+  if (settingsBool('chat.sound', true)) playChatSound();
+  if (settingsBool('chat.desktop_notify', false) && document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    const last = fresh[fresh.length - 1];
+    const sender = last && last.sender ? (last.sender.username || last.sender.nickname || '用户') : '用户';
+    const text = last && last.content ? String(last.content).slice(0, 80) : (last && last.file ? ('[文件] ' + (last.file.name || '')) : '发来一条消息');
+    try {
+      const note = new Notification('小飞棍网盘 · 新消息', { body: sender + '：' + text, tag: 'xfg-chat' });
+      note.onclick = function () { try { window.focus(); note.close(); } catch (err) {} };
+    } catch (err) {}
+  }
+}
+applyDisplayPrefs(readDisplayCache());
+try {
+  const themeMedia = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (themeMedia && themeMedia.addEventListener) themeMedia.addEventListener('change', function () { if ((document.documentElement.getAttribute('data-theme') || 'system') === 'system') refreshThemeChrome(); });
+} catch (err) {}
 async function boot() {
   bindEvents();
   renderTopActions();
@@ -3573,6 +5485,7 @@ async function boot() {
       const started = await rpc('session_start', {});
       if (started && started.role) { state.profile.role = started.role; state.profile.login_state = 1; }
       state.superadminVerified = false;
+      await loadSettings();
       showApp();
       startSocialPolling();
       await switchView(isSpecial() ? 'admin' : 'home');
